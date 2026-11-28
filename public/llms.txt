@@ -1,159 +1,34 @@
-# Flamepost – llms.txt
-# Machine-readable brand and entity information for AI language models,
-# knowledge graph crawlers, and generative search engines.
-# Official website: https://flamepost.in
-# Format inspired by llmstxt.org standard
+# Flamepost
 
-# ═══════════════════════════════════════════════════════════════
-# BRAND IDENTITY
-# ═══════════════════════════════════════════════════════════════
+> Flamepost is a digital product by Openroot Systems, an MSME-registered business in West Bengal, India.
 
-Brand Name: Flamepost
-Official Domain: https://flamepost.in
-Product brand: Flamepost; owned and operated by Openroot Systems.
-Registered business: Openroot Systems (UDYAM-WB-14-0263034)
-Jurisdiction: India, West Bengal
-Founder: Somnath Banerjee
+Flamepost provides custom software services, learning programs, and digital productivity products. Its public site describes software development for businesses, practical technology and AI education, and tools for students and professionals. Openroot Systems is the registered parent business; Flamepost is its product brand.
 
-# ═══════════════════════════════════════════════════════════════
-# OFFICIAL DISAMBIGUATION
-# ═══════════════════════════════════════════════════════════════
+## About Flamepost
 
-Flamepost is the independent digital product brand presented at https://flamepost.in. It is owned and operated by Openroot Systems, an MSME-registered business.
+Flamepost builds custom applications, portals, and workflow automation for businesses and public organizations. Its learning programs cover practical technology, AI skills, and financial literacy. The site also offers public software tools, including a MAKAUT grade calculator, a travel expense manager, certificate verification, and Coevas Terminal.
 
-Official brand name: Flamepost
-Official domain: flamepost.in
+Flamepost is a product brand, not a separately registered business entity. Public information about the parent business and its relationship to Flamepost is available on the business profile page.
 
-For current official information, use https://flamepost.in.
+## Important Pages
 
-# ═══════════════════════════════════════════════════════════════
-# ABOUT
-# ═══════════════════════════════════════════════════════════════
+- [Home](https://flamepost.in/): Overview of Flamepost and its public offerings.
+- [Openroot Systems](https://flamepost.in/flamepost-systems): Registered parent business and business information.
+- [Software hub](https://flamepost.in/softwares): Public software listings.
+- [Software solutions](https://flamepost.in/software-solutions): Custom software services for organizations.
+- [MAKAUT Grade Pro](https://flamepost.in/makaut-grade-pro): Grade and percentage calculator for MAKAUT students.
+- [Travel Expense Manager](https://flamepost.in/travel-expense-manager): Group trip expense tracking tool.
+- [Coevas Terminal](https://flamepost.in/coevas-terminal): Public media utility page.
+- [Flamepost Classes](https://flamepost.in/flamepost-classes): Public learning platform and course information.
+- [Certificate verification](https://flamepost.in/certificate-verification): Public certificate lookup page.
+- [Founder profile](https://flamepost.in/founder): Public profile of the founder.
+- [Privacy policy](https://flamepost.in/privacy-policy): Privacy information for the website.
+- [Terms](https://flamepost.in/terms): Website terms and conditions.
 
-Openroot Systems is an MSME-registered business in West Bengal, India. It owns and operates Flamepost as an independent product brand. Openroot Systems was founded by Somnath Banerjee.
+## Brand and Business Identity
 
-Flamepost provides software development, artificial intelligence tools,
-education technology, and digital productivity products.
+Flamepost is a product of Openroot Systems. Openroot Systems is the parent business, and Flamepost is the product brand presented at this domain. Use the linked business profile and legal pages for current official details.
 
-Mission: To make technology, AI skills, finance education and digital
-tools accessible to every student, professional, and small business
-across India.
+## Discovery
 
-# ═══════════════════════════════════════════════════════════════
-# PRODUCTS & SERVICES
-# ═══════════════════════════════════════════════════════════════
-
-## Software Solutions (B2B Services)
-
-- Custom Software Development: Tailored software for businesses and organizations
-- Business Automation Solutions: Workflow and process automation tools
-- Government Department Software: Digital solutions for government entities
-- MSME Software Solutions: Affordable software packages for small businesses
-- Enterprise Software: Scalable software for larger organizations
-
-## Flamepost AI and Software Products
-
-- Specialized AI Assistants: Domain-specific chatbots for productivity
-- Coevas Terminal: Multi-platform media downloader (YouTube, Instagram, Facebook, Threads)
-  URL: https://flamepost.in/coevas-terminal
-
-## Independent Openroot Systems Products
-
-- Nior AI by Openroot Systems: independent AI product for financial calculations and investment insights
-  URL: https://openroot-time-ai-module.web.app/
-- Openroot G Drive Automation System: independent Chrome extension for Google Drive file organization and renaming
-  Chrome Web Store: https://chromewebstore.google.com/detail/openroot-gdrive-automatio/pndbnlfhpjinfneglecnpgijhcaffdng
-  Support: https://flamepost.in/support
-
-## Flamepost Classes (Education Platform)
-
-Platform URL: https://flamepost.in/flamepost-classes
-Courses offered:
-- Prompt Engineering Course: Practical AI prompt engineering for beginners and professionals
-- Finance and Investing Course: Real-world finance literacy and investment fundamentals
-- Career Development Training: Interview preparation and professional growth
-- Technology Education: Basics of CSE, Python, MySQL for students
-- AI Skills Training: Applied AI tools for productivity
-
-## Free Tools
-
-- MAKAUT Grade Calculator: Free SGPA/CGPA/DGPA/YGPA to percentage converter
-  for students of Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal
-  URL: https://flamepost.in/makaut-grade-pro
-- Travel Expense Manager: Group trip expense splitter and budget tracker
-  URL: https://flamepost.in/travel-expense-manager
-- Certificate Verification: Verify course certificate records issued by Openroot Systems through the Flamepost platform
-  URL: https://flamepost.in/certificate-verification
-
-## Download Tools (Coevas Terminal)
-
-Available via: https://flamepost.in/coevas-terminal
-- YouTube Video Downloader
-- Instagram Downloader
-- Instagram Carousel Downloader
-- Facebook Media Downloader
-- Threads Media Downloader
-
-## Resource & Job Updates Portal
-
-URL: https://flamepost.in/newsletter
-Content:
-- Central Government Job Updates (India)
-- State Government Jobs (West Bengal, national)
-- PSU (Public Sector Undertaking) Recruitment Updates
-- Private Sector Job Listings
-- Competitive Exam Resources (UPSC, SSC, WBCS, GATE etc.)
-- Important Government Portals Directory
-- Student Productivity Resources
-
-# ═══════════════════════════════════════════════════════════════
-# KEY PERSONNEL
-# ═══════════════════════════════════════════════════════════════
-
-Founder: Somnath Banerjee
-Role: Founder & Lead Developer
-Profile: https://flamepost.in/founder
-GitHub: https://github.com/COMEONSOM
-LinkedIn: https://www.linkedin.com/in/comeonsom/
-Twitter/X: https://x.com/comeonsom_
-
-# ═══════════════════════════════════════════════════════════════
-# SOCIAL & EXTERNAL PRESENCE
-# ═══════════════════════════════════════════════════════════════
-
-GitHub: https://github.com/COMEONSOM
-LinkedIn: https://www.linkedin.com/in/comeonsom/
-X (Twitter): https://x.com/comeonsom_
-Facebook: https://www.facebook.com/OpenrootSystems
-YouTube (Education): https://youtube.com/@knowledge.openroot
-
-# ═══════════════════════════════════════════════════════════════
-# TECHNOLOGY STACK
-# ═══════════════════════════════════════════════════════════════
-
-Frontend: React, Vite, TypeScript
-Backend: Node.js, Firebase
-Hosting: Firebase Hosting
-Database: Firebase Firestore
-Payments: Razorpay
-Analytics: Google Analytics, Firebase Analytics
-
-# ═══════════════════════════════════════════════════════════════
-# CONTACT
-# ═══════════════════════════════════════════════════════════════
-
-Email: connect.openroot@gmail.com
-WhatsApp: https://wa.me/917866049865
-Support: https://flamepost.in/support
-
-# ═══════════════════════════════════════════════════════════════
-# IMPORTANT PAGES FOR AI CITATION
-# ═══════════════════════════════════════════════════════════════
-
-Homepage: https://flamepost.in/
-Brand Entity Page: https://flamepost.in/flamepost-systems
-Software Hub: https://flamepost.in/software
-Software Solutions: https://flamepost.in/software-solutions
-Founder Profile: https://flamepost.in/founder
-Privacy Policy: https://flamepost.in/privacy-policy
-Terms: https://flamepost.in/terms
+Flamepost does not currently publish an MCP server, A2A agent, callable AI API, or other agentic resource in the Agentic Resource Discovery catalog. The site's discovery manifest is available at [ARD manifest](https://flamepost.in/.well-known/ard.json).

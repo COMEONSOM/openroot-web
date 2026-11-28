@@ -14,7 +14,6 @@ import {
 } from "react";
 
 import { useNavigate } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import React from "react";
 
 // ─────────────────────────────────────────────────────────────
@@ -304,10 +303,8 @@ const SoftwareButton = memo(function SoftwareButton({
       className={`software-btn ot-focus-brand ot-active-scale ${
         badgeText ? "software-btn--has-badge" : ""
       }`}
-      role="listitem"
       onClick={onClick}
       onMouseMove={onMouseMove}
-      aria-label={`Open ${name}`}
       type="button"
     >
       {badgeText ? (
@@ -406,15 +403,13 @@ export default function Navbar() {
 
   return (
     <>
-      <Helmet>
-        <script type="application/ld+json">
-          {safeJsonLd(siteNavSchema)}
-        </script>
+      <script type="application/ld+json">
+        {safeJsonLd(siteNavSchema)}
+      </script>
 
-        <script type="application/ld+json">
-          {safeJsonLd(siteNavigationSchema)}
-        </script>
-      </Helmet>
+      <script type="application/ld+json">
+        {safeJsonLd(siteNavigationSchema)}
+      </script>
 
       <nav
         id="released-softwares-section"
@@ -453,7 +448,6 @@ export default function Navbar() {
                 ? "released-softwares--compact"
                 : ""
             }`}
-            role="list"
           >
             {visibleSoftwares.map((app) => (
               <React.Fragment key={app.slug}>

@@ -93,7 +93,7 @@ function Chip({
 
 export default function About(): React.JSX.Element {
   return (
-    <main className="flamepost-about">
+    <div className="flamepost-about">
       {/* HERO */}
       <section className="flamepost-about__hero" aria-labelledby="about-title">
         <div className="flamepost-about__container flamepost-about__hero-grid">
@@ -393,6 +393,6 @@ export default function About(): React.JSX.Element {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

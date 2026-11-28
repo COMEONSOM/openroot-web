@@ -206,20 +206,18 @@ export default function Footer() {
                 </a>
               )}
 
-              <a
-                href="#"
+              <button
+                type="button"
                 className="or-footer-link"
-                onClick={(e) => {
-                  e.preventDefault();
+                onClick={() => {
                   setOpenFaq(true);
                 }}
               >
                 <Cell arrow="→">FAQs</Cell>
-              </a>
+              </button>
 
               <Link
                 to="/certificate-verification"
-                aria-label="Open certificate verification page"
                 className="or-footer-link"
               >
                 <Cell arrow="→">Verify Certificate</Cell>

@@ -136,7 +136,7 @@ export function ThemeToggle({
       ].join(" ")}
       style={{ "--tt-offset": `${offset}px` } as CSSProperties}
       onClick={handleClick}
-      aria-label={meta.next}
+      aria-label={`${meta.label}. ${meta.next}`}
       title={meta.next}
       data-resolved={resolved}
       data-mode={mode}

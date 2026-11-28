@@ -66,7 +66,6 @@ const GDrive = lazy(() => import("./pages/GDrive"));
 
 // ── SEO constants ──────────────────────────────────────────────
 const SITE_URL = PRODUCT_WEBSITE_URL;
-const OG_IMAGE = `${SITE_URL}/assets/company-icon.png`;
 const SITE_NAME = PRODUCT_BRAND_NAME;
 const ORG_ID = PARENT_BUSINESS_ID;
 
@@ -244,38 +243,6 @@ function AppContent() {
             path="/"
             element={
               <HomeShell>
-                <Helmet>
-                  <title>{SITE_NAME} | Custom Software, AI Tools & Free Productivity Apps – India</title>
-                  <meta
-                    name="description"
-                    content="Flamepost is an independent digital product brand by Openroot Systems, an MSME-registered business. Explore custom software, AI tools, browser extensions, practical courses and free productivity tools."
-                  />
-                  <meta
-                    name="keywords"
-                    content="Flamepost, custom software India, AI tools India, prompt engineering course, MSME software, government job updates, MAKAUT grade calculator, finance course India"
-                  />
-                  <link rel="canonical" href={SITE_URL} />
-                  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-                  <meta property="og:type" content="website" />
-                  <meta property="og:url" content={SITE_URL} />
-                  <meta property="og:site_name" content={SITE_NAME} />
-                  <meta property="og:locale" content="en_IN" />
-                  <meta property="og:title" content={`${SITE_NAME} | Custom Software, AI Tools & Free Productivity Apps`} />
-                  <meta property="og:description" content="Flamepost is a digital product brand by Openroot Systems, an MSME-registered business. Discover software, learning programs and free productivity tools." />
-                  <meta property="og:image" content={OG_IMAGE} />
-                  <meta name="twitter:card" content="summary_large_image" />
-                  <meta name="twitter:site" content="@comeonsom_" />
-                  <meta name="twitter:title" content={`${SITE_NAME} | Custom Software, AI Tools & Free Apps`} />
-                  <meta name="twitter:description" content="Flamepost by Openroot Systems: custom software, AI tools, learning programs and free productivity tools." />
-                  <meta name="twitter:image" content={OG_IMAGE} />
-                  <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                      { "@type": "ListItem", "position": 1, "name": "Flamepost", "item": SITE_URL }
-                    ]
-                  })}</script>
-                </Helmet>
                 <About />
               </HomeShell>
             }

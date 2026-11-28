@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Flamepost by Openroot Systems",
+    "identifier": "https://flamepost.in",
+    "documentationUrl": "https://flamepost.in/flamepost-systems",
+    "logoUrl": "https://flamepost.in/assets/company-icon.png"
+  },
+  "entries": []
+}
