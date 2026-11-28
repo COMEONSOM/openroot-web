@@ -1,0 +1,134 @@
+/* ============================================================
+   AVAILABLE COURSES — FLAMEPOST
+   Same base design as the rest of the site: textured square-grid
+   surface, square framed cells, flat colour blocks. No gradients,
+   shadows, glows or rounded corners.
+
+   List layout styles. Card and notice styles live with their components.
+   Colours follow the global theme tokens (--ot-bg / --ot-text).
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap");
+
+/* ── TOKENS ───────────────────────────────────────────────── */
+
+#available-courses {
+  --av-bg: var(--ot-bg, #ffffff);
+  --av-text: var(--ot-text, #000000);
+  --av-muted: color-mix(in srgb, var(--av-text) 68%, var(--av-bg));
+  --av-tint: color-mix(in srgb, var(--av-text) 5%, var(--av-bg));
+  --av-line: color-mix(in srgb, var(--av-text) 55%, transparent);
+  --av-soft: color-mix(in srgb, var(--av-text) 22%, transparent);
+  --av-hover: color-mix(in srgb, var(--av-text) 8%, transparent);
+
+  --av-blue: var(--ot-button-blue, #4169e1);
+  --av-mint: #35d3a1;
+  --av-yellow: #ffc72c;
+  --av-coral: #ff6b4a;
+  --av-ink: #101319;
+  --av-white: #ffffff;
+
+  --av-display: "Bricolage Grotesque", var(--ot-font, system-ui), sans-serif;
+}
+
+#available-courses *,
+#available-courses *::before,
+#available-courses *::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+#available-courses :focus-visible {
+  outline: 2px solid var(--av-text);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* ── SMOOTH SCROLL TARGET ─────────────────────────────────── */
+
+/* Smooth anchor scrolling site-wide (respects reduced motion below). */
+html {
+  scroll-behavior: smooth;
+}
+
+/* The banner section is the target of the "banner section" link.
+   Offset keeps it clear of the fixed site header (z-index 9999).
+   Adjust the value to match your header height. */
+#banner-section {
+  scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ── SECTION WRAPPER + CONTAINER ──────────────────────────── */
+
+.courses-section-wrapper {
+  width: 100%;
+  padding: 10px 0;
+  background: var(--ot-bg, #ffffff);
+}
+
+#available-courses.courses-container {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 10px auto;
+  padding: clamp(1.25rem, 3vw, 2rem) clamp(0.85rem, 3vw, 1.5rem);
+
+  border: 1px solid var(--av-line);
+  border-top: 2px solid var(--av-text);
+
+  background-color: var(--av-bg);
+  color: var(--av-text);
+  font-family: var(--ot-font, "Inter", system-ui, sans-serif);
+}
+
+/* texture: fine square grid */
+#available-courses.courses-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(to bottom, var(--av-text) 1px, transparent 1px),
+    linear-gradient(to right, var(--av-text) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.07;
+}
+
+#available-courses h2 {
+  font-family: var(--av-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--av-text);
+}
+
+/* ── COURSE GRID (equal cards with gaps) ──────────────────── */
+
+#available-courses .course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

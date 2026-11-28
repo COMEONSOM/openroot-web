@@ -57,11 +57,17 @@ const SECTIONS: Section[] = [
     content: (
       <>
         <p>
-          Openroot GDrive Automation is a
+          Openroot G Drive Automation System is a
           Google Chrome Extension that enables
           users to efficiently organize,
           rename, and manage media files
           within their own Google Drive.
+        </p>
+
+        <p>
+          The Openroot G Drive Automation System is an independent extension
+          developed and operated by Openroot Systems. Openroot Systems is the
+          business responsible for this extension and this privacy notice.
         </p>
 
         <p>
@@ -204,7 +210,7 @@ const SECTIONS: Section[] = [
           </li>
 
           <li>
-            No external Openroot server used
+            No external Openroot Systems server used
           </li>
         </ul>
 
@@ -446,7 +452,7 @@ export default function PrivacyPolicy() {
               >
                 <div className={styles.brand}>
                   <img
-                    src="/logo.png"
+                    src="/assets-gdrive/logo.png"
                     alt="Openroot Systems"
                     className={
                       styles.logoImg
@@ -467,7 +473,7 @@ export default function PrivacyPolicy() {
                         styles.brandSub
                       }
                     >
-                      GDrive Automation ·
+                      G Drive Automation ·
                       Chrome Extension
                     </div>
                   </div>
@@ -479,8 +485,8 @@ export default function PrivacyPolicy() {
 
                 <p className={styles.heroDesc}>
                   This policy describes how
-                  the Openroot GDrive
-                  Automation Chrome Extension
+                  the Openroot G Drive Automation
+                  System Chrome Extension
                   handles your data.
                 </p>
 

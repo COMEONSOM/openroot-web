@@ -1,9 +1,9 @@
-# Openroot Systems
+# Flamepost
 
 > **Smart Systems for Smart People**  
 > Training · Software Solutions · Digital Innovation
 
-[![Website](https://img.shields.io/badge/Website-openroot.in-brightgreen?style=flat-square)](https://openroot.in)
+[![Website](https://img.shields.io/badge/Website-flamepost.in-brightgreen?style=flat-square)](https://flamepost.in)
 [![Stack](https://img.shields.io/badge/Stack-React%20%2B%20TypeScript%20%2B%20Vite-blue?style=flat-square)]()
 [![Backend](https://img.shields.io/badge/Backend-Node%20%2B%20Express%20%2B%20Razorpay-purple?style=flat-square)]()
 [![Tests](https://img.shields.io/badge/Testing-Vitest-yellow?style=flat-square)]()
@@ -11,9 +11,11 @@
 
 ---
 
-## What is Openroot Systems?
+## What is Flamepost?
 
-Openroot Systems is a product-focused software company that builds **clean, scalable, real-world usable systems** for students, startups, and small businesses — not just prototypes.
+Flamepost is an independent digital product brand owned and operated by **Openroot Systems**, an MSME-registered business. The Flamepost platform provides software, learning programs and free productivity tools.
+
+Openroot Systems is the registered business entity; Flamepost is the customer-facing product and platform brand. Official Udyam registration details are listed on the [business information page](https://flamepost.in/flamepost-systems).
 
 **Mission:**
 > Empower students, startups, and small businesses through modern software, automation, and practical digital education.
@@ -31,13 +33,13 @@ Openroot Systems is a product-focused software company that builds **clean, scal
 
 | Product | Category | Description |
 |---|---|---|
-| [Travel Expense Manager](https://openroot.in/software/travel-expense-manager) | Finance Utility | Track group travel expenses and auto-calculate who owes whom |
-| [NewsLetter](https://openroot.in/software/newsletter) | Resource Platform | Curated tools, websites and job updates for students |
-| [NIOR AI](https://openroot-time-ai-module.web.app/) | AI Tool | AI-powered assistant for financial insights and decision support |
-| [Openroot Classes](https://openroot.in/software/openroot-classes) | Education Platform | Training in prompt engineering, financial literacy and productivity |
-| [YT Video Downloader](https://openroot.in/software/coevas-terminal) | Media Utility | Download video/audio from YouTube, Instagram, Facebook, Threads |
-| [Makaut GPA Calculator](https://openroot.in/software/makaut-grade-pro) | Education Platform | GPA and percentage calculator for MAKAUT students |
-| [Openroot GDrive Automation](https://openroot.in/software/gdrive-web-extension) | Chrome Extension | Automatic Google Drive File Renaming Systems |
+| [Travel Expense Manager](https://flamepost.in/software/travel-expense-manager) | Finance Utility | Track group travel expenses and auto-calculate who owes whom |
+| [NewsLetter](https://flamepost.in/software/newsletter) | Resource Platform | Curated tools, websites and job updates for students |
+| [Nior AI by Openroot Systems](https://openroot-time-ai-module.web.app/) | Independent AI Product | AI-powered assistant for financial insights and decision support |
+| [Flamepost Classes](https://flamepost.in/softwares/flamepost-classes) | Education Platform | Training in prompt engineering, financial literacy and productivity |
+| [YT Video Downloader](https://flamepost.in/software/coevas-terminal) | Media Utility | Download video/audio from YouTube, Instagram, Facebook, Threads |
+| [Makaut GPA Calculator](https://flamepost.in/software/makaut-grade-pro) | Education Platform | GPA and percentage calculator for MAKAUT students |
+| [Openroot G Drive Automation System](https://chromewebstore.google.com/detail/openroot-gdrive-automatio/pndbnlfhpjinfneglecnpgijhcaffdng) | Independent Chrome Extension | Google Drive file organization and renaming |
 
 ---
 
@@ -79,7 +81,7 @@ Openroot Systems is a product-focused software company that builds **clean, scal
 
 ## Payment Architecture
 
-Openroot Classes uses a split deployment model for secure transactions:
+Flamepost Classes uses a split deployment model for secure transactions:
 
 ```text
 Frontend (Firebase Hosting)
@@ -124,31 +126,31 @@ Backend confirms signature
 
 ---
 
-## Openroot Classes Course Flow
+## Flamepost Classes Course Flow
 
-The protected `/openroot-classes` area has a shared course list and separate, directly addressable pages for each enrollment step. Course pages are lazy-loaded and use a shared flow shell with a back link and a three-step progress indicator.
+The protected `/flamepost-classes` area has a shared course list and separate, directly addressable pages for each enrollment step. Course pages are lazy-loaded and use a shared flow shell with a back link and a three-step progress indicator.
 
 | Page | Route | Purpose |
 |---|---|---|
-| Course list | `/openroot-classes` | Lottie course cards and the invitation-only enrollment notice |
-| Course overview | `/openroot-classes/courses/:courseSlug` | Course duration, highlights, fee, and enrollment link |
-| Enrollment | `/openroot-classes/courses/:courseSlug/enroll` | Student details and Razorpay checkout popup |
-| Payment receipt | `/openroot-classes/courses/:courseSlug/payment-success` | Verified payment receipt, PDF download, and WhatsApp sharing |
+| Course list | `/flamepost-classes` | Lottie course cards and the invitation-only enrollment notice |
+| Course overview | `/flamepost-classes/courses/:courseSlug` | Course duration, highlights, fee, and enrollment link |
+| Enrollment | `/flamepost-classes/courses/:courseSlug/enroll` | Student details and Razorpay checkout popup |
+| Payment receipt | `/flamepost-classes/courses/:courseSlug/payment-success` | Verified payment receipt, PDF download, and WhatsApp sharing |
 
 The `:courseSlug` value includes the `-details` suffix. Current examples are `investing-finance-details` and `prompt-engineering-details`.
 
-Checkout remains on the enrollment route. The browser opens Razorpay after the form validates; the frontend creates an order and verifies the returned payment with the backend. On success, a receipt record is saved to session storage under `openroot:payment:<courseId>` before navigating to the payment-success route. This allows the receipt page to survive refreshes in the same browser session. The record includes the student and payment identifiers and the order amount converted from paise to rupees. Older records without a stored amount use the course fee as a fallback.
+Checkout remains on the enrollment route. The browser opens Razorpay after the form validates; the frontend creates an order and verifies the returned payment with the backend. On success, a receipt record is saved to session storage under `flamepost:payment:<courseId>` before navigating to the payment-success route. This allows the receipt page to survive refreshes in the same browser session. The record includes the student and payment identifiers and the order amount converted from paise to rupees. Older records without a stored amount use the course fee as a fallback.
 
-Receipt PDFs are generated on demand with a dynamic `jspdf` import. The Openroot dark logo is used against the white PDF page, and image assets are decoded and converted to PNG before embedding. If either logo cannot be loaded or converted, the PDF is still generated without it. PDF errors are shown inline on the success page, with the full error logged to the console.
+Receipt PDFs are generated on demand with a dynamic `jspdf` import. The existing dark logo asset is used against the white PDF page, and image assets are decoded and converted to PNG before embedding. If either logo cannot be loaded or converted, the PDF is still generated without it. PDF errors are shown inline on the success page, with the full error logged to the console.
 
-Course metadata and route helpers live in `src/pages/openrootClasses/courses/data/courseData.ts`. Razorpay behavior, session receipt storage, and PDF generation live in the course flow hook and library files. The notice and course card load their own CSS; the flow pages use `OCStyle/OCCourseFlow.css` for shared page and receipt styling.
+Course metadata and route helpers live in `src/pages/flamepostClasses/courses/data/courseData.ts`. Razorpay behavior, session receipt storage, and PDF generation live in the course flow hook and library files. The notice and course card load their own CSS; the flow pages use `OCStyle/OCCourseFlow.css` for shared page and receipt styling.
 
 ---
 
 ## Project Structure
 
 ```
-openroot-web/
+flamepost-web/
 ├── public/
 │   ├── assets/                 # Static images (avif, png, svg)
 │   ├── favicon.ico
@@ -190,8 +192,8 @@ openroot-web/
     │   ├── SoftwareHub.tsx     # Software listing page
     │   ├── SoftwarePage.tsx    # Individual product page with video player
     │   ├── SoftwareSolutions.tsx
-    │   └── openrootClasses/
-    │       ├── OCHome.tsx          # Openroot Classes home and course list
+    │   └── flamepostClasses/
+    │       ├── OCHome.tsx          # Flamepost Classes home and course list
     │       ├── OCLayout.tsx        # Shared route outlet
     │       ├── OCStyle/            # Classes, banner, and course-flow styles
     │       └── courses/
@@ -349,10 +351,10 @@ Collaboration is driven by **quality, ownership, and continuous learning.**
 
 ## Contact
 
-**Organization:** Openroot Systems  
-**Website:** [openroot.in](https://openroot.in)  
+**Brand:** Flamepost
+**Website:** [flamepost.in](https://flamepost.in)
 **Email:** [connect.openroot@gmail.com](mailto:connect.openroot@gmail.com)
 
 ---
 
-> Built with passion by the Openroot Systems Founding Team.
+> Built with passion by the Flamepost Founding Team.

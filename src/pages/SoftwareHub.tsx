@@ -4,41 +4,45 @@ import { useState, useCallback } from "react";
 import { softwareList } from "../data/softwareList";
 import "../components/styles/software-hub.css";
 
-const PAGE_URL = "https://openroot.in/softwares";
+const PAGE_URL = "https://flamepost.in/softwares";
 
 // ── JSON-LD Schemas ──────────────────────────────────────────────────────────
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Openroot Software Hub – Free Tools",
+  "name": "Flamepost Software Hub – Free Tools",
   "url": PAGE_URL,
-  "description": "Free AI tools, productivity apps, and utilities built by Openroot Systems.",
+  "description": "Flamepost products alongside independent Openroot Systems products.",
   "numberOfItems": softwareList.length,
   "itemListElement": softwareList.map((tool, i) => ({
     "@type": "ListItem",
     "position": i + 1,
     "name": tool.name,
-    "url": `https://openroot.in/softwares/${tool.slug}`,
+    "url": tool.slug === "nior-ai"
+      ? tool.url
+      : `https://flamepost.in/softwares/${tool.slug}`,
     "description": tool.description,
   })),
 };
 
 const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Openroot Systems",
-  "url": "https://openroot.in",
-  "logo": "https://openroot.in/assets/company-icon.png",
+  "@type": "Brand",
+  "@id": "https://flamepost.in/#brand",
+  "name": "Flamepost",
+  "url": "https://flamepost.in",
+  "logo": "https://flamepost.in/assets/company-icon.png",
   "sameAs": [],
+  "owner": { "@id": "https://flamepost.in/#organization" },
   "description":
-    "Openroot Systems builds free AI tools, productivity software, and utilities for students and professionals in India.",
+    "Flamepost is the independent product brand behind its software and productivity tools.",
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home",         "item": "https://openroot.in" },
+    { "@type": "ListItem", "position": 1, "name": "Home",         "item": "https://flamepost.in" },
     { "@type": "ListItem", "position": 2, "name": "Software Hub", "item": PAGE_URL },
   ],
 };
@@ -51,14 +55,14 @@ export default function SoftwareHub() {
   return (
     <div className="sh-root">
       <Helmet>
-        <title>Openroot Software Hub – Free to use innovative softwares, Job Updates & more</title>
+        <title>Flamepost Software Hub – Free to use innovative softwares, Job Updates & more</title>
         <meta
           name="description"
-          content="Explore free tools by Openroot Systems: NIOR AI, Travel Expense Manager, NewsLetter, Coevas Terminal and more."
+          content="Explore Flamepost products alongside independent Openroot Systems products including Nior AI and the Openroot G Drive Automation System."
         />
         <meta
           name="keywords"
-          content="Openroot software, free AI tools India, NIOR AI, MAKAUT grade calculator, travel expense manager, free productivity tools, Openroot Systems, free online tools for students"
+          content="Flamepost software, Nior AI by Openroot Systems, Openroot G Drive Automation System, MAKAUT grade calculator, travel expense manager, free productivity tools"
         />
         <link rel="canonical" href={PAGE_URL} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -66,17 +70,17 @@ export default function SoftwareHub() {
         {/* Open Graph */}
         <meta property="og:type"        content="website" />
         <meta property="og:url"         content={PAGE_URL} />
-        <meta property="og:site_name"   content="Openroot Systems" />
+        <meta property="og:site_name"   content="Flamepost" />
         <meta property="og:locale"      content="en_IN" />
-        <meta property="og:title"       content="Openroot Software Hub – Free AI & Productivity Tools" />
-        <meta property="og:description" content="Free tools by Openroot Systems: AI assistants, grade calculators, expense trackers and more. No download required." />
-        <meta property="og:image"       content="https://openroot.in/assets/company-icon.png" />
+        <meta property="og:title"       content="Flamepost Software Hub – Free AI & Productivity Tools" />
+        <meta property="og:description" content="Browse Flamepost products alongside independent Openroot Systems products Nior AI and Openroot G Drive Automation System." />
+        <meta property="og:image"       content="https://flamepost.in/assets/company-icon.png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card"        content="summary_large_image" />
-        <meta name="twitter:title"       content="Openroot Software Hub – Free Tools" />
-        <meta name="twitter:description" content="AI tools, productivity apps, and utilities built by Openroot Systems – all free." />
-        <meta name="twitter:image"       content="https://openroot.in/assets/company-icon.png" />
+        <meta name="twitter:title"       content="Flamepost Software Hub – Free Tools" />
+        <meta name="twitter:description" content="Flamepost products and independent Openroot Systems products for productivity and learning." />
+        <meta name="twitter:image"       content="https://flamepost.in/assets/company-icon.png" />
 
         {/* Structured data */}
         <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
@@ -106,10 +110,10 @@ export default function SoftwareHub() {
 
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <header className="sh-header">
-        <h1 className="sh-title">Openroot Systems<br className="sh-title-break" /> Software Hub</h1>
+        <h1 className="sh-title">Flamepost<br className="sh-title-break" /> Software Hub</h1>
         <p className="sh-subtitle">
-          Free AI tools, productivity software, and utilities built by Openroot Systems —
-          no download required.
+          Flamepost products alongside independent Openroot Systems products,
+          including Nior AI and Openroot G Drive Automation System.
         </p>
       </header>
 
@@ -144,11 +148,11 @@ export default function SoftwareHub() {
 
       {/* ── Services CTA ────────────────────────────────────────────────────── */}
       <section className="sh-section sh-section--cta" aria-labelledby="sh-services-heading">
-        <SectionHeader id="sh-services-heading" label="Openroot Services" title="Important Services" />
+        <SectionHeader id="sh-services-heading" label="Flamepost Services" title="Important Services" />
         <Link
           to="/certificate-verification"
           className="sh-cta-btn ot-focus-brand ot-active-scale"
-          aria-label="Verify certificates online – Openroot Systems"
+          aria-label="Verify certificates online – Flamepost"
         >
           Verify Certificates Online
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -179,6 +183,8 @@ interface CardProps {
 
 function SoftwareCard({ tool, featured = false, index }: CardProps) {
   const [active, setActive] = useState(false);
+  const isOpenrootProduct = tool.slug === "nior-ai" || tool.slug === "gdrive-web-extension";
+  const productAttribution = isOpenrootProduct ? "Openroot Systems" : "Flamepost";
 
   const handleEnter = useCallback(() => setActive(true), []);
   const handleLeave = useCallback(() => setActive(false), []);
@@ -200,7 +206,7 @@ function SoftwareCard({ tool, featured = false, index }: CardProps) {
       <Link
         to={`/softwares/${tool.slug}`}
         className="sh-card-link"
-        aria-label={`${tool.name} – free tool by Openroot Systems`}
+        aria-label={`${tool.name} – product by ${productAttribution}`}
         itemProp="url"
       >
         <span className="sh-card-name" itemProp="name">{tool.name}</span>

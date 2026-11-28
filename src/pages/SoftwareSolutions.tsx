@@ -251,7 +251,7 @@ const SoftwareSolutions: React.FC = () => {
         <section className="ss-hero" aria-labelledby="ss-title">
           <div className={`ss-hero-grid ${hero.failed ? "ss-hero-grid--single" : ""}`}>
             <div className="ss-hero-copy">
-              <span className="ss-label">Software solutions by Openroot Systems</span>
+              <span className="ss-label">Software solutions by Flamepost</span>
 
               <h1 id="ss-title" className="ss-h1">
                 Your business deserves more than a broken website.
@@ -333,7 +333,7 @@ const SoftwareSolutions: React.FC = () => {
           </div>
         </section>
 
-        {/* ── WHY OPENROOT ───────────────────────────────────────────────── */}
+        {/* ── WHY FLAMEPOST ───────────────────────────────────────────────── */}
         <section className="ss-section" aria-labelledby="ss-why">
           <SectionHead
             id="ss-why"
@@ -404,7 +404,7 @@ const SoftwareSolutions: React.FC = () => {
                   <tr>
                     <th scope="col">What you would expect</th>
                     <th scope="col">Typical agency</th>
-                    <th scope="col">Openroot</th>
+                    <th scope="col">Flamepost</th>
                   </tr>
                 </thead>
                 <tbody>

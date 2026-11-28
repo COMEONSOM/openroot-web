@@ -66,11 +66,11 @@ function SectionHead({
   text: string;
 }): React.JSX.Element {
   return (
-    <div className="openroot-about__head">
-      <h2 id={id} className="openroot-about__h2">
+    <div className="flamepost-about__head">
+      <h2 id={id} className="flamepost-about__h2">
         {title}
       </h2>
-      <p className="openroot-about__text">{text}</p>
+      <p className="flamepost-about__text">{text}</p>
     </div>
   );
 }
@@ -83,7 +83,7 @@ function Chip({
   children: React.ReactNode;
 }): React.JSX.Element {
   return (
-    <li className={`openroot-about__chip openroot-about__chip--${accent}`}>
+    <li className={`flamepost-about__chip flamepost-about__chip--${accent}`}>
       {children}
     </li>
   );
@@ -93,28 +93,32 @@ function Chip({
 
 export default function About(): React.JSX.Element {
   return (
-    <main className="openroot-about">
+    <main className="flamepost-about">
       {/* HERO */}
-      <section className="openroot-about__hero" aria-labelledby="about-title">
-        <div className="openroot-about__container openroot-about__hero-grid">
-          <div className="openroot-about__hero-copy">
-            <span className="openroot-about__label">About Openroot Systems</span>
+      <section className="flamepost-about__hero" aria-labelledby="about-title">
+        <div className="flamepost-about__container flamepost-about__hero-grid">
+          <div className="flamepost-about__hero-copy">
+            <span className="flamepost-about__label">About Flamepost</span>
 
-            <h1 id="about-title" className="openroot-about__h1">
+            <h1 id="about-title" className="flamepost-about__h1">
               Built for people,
               <span>powered by purpose.</span>
             </h1>
 
-            <p className="openroot-about__lead">
+            <p className="flamepost-about__lead">
               We build <strong>custom software solutions</strong> for MSMEs,
               Government Departments and Businesses. Beyond software,{" "}
-              <strong>Openroot Systems</strong> is a platform for{" "}
+              <strong>Flamepost</strong> is a platform for{" "}
               <strong>skill development and empowerment</strong>, helping
               students, working professionals and business owners become
               confident in using <strong>technology, AI and finance</strong>.
             </p>
+            <p className="flamepost-about__text">
+              Flamepost is an independent digital product brand owned and
+              operated by Openroot Systems, an MSME-registered business.
+            </p>
 
-            <ul className="openroot-about__chips" aria-label="Openroot focus areas">
+            <ul className="flamepost-about__chips" aria-label="Flamepost focus areas">
               {FOCUS_AREAS.map((item) => (
                 <Chip key={item.label} accent={item.accent}>
                   {item.label}
@@ -123,10 +127,10 @@ export default function About(): React.JSX.Element {
             </ul>
           </div>
 
-          <div className="openroot-about__hero-side">
-            <div className="openroot-about__idea">
-              <span className="openroot-about__label openroot-about__label--on-color">
-                The Openroot idea
+          <div className="flamepost-about__hero-side">
+            <div className="flamepost-about__idea">
+              <span className="flamepost-about__label flamepost-about__label--on-color">
+                The Flamepost idea
               </span>
               <p>
                 Make technology approachable, affordable and genuinely helpful
@@ -134,11 +138,11 @@ export default function About(): React.JSX.Element {
               </p>
             </div>
 
-            <div className="openroot-about__steps">
+            <div className="flamepost-about__steps">
               {IDEA_STEPS.map((step) => (
                 <div
                   key={step.n}
-                  className={`openroot-about__step openroot-about__step--${step.accent}`}
+                  className={`flamepost-about__step flamepost-about__step--${step.accent}`}
                 >
                   <strong>{step.n}</strong>
                   <span>{step.text}</span>
@@ -152,21 +156,21 @@ export default function About(): React.JSX.Element {
       {/* SOFTWARE AS A SERVICE */}
       <section
         id="software-solutions"
-        className="openroot-about__section"
+        className="flamepost-about__section"
         aria-labelledby="software-title"
       >
-        <div className="openroot-about__container">
+        <div className="flamepost-about__container">
           <SectionHead
             id="software-title"
             title="Digital systems built around the business."
             text="We design and build custom digital tools, web apps and automation systems for micro and small enterprises that need strong online systems at practical, sustainable pricing."
           />
 
-          <div className="openroot-about__feature">
-            <span className="openroot-about__label openroot-about__label--on-color">
+          <div className="flamepost-about__feature">
+            <span className="flamepost-about__label flamepost-about__label--on-color">
               Why software as a service
             </span>
-            <h3 className="openroot-about__h3">
+            <h3 className="flamepost-about__h3">
               Practical systems with long-term value.
             </h3>
             <p>
@@ -177,22 +181,22 @@ export default function About(): React.JSX.Element {
             </p>
           </div>
 
-          <div className="openroot-about__cells openroot-about__cells--3">
+          <div className="flamepost-about__cells flamepost-about__cells--3">
             {SOFTWARE_POINTS.map((point) => (
-              <article key={point.n} className="openroot-about__cell">
+              <article key={point.n} className="flamepost-about__cell">
                 <span
-                  className={`openroot-about__marker openroot-about__marker--${point.accent}`}
+                  className={`flamepost-about__marker flamepost-about__marker--${point.accent}`}
                 >
                   {point.n}
                 </span>
-                <h4 className="openroot-about__h4">{point.title}</h4>
-                <p className="openroot-about__body">{point.text}</p>
+                <h4 className="flamepost-about__h4">{point.title}</h4>
+                <p className="flamepost-about__body">{point.text}</p>
               </article>
             ))}
           </div>
 
-          <div className="openroot-about__strip openroot-about__strip--blue">
-            <span className="openroot-about__label">The standard</span>
+          <div className="flamepost-about__strip flamepost-about__strip--blue">
+            <span className="flamepost-about__label">The standard</span>
             <p>
               Every solution is meant to be{" "}
               <strong>understandable, maintainable and genuinely helpful</strong>
@@ -205,22 +209,22 @@ export default function About(): React.JSX.Element {
       {/* TRAINING AS A SERVICE */}
       <section
         id="training-as-a-service"
-        className="openroot-about__section"
+        className="flamepost-about__section"
         aria-labelledby="training-title"
       >
-        <div className="openroot-about__container">
+        <div className="flamepost-about__container">
           <SectionHead
             id="training-title"
             title="Learn skills that actually help."
-            text="Openroot Classes is our education platform: a prompt engineering and investing education initiative for students, beginners and MSMEs who want practical skills, not just theory."
+            text="Flamepost Classes is our education platform: a prompt engineering and investing education initiative for students, beginners and MSMEs who want practical skills, not just theory."
           />
 
-          <div className="openroot-about__education">
-            <div className="openroot-about__lesson-lead">
-              <span className="openroot-about__label openroot-about__label--on-color">
-                Openroot Classes
+          <div className="flamepost-about__education">
+            <div className="flamepost-about__lesson-lead">
+              <span className="flamepost-about__label flamepost-about__label--on-color">
+                Flamepost Classes
               </span>
-              <h3 className="openroot-about__h3">
+              <h3 className="flamepost-about__h3">
                 Practical knowledge without unnecessary barriers.
               </h3>
               <p>
@@ -231,18 +235,18 @@ export default function About(): React.JSX.Element {
                 content.
               </p>
 
-              <ul className="openroot-about__chips">
+              <ul className="flamepost-about__chips">
                 <Chip accent="yellow">Students</Chip>
                 <Chip accent="mint">Beginners</Chip>
                 <Chip accent="coral">MSMEs</Chip>
               </ul>
             </div>
 
-            <div className="openroot-about__courses">
-              <article className="openroot-about__course openroot-about__course--blue">
-                <span className="openroot-about__course-n">01</span>
+            <div className="flamepost-about__courses">
+              <article className="flamepost-about__course flamepost-about__course--blue">
+                <span className="flamepost-about__course-n">01</span>
                 <div>
-                  <h3 className="openroot-about__h3">Prompt Engineering</h3>
+                  <h3 className="flamepost-about__h3">Prompt Engineering</h3>
                   <p>
                     Learn how to design{" "}
                     <strong>AI workflows and automations</strong> that help with
@@ -252,10 +256,10 @@ export default function About(): React.JSX.Element {
                 </div>
               </article>
 
-              <article className="openroot-about__course openroot-about__course--yellow">
-                <span className="openroot-about__course-n">02</span>
+              <article className="flamepost-about__course flamepost-about__course--yellow">
+                <span className="flamepost-about__course-n">02</span>
                 <div>
-                  <h3 className="openroot-about__h3">Financial Investing</h3>
+                  <h3 className="flamepost-about__h3">Financial Investing</h3>
                   <p>
                     Understand{" "}
                     <strong>
@@ -270,8 +274,8 @@ export default function About(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="openroot-about__strip openroot-about__strip--mint">
-            <span className="openroot-about__label">The goal</span>
+          <div className="flamepost-about__strip flamepost-about__strip--mint">
+            <span className="flamepost-about__label">The goal</span>
             <p>
               Make people <strong>future-ready</strong> by combining
               technology, financial literacy and practical skill-building in
@@ -284,22 +288,22 @@ export default function About(): React.JSX.Element {
       {/* MOTIVE */}
       <section
         id="motive"
-        className="openroot-about__section"
+        className="flamepost-about__section"
         aria-labelledby="motive-title"
       >
-        <div className="openroot-about__container">
+        <div className="flamepost-about__container">
           <SectionHead
             id="motive-title"
             title="Open new roots of opportunity."
             text="Technology should be approachable, affordable and genuinely helpful for people and small businesses."
           />
 
-          <div className="openroot-about__motive">
-            <div className="openroot-about__motive-copy">
-              <span className="openroot-about__label openroot-about__label--on-color">
+          <div className="flamepost-about__motive">
+            <div className="flamepost-about__motive-copy">
+              <span className="flamepost-about__label flamepost-about__label--on-color">
                 Our mission
               </span>
-              <h3 className="openroot-about__h3">
+              <h3 className="flamepost-about__h3">
                 Innovation should create independence, not another barrier.
               </h3>
               <p>
@@ -323,11 +327,11 @@ export default function About(): React.JSX.Element {
               </p>
             </div>
 
-            <div className="openroot-about__cells openroot-about__cells--list">
+            <div className="flamepost-about__cells flamepost-about__cells--list">
               {MOTIVE_POINTS.map((point) => (
-                <div key={point.n} className="openroot-about__row">
+                <div key={point.n} className="flamepost-about__row">
                   <span
-                    className={`openroot-about__marker openroot-about__marker--${point.accent}`}
+                    className={`flamepost-about__marker flamepost-about__marker--${point.accent}`}
                   >
                     {point.n}
                   </span>
@@ -337,15 +341,15 @@ export default function About(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="openroot-about__closing">
+          <div className="flamepost-about__closing">
             <p>
               Whether through a simple finance tool, a powerful AI workflow or
               an in-depth class,{" "}
-              <strong>Openroot exists to remove barriers</strong> and make
+              <strong>Flamepost exists to remove barriers</strong> and make
               growth more achievable.
             </p>
-            <p className="openroot-about__closing-secondary">
-              Thousands of individuals and businesses already rely on Openroot
+            <p className="flamepost-about__closing-secondary">
+              Thousands of individuals and businesses already rely on Flamepost
               to stay ahead, and we are just getting started.
             </p>
           </div>
@@ -353,23 +357,23 @@ export default function About(): React.JSX.Element {
       </section>
 
       {/* CTA */}
-      <section className="openroot-about__cta" aria-labelledby="about-cta">
-        <div className="openroot-about__container">
-          <div className="openroot-about__cta-panel">
+      <section className="flamepost-about__cta" aria-labelledby="about-cta">
+        <div className="flamepost-about__container">
+          <div className="flamepost-about__cta-panel">
             <div>
-              <span className="openroot-about__label">Openroot Systems</span>
-              <h2 id="about-cta" className="openroot-about__h2">
+              <span className="flamepost-about__label">Flamepost</span>
+              <h2 id="about-cta" className="flamepost-about__h2">
                 {"Let's grow together."}
               </h2>
-              <p className="openroot-about__text">
+              <p className="flamepost-about__text">
                 Technology, AI, finance and practical learning, brought together
                 to make growth more achievable.
               </p>
             </div>
 
-            <div className="openroot-about__cta-actions">
+            <div className="flamepost-about__cta-actions">
               <a
-                className="openroot-about__button openroot-about__button--blue"
+                className="flamepost-about__button flamepost-about__button--blue"
                 href={FOUNDER_LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -377,7 +381,7 @@ export default function About(): React.JSX.Element {
                 Connect with founder
               </a>
               <Link
-                className="openroot-about__button openroot-about__button--line"
+                className="flamepost-about__button flamepost-about__button--line"
                 to="/software-solutions"
                 onClick={() =>
                   window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })

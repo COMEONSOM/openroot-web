@@ -1,5 +1,5 @@
 // ============================================================
-// OPENROOT NewsLetter — NewsLetter.tsx
+// FLAMEPOST NewsLetter — NewsLetter.tsx
 // VERSION: 3.0.0 — redesigned to match the About / modal system.
 // Logic is unchanged: SEO injection, starred cards (per user, per
 // section), job filters, toast, cross-tab UID sync, mobile menu.
@@ -192,24 +192,24 @@ const SEO_KEYWORDS = [
 const WEBSITE_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'NewsLetter by Openroot Systems',
-  url: 'https://openroot.in/newsletter',
+  name: 'NewsLetter by Flamepost',
+  url: 'https://flamepost.in/newsletter',
   description: SEO_DESCRIPTION,
   inLanguage: ['en-IN', 'en'],
   publisher: {
     '@type': 'Organization',
-    name: 'Openroot Systems',
-    url: 'https://openroot.in',
+    name: 'Flamepost',
+    url: 'https://flamepost.in',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://openroot.in/assets/openroot-white-nobg.png',
+      url: 'https://flamepost.in/assets/flamepost-white-nobg.png',
     },
   },
   potentialAction: {
     '@type': 'SearchAction',
     target: {
       '@type': 'EntryPoint',
-      urlTemplate: 'https://openroot.in/newsletter?q={search_term_string}',
+      urlTemplate: 'https://flamepost.in/newsletter?q={search_term_string}',
     },
     'query-input': 'required name=search_term_string',
   },
@@ -236,8 +236,8 @@ const BREADCRUMB_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://openroot.in' },
-    { '@type': 'ListItem', position: 2, name: 'NewsLetter', item: 'https://openroot.in/newsletter' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://flamepost.in' },
+    { '@type': 'ListItem', position: 2, name: 'NewsLetter', item: 'https://flamepost.in/newsletter' },
   ],
 };
 
@@ -275,7 +275,7 @@ function resolveUID(): string {
   try {
     const p = new URLSearchParams(window.location.search);
     const fromUrl = p.get('uid') ?? p.get('user');
-    const fromMain = safeGet('openrootUserUID');
+    const fromMain = safeGet('flamepostUserUID');
     const cached = safeGet('newsletter_current_uid');
     const uid = fromUrl ? decodeURIComponent(fromUrl) : (fromMain ?? cached ?? 'guest_user');
     if (uid !== cached) safeSet('newsletter_current_uid', uid);
@@ -323,13 +323,13 @@ const Card: React.FC<CardProps> = React.memo(({ card, isStarred, hidden, onStarC
 
   return (
     <div
-      className={`openroot-news__card${card.jobType ? ' is-job' : ''}${hidden ? ' is-hidden' : ''}`}
+      className={`flamepost-news__card${card.jobType ? ' is-job' : ''}${hidden ? ' is-hidden' : ''}`}
       data-type={card.jobType}
     >
       {/* the whole card is a real link, so it works with the keyboard and
           can be crawled; the star sits beside it, not inside it */}
       <a
-        className="openroot-news__link"
+        className="flamepost-news__link"
         href={safeHref(card.url)}
         target="_blank"
         rel="noopener noreferrer"
@@ -339,15 +339,15 @@ const Card: React.FC<CardProps> = React.memo(({ card, isStarred, hidden, onStarC
       </a>
 
       {card.isLive && (
-        <span className="openroot-news__live" aria-label="Live data">
-          <span className="openroot-news__live-dot" aria-hidden="true" />
+        <span className="flamepost-news__live" aria-label="Live data">
+          <span className="flamepost-news__live-dot" aria-hidden="true" />
           LIVE
         </span>
       )}
 
       <button
         type="button"
-        className={`openroot-news__star${isStarred ? ' is-starred' : ''}`}
+        className={`flamepost-news__star${isStarred ? ' is-starred' : ''}`}
         aria-pressed={isStarred}
         aria-label={isStarred ? `Unstar ${card.imgAlt}` : `Star ${card.imgAlt}`}
         onClick={handleStar}
@@ -379,7 +379,7 @@ const CardGrid: React.FC<CardGridProps> = React.memo(({ segId, cards, starredIds
   }, [cards, starredIds]);
 
   return (
-    <div className="openroot-news__grid" data-segment={segId}>
+    <div className="flamepost-news__grid" data-segment={segId}>
       {sorted.map(card => {
         const hidden = jobFilter !== undefined && jobFilter !== 'all' && card.jobType !== jobFilter;
         return (
@@ -408,12 +408,12 @@ interface SectionProps {
 }
 
 const Section: React.FC<SectionProps> = ({ id, titleId, title, accent, count, children }) => (
-  <section className="openroot-news__section" id={id} aria-labelledby={titleId}>
-    <div className="openroot-news__head">
-      <span className={`openroot-news__marker openroot-news__marker--${accent}`} aria-hidden="true">
+  <section className="flamepost-news__section" id={id} aria-labelledby={titleId}>
+    <div className="flamepost-news__head">
+      <span className={`flamepost-news__marker flamepost-news__marker--${accent}`} aria-hidden="true">
         {count}
       </span>
-      <h2 className="openroot-news__h2" id={titleId}>{title}</h2>
+      <h2 className="flamepost-news__h2" id={titleId}>{title}</h2>
     </div>
     {children}
   </section>
@@ -421,7 +421,7 @@ const Section: React.FC<SectionProps> = ({ id, titleId, title, accent, count, ch
 
 // ─── Toast ────────────────────────────────────────────────────
 const Toast: React.FC<{ message: string }> = React.memo(({ message }) => (
-  <div className="openroot-news__toast" role="status" aria-live="polite" aria-atomic="true">
+  <div className="flamepost-news__toast" role="status" aria-live="polite" aria-atomic="true">
     {message}
   </div>
 ));
@@ -448,16 +448,16 @@ const NewsLetter: React.FC = () => {
     setMeta('name', 'description', SEO_DESCRIPTION);
     setMeta('name', 'keywords', SEO_KEYWORDS);
     setMeta('name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
-    setMeta('name', 'author', 'Openroot Systems');
+    setMeta('name', 'author', 'Flamepost');
     setMeta('name', 'theme-color', '#0b0040');
     setMeta('name', 'application-name', 'NewsLetter');
 
     setMeta('property', 'og:type', 'website');
-    setMeta('property', 'og:site_name', 'NewsLetter — Openroot Systems');
+    setMeta('property', 'og:site_name', 'NewsLetter — Flamepost');
     setMeta('property', 'og:title', SEO_TITLE);
     setMeta('property', 'og:description', SEO_DESCRIPTION);
-    setMeta('property', 'og:url', 'https://openroot.in/newsletter');
-    setMeta('property', 'og:image', 'https://openroot.in/assets/company-icon.png');
+    setMeta('property', 'og:url', 'https://flamepost.in/newsletter');
+    setMeta('property', 'og:image', 'https://flamepost.in/assets/company-icon.png');
     setMeta('property', 'og:image:width', '1200');
     setMeta('property', 'og:image:height', '630');
     setMeta('property', 'og:locale', 'en_IN');
@@ -465,15 +465,14 @@ const NewsLetter: React.FC = () => {
     setMeta('name', 'twitter:card', 'summary_large_image');
     setMeta('name', 'twitter:title', SEO_TITLE);
     setMeta('name', 'twitter:description', SEO_DESCRIPTION);
-    setMeta('name', 'twitter:image', 'https://openroot.in/assets/company-icon.png');
-    setMeta('name', 'twitter:site', '@OpenrootSystems');
+    setMeta('name', 'twitter:image', 'https://flamepost.in/assets/company-icon.png');
 
     setMeta('name', 'geo.region', 'IN-WB');
     setMeta('name', 'geo.placename', 'Kolkata, West Bengal, India');
     setMeta('name', 'geo.position', '22.5726;88.3639');
     setMeta('name', 'ICBM', '22.5726, 88.3639');
 
-    setLink('canonical', 'https://openroot.in/newsletter');
+    setLink('canonical', 'https://flamepost.in/newsletter');
 
     injectJsonLd('xj-schema-website', WEBSITE_SCHEMA);
     injectJsonLd('xj-schema-itemlist', ITEMLIST_SCHEMA);
@@ -533,7 +532,7 @@ const NewsLetter: React.FC = () => {
   useEffect(() => {
     if (!HAS_LOCAL) return;
     const handler = (ev: StorageEvent) => {
-      if (ev.key !== 'openrootUserUID' && ev.key !== 'newsletter_current_uid') return;
+      if (ev.key !== 'flamepostUserUID' && ev.key !== 'newsletter_current_uid') return;
       if (!ev.newValue || ev.newValue === userUID) return;
       safeSet('newsletter_current_uid', ev.newValue);
       setTimeout(() => window.location.reload(), 80);
@@ -588,22 +587,22 @@ const NewsLetter: React.FC = () => {
 
   // ── Render ──────────────────────────────────────────────────
   return (
-    <div className="openroot-news">
+    <div className="flamepost-news">
       {toast && <Toast message={toast} />}
 
-      <header className="openroot-news__header" role="banner">
-        <a className="openroot-news__brand" href="#" onClick={goHome}>
+      <header className="flamepost-news__header" role="banner">
+        <a className="flamepost-news__brand" href="#" onClick={goHome}>
           #NewsLetter
         </a>
 
-        <nav className="openroot-news__nav" aria-label="Main Navigation">
+        <nav className="flamepost-news__nav" aria-label="Main Navigation">
           {/* Desktop links — shown at ≥900px */}
-          <div className="openroot-news__links">
+          <div className="flamepost-news__links">
             {NAV_ITEMS.map(({ label, href, accent, isHome }) => (
               <a
                 key={label}
                 href={href}
-                className={`openroot-news__navlink openroot-news__navlink--${accent}`}
+                className={`flamepost-news__navlink flamepost-news__navlink--${accent}`}
                 onClick={isHome ? goHome : undefined}
               >
                 {label}
@@ -615,23 +614,23 @@ const NewsLetter: React.FC = () => {
           <button
             ref={menuBtnRef}
             type="button"
-            className={`openroot-news__toggle${menuOpen ? ' is-open' : ''}`}
+            className={`flamepost-news__toggle${menuOpen ? ' is-open' : ''}`}
             aria-haspopup="true"
             aria-expanded={menuOpen}
             aria-controls="newsMenu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMenuOpen(prev => !prev)}
           >
-            <span className="openroot-news__line" />
-            <span className="openroot-news__line" />
-            <span className="openroot-news__line" />
+            <span className="flamepost-news__line" />
+            <span className="flamepost-news__line" />
+            <span className="flamepost-news__line" />
           </button>
         </nav>
 
         <ul
           id="newsMenu"
           ref={menuDropdownRef}
-          className={`openroot-news__menu${menuOpen ? ' is-open' : ''}`}
+          className={`flamepost-news__menu${menuOpen ? ' is-open' : ''}`}
           aria-hidden={menuOpen ? undefined : true}
           inert={!menuOpen || undefined}
         >
@@ -639,7 +638,7 @@ const NewsLetter: React.FC = () => {
             <li key={label}>
               <a
                 href={href}
-                className={`openroot-news__menulink openroot-news__menulink--${accent}`}
+                className={`flamepost-news__menulink flamepost-news__menulink--${accent}`}
                 onClick={e => {
                   if (isHome) goHome(e);
                   setMenuOpen(false);
@@ -652,10 +651,10 @@ const NewsLetter: React.FC = () => {
         </ul>
       </header>
 
-      <main className="openroot-news__container">
+      <main className="flamepost-news__container">
         {/* Hidden SEO content: visible to crawlers and screen readers' context,
             invisible to sighted users. */}
-        <div className="openroot-news__sr" aria-hidden="true">
+        <div className="flamepost-news__sr" aria-hidden="true">
           <h1>NewsLetter — Government Jobs India 2026 | Sarkari Naukri | ITI, UG/PG, PSU Recruitment</h1>
           <p>
             Find the latest government job vacancies in India 2026. Browse Central Government jobs,
@@ -674,12 +673,12 @@ const NewsLetter: React.FC = () => {
         </div>
 
         <Section id="jobs-section" titleId="jobs-title" title="Govt. job updates" accent="pink" count={JOB_CARDS.length}>
-          <div className="openroot-news__filters" role="toolbar" aria-label="Filter jobs">
+          <div className="flamepost-news__filters" role="toolbar" aria-label="Filter jobs">
             {(['all', 'central', 'state', 'psu'] as FilterType[]).map(f => (
               <button
                 key={f}
                 type="button"
-                className={`openroot-news__filter${jobFilter === f ? ' is-active' : ''}`}
+                className={`flamepost-news__filter${jobFilter === f ? ' is-active' : ''}`}
                 data-filter={f}
                 aria-pressed={jobFilter === f}
                 onClick={() => setJobFilter(f)}
@@ -712,10 +711,10 @@ const NewsLetter: React.FC = () => {
         </Section>
       </main>
 
-      <footer className="openroot-news__footer" role="contentinfo">
-        <p>&copy; 2026 Openroot Systems. All rights reserved.</p>
+      <footer className="flamepost-news__footer" role="contentinfo">
+        <p>&copy; 2026 Openroot Systems. Flamepost is its product brand.</p>
         <p>Made for students and job seekers.</p>
-        <p className="openroot-news__version" aria-hidden="true">Version 2026.2</p>
+        <p className="flamepost-news__version" aria-hidden="true">Version 2026.2</p>
       </footer>
     </div>
   );

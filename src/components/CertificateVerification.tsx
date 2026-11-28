@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import "./styles/CertificateVerification.css";
+import { CERTIFICATE_ISSUER_NAME } from "../config/brandConfig";
 
 interface StudentRecord {
   "Certificate ID"?: string;
@@ -75,10 +76,10 @@ export default function CertificateVerification() {
         <div className="cert-card">
           <div className="cert-header">
             <div>
-              <p className="cert-kicker">Openroot Systems</p>
+              <p className="cert-kicker">Flamepost</p>
               <h1 className="cert-title">Certificate Verification</h1>
               <p className="cert-subtitle">
-                Enter your Certificate ID or scan the QR code printed on your certificate to verify its authenticity instantly.
+                Enter your Certificate ID or scan its QR code to check the record. Certificates on this platform are issued by {CERTIFICATE_ISSUER_NAME}.
               </p>
             </div>
 
@@ -123,6 +124,7 @@ export default function CertificateVerification() {
 
           {result && result !== "notfound" && (
             <div className="cert-result-card">
+              <p><b>Issuing business:</b> {CERTIFICATE_ISSUER_NAME}</p>
               <div className="cert-badge">✓ VERIFIED</div>
 
               <div className="cert-result-grid">

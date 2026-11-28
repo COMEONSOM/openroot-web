@@ -5,13 +5,13 @@ import { Link } from "react-router-dom";
 const FaqModal = lazy(() => import("../components/FaqModal"));
 
 // ─── Admin session keys ───────────────────────────────────────
-const ADMIN_SESSION_KEY = "openrootAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "openroot-admin-session-sync";
+const ADMIN_SESSION_KEY = "flamepostAdmin";
+const ADMIN_SESSION_SYNC_EVENT = "flamepost-admin-session-sync";
 
 // ─── Student database URL ─────────────────────────────────────
 const STUDENT_DATABASE_URL =
   import.meta.env.VITE_STUDENT_DATABASE_URL ??
-  "https://comeonsom.github.io/openroot-student-database/";
+  "https://comeonsom.github.io/flamepost-student-database/";
 
 // ─── Types ────────────────────────────────────────────────────
 
@@ -40,7 +40,7 @@ const TRUST_BADGES = [
   },
   {
     src: "/assets/msme-logo.avif",
-    alt: "MSME Registered",
+    alt: "Openroot Systems MSME Registration",
     width: 80,
     height: 40,
   },
@@ -55,11 +55,11 @@ const TRUST_BADGES = [
 const SITEMAP_LINKS: FooterLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Founder Details", href: "/founder" },
-  { label: "Incorporation Details", href: "/openroot-systems" },
+  { label: "Business & Brand Information", href: "/flamepost-systems" },
   { label: "Released Softwares", href: "/softwares" },
   {
     label: "Watch Content",
-    href: "https://www.youtube.com/@openrootsystems",
+    href: "https://www.youtube.com/@flamepostsystems",
     rel: "noopener noreferrer",
     target: "_blank",
   },
@@ -261,7 +261,7 @@ export default function Footer() {
 
         <div className="or-footer-license">
           <span className="or-footer-license-text">
-            © 2026 Openroot Systems. All rights reserved.
+            © 2026 Openroot Systems. Flamepost is its product brand.
           </span>
           <span className="or-footer-location">Kolkata, West Bengal, India</span>
         </div>

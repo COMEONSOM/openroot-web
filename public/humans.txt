@@ -1,8 +1,9 @@
 /* TEAM */
 
-Organization: Openroot Systems
-Official Website: https://openroot.in
-MSME Registration: UDYAM-WB-14-0263034
+Registered Business: Openroot Systems
+Product Brand: Flamepost
+Official Website: https://flamepost.in
+Openroot Systems UDYAM Registration: UDYAM-WB-14-0263034
 
 Founder & Developer:
   Name: Somnath Banerjee
@@ -10,7 +11,7 @@ Founder & Developer:
   LinkedIn: https://www.linkedin.com/in/comeonsom/
   GitHub: https://github.com/COMEONSOM
   Twitter/X: https://x.com/comeonsom_
-  Profile: https://openroot.in/founder
+  Profile: https://flamepost.in/founder
 
 /* THANKS */
 
@@ -37,7 +38,8 @@ Founder & Developer:
 
 /* LEGAL */
 
-  Openroot Systems is a registered MSME under the Government of India.
-  UDYAM Registration Number: UDYAM-WB-14-0263034
+  Flamepost is an independent digital product brand owned and operated by Openroot Systems, an MSME-registered business.
+  Openroot Systems UDYAM Registration Number: UDYAM-WB-14-0263034
   Based in West Bengal, India.
-  The only official website is https://openroot.in
+  The only official website is https://flamepost.in
+  Independent Openroot Systems products include Nior AI by Openroot Systems and the Openroot G Drive Automation System.

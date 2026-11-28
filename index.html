@@ -5,6 +5,7 @@
     (function () {
       try {
         var saved =
+          localStorage.getItem("flamepost-theme-mode") ||
           localStorage.getItem("ot-theme-mode") ||
           localStorage.getItem("ot-theme");
 
@@ -27,32 +28,32 @@
   <meta name="color-scheme" content="light dark" />
 
   <title>
-    Openroot Systems | Software Solutions, Finance & AI Learning Programs, Government Job Updates
+    Flamepost | Software Solutions, Finance & AI Learning Programs, Government Job Updates
   </title>
 
   <meta
     name="description"
-    content="Openroot Systems is a registered company under the Government of India. We develop custom software solutions as well as free-to-use innovative software. We also conduct AI prompt engineering and finance learning programs. After multiple requests from our students, we also started providing government job updates through our newsletter."
+    content="Flamepost is an independent digital product brand by Openroot Systems, an MSME-registered business. Explore custom software, AI tools, browser extensions, practical learning programs and free productivity tools."
   />
 
   <meta name="robots" content="index, follow" />
-  <meta name="author" content="Openroot Systems" />
+  <meta name="author" content="Flamepost" />
   <meta name="language" content="English" />
   <meta name="geo.region" content="IN-WB" />
   <meta name="geo.country" content="India" />
 
-  <link rel="canonical" href="https://openroot.in/" />
+  <link rel="canonical" href="https://flamepost.in/" />
 
   <link
     rel="sitemap"
     type="application/xml"
-    href="https://openroot.in/sitemap.xml"
+    href="https://flamepost.in/sitemap.xml"
   />
 
   <link
     rel="icon"
-    type="image/x-icon"
-    href="%BASE_URL%favicon.ico?v=20261005-2"
+    type="image/png"
+    href="%BASE_URL%assets/company-icon.png?v=20261128-1"
   />
 
   <link
@@ -60,8 +61,8 @@
     href="%BASE_URL%logo.png?v=20261005-2"
   />
 
-  <meta name="apple-mobile-web-app-title" content="Openroot Systems" />
-  <meta name="application-name" content="Openroot Systems" />
+  <meta name="apple-mobile-web-app-title" content="Flamepost" />
+  <meta name="application-name" content="Flamepost" />
   <meta name="theme-color" content="#0a0a0a" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,20 +99,20 @@
 
   <meta
     property="og:title"
-    content="Openroot Systems | Software Solutions & AI Learning Programs"
+    content="Flamepost | Software Solutions & AI Learning Programs"
   />
   <meta
     property="og:description"
-    content="Openroot Systems is a registered company under the Government of India providing custom software, AI learning programs and innovative free-to-use software."
+    content="Flamepost is a digital product brand owned and operated by Openroot Systems, an MSME-registered business providing software, learning programs and free productivity tools."
   />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://openroot.in/" />
-  <meta property="og:site_name" content="Openroot Systems" />
+  <meta property="og:url" content="https://flamepost.in/" />
+  <meta property="og:site_name" content="Flamepost" />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:country-name" content="India" />
   <meta
     property="og:image"
-    content="https://openroot.in/assets/company-icon.png"
+    content="https://flamepost.in/assets/company-icon.png"
   />
 
   <meta
@@ -120,38 +121,55 @@
   />
   <meta
     name="twitter:title"
-    content="Openroot Systems | Software Solutions & AI Learning Programs"
+    content="Flamepost | Software Solutions & AI Learning Programs"
   />
   <meta
     name="twitter:description"
-    content="Custom software, AI learning programs and innovative free-to-use software."
+    content="Flamepost by Openroot Systems: custom software, AI tools, practical learning and free productivity tools."
   />
   <meta
     name="twitter:image"
-    content="https://openroot.in/assets/company-icon.png"
+    content="https://flamepost.in/assets/company-icon.png"
   />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "@id": "https://openroot.in/#organization",
-      "name": "Openroot Systems",
-      "url": "https://openroot.in",
-      "logo": "https://openroot.in/logo.png",
-      "description": "Openroot Systems is a registered company under the Government of India providing custom software, AI learning programs and innovative free-to-use software.",
-      "founder": {
-        "@type": "Person",
-        "name": "Somnath Banerjee"
-      },
-      "identifier": {
-        "@type": "PropertyValue",
-        "name": "UDYAM Registration",
-        "value": "UDYAM-WB-14-0263034"
-      },
-      "sameAs": [
-        "https://github.com/COMEONSOM",
-        "https://www.linkedin.com/in/comeonsom/"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://flamepost.in/#organization",
+          "name": "Openroot Systems",
+          "legalName": "Openroot Systems",
+          "url": "https://flamepost.in/flamepost-systems",
+          "description": "Openroot Systems is the MSME-registered business that owns and operates the Flamepost digital product brand.",
+          "founder": { "@type": "Person", "name": "Somnath Banerjee" },
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "Udyam Registration",
+            "value": "UDYAM-WB-14-0263034"
+          },
+          "brand": { "@id": "https://flamepost.in/#brand" },
+          "owns": { "@id": "https://flamepost.in/#product" }
+        },
+        {
+          "@type": "Brand",
+          "@id": "https://flamepost.in/#brand",
+          "name": "Flamepost",
+          "url": "https://flamepost.in",
+          "description": "The independent digital product brand owned and operated by Openroot Systems.",
+          "owner": { "@id": "https://flamepost.in/#organization" }
+        },
+        {
+          "@type": "Product",
+          "@id": "https://flamepost.in/#product",
+          "name": "Flamepost",
+          "url": "https://flamepost.in",
+          "category": "Digital products and platform",
+          "brand": { "@id": "https://flamepost.in/#brand" },
+          "owner": { "@id": "https://flamepost.in/#organization" },
+          "description": "Flamepost is a digital product brand by Openroot Systems, offering software, learning programs and free productivity tools."
+        }
       ]
     }
   </script>
@@ -160,11 +178,12 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "@id": "https://openroot.in/#website",
-      "name": "Openroot Systems",
-      "url": "https://openroot.in",
+      "@id": "https://flamepost.in/#website",
+      "name": "Flamepost",
+      "url": "https://flamepost.in",
+      "about": { "@id": "https://flamepost.in/#brand" },
       "publisher": {
-        "@id": "https://openroot.in/#organization"
+        "@id": "https://flamepost.in/#organization"
       }
     }
   </script>

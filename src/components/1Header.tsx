@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * HEADER COMPONENT — OPENROOT
+ * HEADER COMPONENT — FLAMEPOST
  * VERSION: 2026.11 — fixed route paths + removed dead code
  * FIX: Added explicit width/height on logo image (CLS fix)
  *      Report: image served at 497x115 displayed at 197x45,
@@ -23,8 +23,8 @@ import { Link, useNavigate } from "react-router-dom";
 import "./styles/Header.css";
 
 // ── Constants ─────────────────────────────────────────────────
-const ADMIN_SESSION_KEY = "openrootAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "openroot-admin-session-sync";
+const ADMIN_SESSION_KEY = "flamepostAdmin";
+const ADMIN_SESSION_SYNC_EVENT = "flamepost-admin-session-sync";
 
 // ── Types ──────────────────────────────────────────────────────
 interface AdminData {
@@ -135,7 +135,7 @@ const Header = () => {
       return;
     }
     if (user) {
-      sessionStorage.setItem("openrootOpenProfileDetails", "1");
+      sessionStorage.setItem("flamepostOpenProfileDetails", "1");
       navigate("/userlogin");
       return;
     }
@@ -169,9 +169,9 @@ const Header = () => {
                 and serve it at that size to save the 4.5 KiB.
             */}
             <img
-              src="/assets/openroot-white-nobg.avif"
+              src="/assets/flamepost-white-nobg.png"
               className="header-logo-img"
-              alt="Openroot"
+              alt="Flamepost"
               fetchPriority="high"
               decoding="async"
               width={197}

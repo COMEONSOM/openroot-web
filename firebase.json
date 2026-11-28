@@ -74,7 +74,29 @@
             "value": "www.openroot.in"
           }
         ],
-        "destination": "https://openroot.in/:splat",
+        "destination": "https://flamepost.in/:splat",
+        "type": 301
+      },
+      {
+        "source": "/**",
+        "has": [
+          {
+            "type": "host",
+            "value": "openroot.in"
+          }
+        ],
+        "destination": "https://flamepost.in/:splat",
+        "type": 301
+      },
+      {
+        "source": "/**",
+        "has": [
+          {
+            "type": "host",
+            "value": "www.flamepost.in"
+          }
+        ],
+        "destination": "https://flamepost.in/:splat",
         "type": 301
       }
     ],

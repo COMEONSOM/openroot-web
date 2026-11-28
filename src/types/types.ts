@@ -12,7 +12,7 @@ export type WithVars = CSSProperties & Record<`--${string}`, string | number>;
 
 // OFFER CARD DATA SHAPE — USED IN WhatWeOffer.tsx AND data.tsx
 export interface OfferCard {
-  tag:        string;       // BADGE LABEL e.g. "Openroot Classes"
+  tag:        string;       // BADGE LABEL e.g. "Flamepost Classes"
   title:      string;       // CARD HEADLINE
   intro:      ReactNode;    // INTRO PARAGRAPH — JSX SUPPORTED
   subheading: string;       // SUBHEADING TEXT ABOVE BULLET LIST

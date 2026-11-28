@@ -41,8 +41,8 @@ type Step =
   | "profile"
   | "confirmLogout";
 
-const ADMIN_SESSION_KEY = "openrootAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "openroot-admin-session-sync";
+const ADMIN_SESSION_KEY = "flamepostAdmin";
+const ADMIN_SESSION_SYNC_EVENT = "flamepost-admin-session-sync";
 const ADMIN_LOCAL_STORAGE_KEY = "adminLoggedIn";
 
 // ── Allowed email list (comma-separated in VITE_ADMIN_ALLOWED_EMAILS)
@@ -116,7 +116,7 @@ const emitAdminSessionSync = () => {
 
 const getAdminUsername = (email: string): string => {
   const base = email.split("@")[0]?.toLowerCase().trim() || "admin";
-  return `${base}@openroot`;
+  return `${base}@flamepost`;
 };
 
 // ── Icons ─────────────────────────────────────────────────────
@@ -249,7 +249,7 @@ export default memo(function AdminLogin({
 
   // Tell the header chooser this modal is on screen
   useEffect(() => {
-    window.dispatchEvent(new Event("openroot-auth-modal-ready"));
+    window.dispatchEvent(new Event("flamepost-auth-modal-ready"));
   }, []);
 
   // Close with Escape (not while the success screen is showing)
@@ -368,9 +368,9 @@ export default memo(function AdminLogin({
   );
 
   return (
-    <div className="openroot-admin" role="presentation">
+    <div className="flamepost-admin" role="presentation">
       <div
-        className="openroot-admin__card"
+        className="flamepost-admin__card"
         ref={cardRef}
         role="dialog"
         aria-modal="true"
@@ -378,12 +378,12 @@ export default memo(function AdminLogin({
         onKeyDown={handleKeyDown}
       >
         {/* TOP BAR */}
-        <header className="openroot-admin__bar">
-          <span className="openroot-admin__bar-title">Openroot admin</span>
+        <header className="flamepost-admin__bar">
+          <span className="flamepost-admin__bar-title">Flamepost admin</span>
           {step !== "success" && (
             <button
               type="button"
-              className="openroot-admin__close"
+              className="flamepost-admin__close"
               onClick={onClose}
               aria-label="Close"
             >
@@ -392,31 +392,31 @@ export default memo(function AdminLogin({
           )}
         </header>
 
-        <div className="openroot-admin__body">
+        <div className="flamepost-admin__body">
           {/* ── Initial: credential form ── */}
           {step === "initial" && (
-            <div className="openroot-admin__stack">
+            <div className="flamepost-admin__stack">
               <div>
-                <span className="openroot-admin__label">
+                <span className="flamepost-admin__label">
                   Authorised personnel only
                 </span>
-                <h2 id="admin-title" className="openroot-admin__h2">
+                <h2 id="admin-title" className="flamepost-admin__h2">
                   Sign in to the admin portal.
                 </h2>
-                <p className="openroot-admin__text">
+                <p className="flamepost-admin__text">
                   Enter your email and password to continue.
                 </p>
               </div>
 
-              <div className="openroot-admin__fields">
-                <div className="openroot-admin__field">
-                  <label htmlFor="admin-email" className="openroot-admin__field-label">
+              <div className="flamepost-admin__fields">
+                <div className="flamepost-admin__field">
+                  <label htmlFor="admin-email" className="flamepost-admin__field-label">
                     Email address
                   </label>
                   <input
                     id="admin-email"
                     type="email"
-                    className="openroot-admin__input"
+                    className="flamepost-admin__input"
                     placeholder="example@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -426,14 +426,14 @@ export default memo(function AdminLogin({
                   />
                 </div>
 
-                <div className="openroot-admin__field">
-                  <label htmlFor="admin-password" className="openroot-admin__field-label">
+                <div className="flamepost-admin__field">
+                  <label htmlFor="admin-password" className="flamepost-admin__field-label">
                     Password
                   </label>
                   <input
                     id="admin-password"
                     type="password"
-                    className="openroot-admin__input"
+                    className="flamepost-admin__input"
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -445,14 +445,14 @@ export default memo(function AdminLogin({
               </div>
 
               {!!errorMessage && (
-                <p className="openroot-admin__alert" role="alert">
+                <p className="flamepost-admin__alert" role="alert">
                   {errorMessage}
                 </p>
               )}
 
               <button
                 type="button"
-                className="openroot-admin__button openroot-admin__button--ink openroot-admin__button--full"
+                className="flamepost-admin__button flamepost-admin__button--ink flamepost-admin__button--full"
                 onClick={() => void handleLogin()}
                 disabled={loading}
                 aria-busy={loading}
@@ -464,59 +464,59 @@ export default memo(function AdminLogin({
 
           {/* ── Verifying ── */}
           {step === "verifying" && (
-            <div className="openroot-admin__status" role="status">
-              <h3 id="admin-title" className="openroot-admin__h3">
+            <div className="flamepost-admin__status" role="status">
+              <h3 id="admin-title" className="flamepost-admin__h3">
                 Verifying credentials…
               </h3>
-              <p className="openroot-admin__text">Please wait a moment.</p>
-              <div className="openroot-admin__track" aria-hidden="true">
-                <span className="openroot-admin__track-fill" />
+              <p className="flamepost-admin__text">Please wait a moment.</p>
+              <div className="flamepost-admin__track" aria-hidden="true">
+                <span className="flamepost-admin__track-fill" />
               </div>
             </div>
           )}
 
           {/* ── Success ── */}
           {step === "success" && (
-            <div className="openroot-admin__status" role="status">
-              <div className="openroot-admin__lottie-box">
+            <div className="flamepost-admin__status" role="status">
+              <div className="flamepost-admin__lottie-box">
                 {successAnimation && (
                   <Suspense fallback={null}>
                     <Lottie
-                      className="openroot-admin__lottie"
+                      className="flamepost-admin__lottie"
                       animationData={successAnimation}
                       loop={false}
                     />
                   </Suspense>
                 )}
               </div>
-              <h3 id="admin-title" className="openroot-admin__h3">
+              <h3 id="admin-title" className="flamepost-admin__h3">
                 Access granted
               </h3>
-              <p className="openroot-admin__text">Welcome back, admin.</p>
+              <p className="flamepost-admin__text">Welcome back, admin.</p>
             </div>
           )}
 
           {/* ── Error ── */}
           {step === "error" && (
-            <div className="openroot-admin__status" role="alert">
-              <div className="openroot-admin__lottie-box">
+            <div className="flamepost-admin__status" role="alert">
+              <div className="flamepost-admin__lottie-box">
                 {failedAnimation && (
                   <Suspense fallback={null}>
                     <Lottie
-                      className="openroot-admin__lottie"
+                      className="flamepost-admin__lottie"
                       animationData={failedAnimation}
                       loop={false}
                     />
                   </Suspense>
                 )}
               </div>
-              <h3 id="admin-title" className="openroot-admin__h3">
+              <h3 id="admin-title" className="flamepost-admin__h3">
                 Authentication failed
               </h3>
-              <p className="openroot-admin__text">{errorMessage}</p>
+              <p className="flamepost-admin__text">{errorMessage}</p>
               <button
                 type="button"
-                className="openroot-admin__button openroot-admin__button--ink"
+                className="flamepost-admin__button flamepost-admin__button--ink"
                 onClick={() => setStep("initial")}
               >
                 <RetryIcon />
@@ -527,31 +527,31 @@ export default memo(function AdminLogin({
 
           {/* ── Profile ── */}
           {step === "profile" && adminData && (
-            <div className="openroot-admin__stack">
-              <div className="openroot-admin__identity">
-                <div className="openroot-admin__avatar" aria-hidden="true">
+            <div className="flamepost-admin__stack">
+              <div className="flamepost-admin__identity">
+                <div className="flamepost-admin__avatar" aria-hidden="true">
                   A
                 </div>
-                <div className="openroot-admin__identity-copy">
-                  <span className="openroot-admin__chip">
+                <div className="flamepost-admin__identity-copy">
+                  <span className="flamepost-admin__chip">
                     <ShieldIcon />
                     Verified admin
                   </span>
-                  <h3 id="admin-title" className="openroot-admin__h3">
+                  <h3 id="admin-title" className="flamepost-admin__h3">
                     {adminData.username}
                   </h3>
                 </div>
               </div>
 
-              <dl className="openroot-admin__rows">
-                <div className="openroot-admin__row">
+              <dl className="flamepost-admin__rows">
+                <div className="flamepost-admin__row">
                   <dt>Role</dt>
                   <dd>{adminData.role}</dd>
                 </div>
-                <div className="openroot-admin__row">
+                <div className="flamepost-admin__row">
                   <dt>Status</dt>
                   <dd>
-                    <span className="openroot-admin__dot" aria-hidden="true" />
+                    <span className="flamepost-admin__dot" aria-hidden="true" />
                     Active
                   </dd>
                 </div>
@@ -559,7 +559,7 @@ export default memo(function AdminLogin({
 
               <button
                 type="button"
-                className="openroot-admin__button openroot-admin__button--line"
+                className="flamepost-admin__button flamepost-admin__button--line"
                 onClick={() => setStep("confirmLogout")}
               >
                 <LogoutIcon />
@@ -570,17 +570,17 @@ export default memo(function AdminLogin({
 
           {/* ── Confirm logout ── */}
           {step === "confirmLogout" && (
-            <div className="openroot-admin__status">
-              <h3 id="admin-title" className="openroot-admin__h3">
+            <div className="flamepost-admin__status">
+              <h3 id="admin-title" className="flamepost-admin__h3">
                 Sign out?
               </h3>
-              <p className="openroot-admin__text">
+              <p className="flamepost-admin__text">
                 The admin session will end. You will need to sign in again.
               </p>
-              <div className="openroot-admin__pair">
+              <div className="flamepost-admin__pair">
                 <button
                   type="button"
-                  className="openroot-admin__button openroot-admin__button--coral"
+                  className="flamepost-admin__button flamepost-admin__button--coral"
                   onClick={handleLogout}
                 >
                   <LogoutIcon />
@@ -588,7 +588,7 @@ export default memo(function AdminLogin({
                 </button>
                 <button
                   type="button"
-                  className="openroot-admin__button openroot-admin__button--line"
+                  className="flamepost-admin__button flamepost-admin__button--line"
                   onClick={() => setStep("profile")}
                 >
                   Cancel

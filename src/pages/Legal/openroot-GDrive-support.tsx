@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "/logo.png";
+import logo from "/assets-gdrive/logo.png";
 
 import styles from "./OpenrootGDriveSupport.module.css";
 
@@ -72,9 +72,9 @@ const helpCards: HelpCard[] = [
   {
     title: "Project Website",
     description:
-      "Visit the main Openroot site for product information and updates.",
-    linkText: "openroot.in",
-    href: "https://openroot.in",
+      "Visit Openroot Systems' business information page and product directory.",
+    linkText: "Openroot Systems",
+    href: "https://flamepost.in/flamepost-systems",
   },
 
   {
@@ -82,7 +82,7 @@ const helpCards: HelpCard[] = [
     description:
       "Read how the extension handles user data and permissions.",
     linkText: "View Policy",
-    href: "https://openroot.in/privacy-policy",
+    href: "https://flamepost.in/privacy-policy",
   },
 
   {
@@ -145,7 +145,7 @@ export default function OpenrootGDriveSupport() {
               </div>
 
               <div className={styles.brandSub}>
-                Support Center · Openroot GDrive
+                Support Center · Openroot G Drive
                 Automation System
               </div>
             </div>
@@ -164,7 +164,7 @@ export default function OpenrootGDriveSupport() {
             troubleshoot authentication,
             permission setup, privacy policy
             requirements, and general usage of the
-            Openroot GDrive Automation System.
+            Openroot G Drive Automation System.
           </p>
 
           <div className={styles.heroActions}>
@@ -176,7 +176,7 @@ export default function OpenrootGDriveSupport() {
             </a>
 
             <a
-              href="https://openroot.in/privacy-policy"
+              href="https://flamepost.in/privacy-policy"
               target="_blank"
               rel="noreferrer"
               className={styles.secondaryBtn}
@@ -444,7 +444,7 @@ export default function OpenrootGDriveSupport() {
             </a>
 
             <a
-              href="https://openroot.in"
+              href="https://flamepost.in/flamepost-systems"
               target="_blank"
               rel="noreferrer"
               className={

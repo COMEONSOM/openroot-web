@@ -188,22 +188,22 @@ const CoevasTerminal: React.FC = () => {
         <div className={styles.ghNavInner}>
           <div className={styles.ghNavLeft}>
             <a
-              href="https://openroot.in"
+              href="https://flamepost.in"
               className={styles.ghNavLogo}
               target="_blank"
               rel="noopener noreferrer"
-              title="Openroot Systems"
+              title="Flamepost"
             >
               <img
                 src="logo.png"
-                alt="Openroot Systems"
+                alt="Flamepost"
                 className={styles.ghNavLogoImg}
                 width={32}
                 height={32}
               />
             </a>
 
-            <span className={styles.ghNavBrand}>Openroot Systems</span>
+            <span className={styles.ghNavBrand}>Flamepost</span>
             <span className={styles.ghNavSep}>/</span>
             <span className={styles.ghNavRepo}>Coevas Terminal</span>
             <span className={`${styles.ghNavBadge} ${styles.rating}`}>
@@ -228,12 +228,12 @@ const CoevasTerminal: React.FC = () => {
         <header className={styles.repoHeader}>
           <div className={styles.repoTitleRow}>
             <RepoIcon className={styles.repoIcon} />
-            <h1 className={styles.repoTitle}>openroot-coevas-terminal</h1>
+            <h1 className={styles.repoTitle}>flamepost-coevas-terminal</h1>
             <span className={styles.repoVisibilityBadge}>Public</span>
           </div>
 
           <p className={styles.tagline}>
-            By Openroot Systems — fast, simple, and built for a clean Windows experience.
+            By Flamepost — fast, simple, and built for a clean Windows experience.
           </p>
         </header>
 
@@ -264,15 +264,15 @@ const CoevasTerminal: React.FC = () => {
 
               <p className={styles.infoPara}>
                 <strong>Coevas Terminal</strong> is a desktop application developed and distributed by{' '}
-                <strong>Openroot Systems</strong>{' '}
+                <strong>Flamepost</strong>{' '}
                 (
                 <a
-                  href="https://openroot.in"
+                  href="https://flamepost.in"
                   className={styles.inlineLink}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  openroot.in
+                  flamepost.in
                 </a>
                 ).
               </p>
@@ -408,7 +408,7 @@ const CoevasTerminal: React.FC = () => {
 
         <footer className={styles.footer}>
           <p className={styles.footerText}>
-            © 2026 <strong>Openroot Systems</strong>. All rights reserved.
+            © 2026 Openroot Systems. Flamepost is its product brand.
             &nbsp;·&nbsp;
             <Link to="/License" className={styles.footerLink}>
               License
@@ -420,7 +420,7 @@ const CoevasTerminal: React.FC = () => {
           </p>
 
           <p className={styles.footerSub}>
-            This software and this website are the intellectual property of Openroot Systems.
+            This software and this website are the intellectual property of Flamepost.
             Unauthorized redistribution or modification is prohibited.
           </p>
         </footer>

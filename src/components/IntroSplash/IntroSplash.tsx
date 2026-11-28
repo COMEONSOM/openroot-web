@@ -9,7 +9,7 @@ import {
 import GoToMainContent from "./GoToMainContent/GoToMainContent";
 import "./IntroSplash.css";
 
-export const DEFAULT_INTRO_ANIMATION_URL = "/intro/openroot-intro.html";
+export const DEFAULT_INTRO_ANIMATION_URL = "/intro/flamepost-intro.html";
 
 export interface IntroSplashProps {
   onEnterMainContent: () => void;
@@ -55,7 +55,7 @@ export default function IntroSplash({
     <section
       className={`intro-splash${isExiting ? " intro-splash--exiting" : ""}`}
       role="dialog"
-      aria-label="Openroot Systems introduction"
+      aria-label="Flamepost introduction"
       aria-modal="true"
       onKeyDown={keepFocusInIntro}
       onTransitionEnd={handleExitTransitionEnd}
@@ -63,7 +63,7 @@ export default function IntroSplash({
       <iframe
         className="intro-splash__frame"
         src={animationUrl}
-        title="Openroot Systems introductory animation"
+        title="Flamepost introductory animation"
         sandbox="allow-scripts"
         tabIndex={-1}
       />

@@ -16,7 +16,8 @@ import {
 
 export type ThemeMode = "light" | "dark" | "system";
 
-const STORAGE_KEY = "ot-theme-mode";
+const STORAGE_KEY = "flamepost-theme-mode";
+const PREVIOUS_STORAGE_KEY = "ot-theme-mode";
 const LEGACY_STORAGE_KEY = "ot-theme";
 const THEME_MODES: ThemeMode[] = ["light", "dark", "system"];
 
@@ -42,8 +43,25 @@ function readStoredMode(): ThemeMode {
     const savedMode = localStorage.getItem(STORAGE_KEY);
     if (isThemeMode(savedMode)) return savedMode;
 
+    const previousMode = localStorage.getItem(PREVIOUS_STORAGE_KEY);
+    if (isThemeMode(previousMode)) {
+      try {
+        localStorage.setItem(STORAGE_KEY, previousMode);
+      } catch {
+        // Keep using the existing value if migration cannot write.
+      }
+      return previousMode;
+    }
+
     const legacyMode = localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (legacyMode === "light" || legacyMode === "dark") return legacyMode;
+    if (legacyMode === "light" || legacyMode === "dark") {
+      try {
+        localStorage.setItem(STORAGE_KEY, legacyMode);
+      } catch {
+        // Keep using the existing value if migration cannot write.
+      }
+      return legacyMode;
+    }
   } catch {
     return "system";
   }

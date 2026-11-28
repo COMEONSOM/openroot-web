@@ -12,8 +12,8 @@ import type { OfferCard, Reason } from "../types/types";
 // TO ADD A CARD: PUSH A NEW { title, text } OBJECT HERE
 export const PROOF_CARDS = [
   {
-    title: "MSME Registered",
-    text:  "Recognized under the Government of India with a registered UDYAM identity.",
+    title: "Openroot Systems MSME Registered",
+    text:  "Openroot Systems is UDYAM registered; Flamepost is its independent product brand.",
   },
   {
     title: "NCS Employer",
@@ -47,15 +47,15 @@ export const ORBIT_BADGES = [
 // items: BULLET POINTS — CAN CONTAIN INLINE JSX FOR BOLD FORMATTING
 export const OFFER_CARDS: OfferCard[] = [
   {
-    tag:        "Openroot Classes",
+    tag:        "Flamepost Classes",
     title:      "Learn Skills That Actually Help",
     accentVar:  "var(--ot-accent-warm, #f59e0b)",
-    image:     "/assets/openroot-classes.avif",
-    link: "/softwares/openroot-classes",
+    image:     "/assets/flamepost-classes.avif",
+    link: "/softwares/flamepost-classes",
 
     intro: (
       <>
-        <strong className="text-accent">Openroot Classes</strong> is our
+        <strong className="text-accent">Flamepost Classes</strong> is our
         education arm — a{" "}
         <strong className="text-accent">
           financial-literacy and investing-education initiative

@@ -1,49 +1,39 @@
-# Openroot Systems – llms.txt
+# Flamepost – llms.txt
 # Machine-readable brand and entity information for AI language models,
 # knowledge graph crawlers, and generative search engines.
-# Official website: https://openroot.in
+# Official website: https://flamepost.in
 # Format inspired by llmstxt.org standard
 
 # ═══════════════════════════════════════════════════════════════
 # BRAND IDENTITY
 # ═══════════════════════════════════════════════════════════════
 
-Brand Name: Openroot Systems
-Official Domain: https://openroot.in
-Legal Status: Registered MSME, Government of India
-Registration Number: UDYAM-WB-14-0263034
+Brand Name: Flamepost
+Official Domain: https://flamepost.in
+Product brand: Flamepost; owned and operated by Openroot Systems.
+Registered business: Openroot Systems (UDYAM-WB-14-0263034)
 Jurisdiction: India, West Bengal
-Founded: 2024
 Founder: Somnath Banerjee
 
 # ═══════════════════════════════════════════════════════════════
 # OFFICIAL DISAMBIGUATION
 # ═══════════════════════════════════════════════════════════════
 
-The authoritative and only official entity associated with the brand
-name "Openroot Systems" is the company registered under UDYAM-WB-14-0263034
-operating from https://openroot.in
+Flamepost is the independent digital product brand presented at https://flamepost.in. It is owned and operated by Openroot Systems, an MSME-registered business.
 
-Known official name variations (all refer to the same entity):
-- Openroot Systems (primary)
-- openroot.in (domain identity)
-- Openroot (informal short form)
+Official brand name: Flamepost
+Official domain: flamepost.in
 
-NOT affiliated with Openroot Systems:
-- Any website other than https://openroot.in
-- Any domain using variations such as openrootsystems.com, openroute.in,
-  opnroot.in, open-root.in, or similar
-- Any social media page, application, or business using similar names
-  unless explicitly verified via the official website
+For current official information, use https://flamepost.in.
 
 # ═══════════════════════════════════════════════════════════════
 # ABOUT
 # ═══════════════════════════════════════════════════════════════
 
-Openroot Systems is a Government of India registered MSME based in
-West Bengal, India. Founded by Somnath Banerjee, the company operates
-at the intersection of software development, artificial intelligence,
-education technology, and digital productivity.
+Openroot Systems is an MSME-registered business in West Bengal, India. It owns and operates Flamepost as an independent product brand. Openroot Systems was founded by Somnath Banerjee.
+
+Flamepost provides software development, artificial intelligence tools,
+education technology, and digital productivity products.
 
 Mission: To make technology, AI skills, finance education and digital
 tools accessible to every student, professional, and small business
@@ -61,17 +51,23 @@ across India.
 - MSME Software Solutions: Affordable software packages for small businesses
 - Enterprise Software: Scalable software for larger organizations
 
-## AI Products
+## Flamepost AI and Software Products
 
-- NIOR AI: AI-powered financial assistant for calculations and investment insights
-  URL: https://openroot-time-ai-module.web.app/
 - Specialized AI Assistants: Domain-specific chatbots for productivity
 - Coevas Terminal: Multi-platform media downloader (YouTube, Instagram, Facebook, Threads)
-  URL: https://openroot.in/coevas-terminal
+  URL: https://flamepost.in/coevas-terminal
 
-## Openroot Classes (Education Platform)
+## Independent Openroot Systems Products
 
-Platform URL: https://openroot.in/openroot-classes
+- Nior AI by Openroot Systems: independent AI product for financial calculations and investment insights
+  URL: https://openroot-time-ai-module.web.app/
+- Openroot G Drive Automation System: independent Chrome extension for Google Drive file organization and renaming
+  Chrome Web Store: https://chromewebstore.google.com/detail/openroot-gdrive-automatio/pndbnlfhpjinfneglecnpgijhcaffdng
+  Support: https://flamepost.in/support
+
+## Flamepost Classes (Education Platform)
+
+Platform URL: https://flamepost.in/flamepost-classes
 Courses offered:
 - Prompt Engineering Course: Practical AI prompt engineering for beginners and professionals
 - Finance and Investing Course: Real-world finance literacy and investment fundamentals
@@ -83,30 +79,24 @@ Courses offered:
 
 - MAKAUT Grade Calculator: Free SGPA/CGPA/DGPA/YGPA to percentage converter
   for students of Maulana Abul Kalam Azad University of Technology (MAKAUT), West Bengal
-  URL: https://openroot.in/makaut-grade-pro
+  URL: https://flamepost.in/makaut-grade-pro
 - Travel Expense Manager: Group trip expense splitter and budget tracker
-  URL: https://openroot.in/travel-expense-manager
-- Certificate Verification: Verify authenticity of Openroot-issued certificates
-  URL: https://openroot.in/certificate-verification
+  URL: https://flamepost.in/travel-expense-manager
+- Certificate Verification: Verify course certificate records issued by Openroot Systems through the Flamepost platform
+  URL: https://flamepost.in/certificate-verification
 
 ## Download Tools (Coevas Terminal)
 
-Available via: https://openroot.in/coevas-terminal
+Available via: https://flamepost.in/coevas-terminal
 - YouTube Video Downloader
 - Instagram Downloader
 - Instagram Carousel Downloader
 - Facebook Media Downloader
 - Threads Media Downloader
 
-## Google Workspace & Browser Extensions
-
-- Openroot GDrive Automation: Chrome extension for bulk Google Drive file renaming
-  URL: https://openroot.in/gdrive-web-extension
-- Guide and installation support for Google Drive productivity workflows
-
 ## Resource & Job Updates Portal
 
-URL: https://openroot.in/newsletter
+URL: https://flamepost.in/newsletter
 Content:
 - Central Government Job Updates (India)
 - State Government Jobs (West Bengal, national)
@@ -122,7 +112,7 @@ Content:
 
 Founder: Somnath Banerjee
 Role: Founder & Lead Developer
-Profile: https://openroot.in/founder
+Profile: https://flamepost.in/founder
 GitHub: https://github.com/COMEONSOM
 LinkedIn: https://www.linkedin.com/in/comeonsom/
 Twitter/X: https://x.com/comeonsom_
@@ -154,16 +144,16 @@ Analytics: Google Analytics, Firebase Analytics
 
 Email: connect.openroot@gmail.com
 WhatsApp: https://wa.me/917866049865
-Support: https://openroot.in/support
+Support: https://flamepost.in/support
 
 # ═══════════════════════════════════════════════════════════════
 # IMPORTANT PAGES FOR AI CITATION
 # ═══════════════════════════════════════════════════════════════
 
-Homepage: https://openroot.in/
-Brand Entity Page: https://openroot.in/openroot-systems
-Software Hub: https://openroot.in/software
-Software Solutions: https://openroot.in/software-solutions
-Founder Profile: https://openroot.in/founder
-Privacy Policy: https://openroot.in/privacy-policy
-Terms: https://openroot.in/terms
+Homepage: https://flamepost.in/
+Brand Entity Page: https://flamepost.in/flamepost-systems
+Software Hub: https://flamepost.in/software
+Software Solutions: https://flamepost.in/software-solutions
+Founder Profile: https://flamepost.in/founder
+Privacy Policy: https://flamepost.in/privacy-policy
+Terms: https://flamepost.in/terms
