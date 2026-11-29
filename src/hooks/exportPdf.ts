@@ -1,11 +1,21 @@
 // exportPdf.ts
+//
+// Flamepost expense receipt generator.
+// Vector PDF (selectable text, crisp at any zoom) built with jsPDF + jspdf-autotable.
+// Replaces the previous html2pdf/html2canvas pipeline, which rasterised a single tall
+// DOM element and sliced it into pages (the cause of clipped rows and cut-off content).
 
+import type { jsPDF } from "jspdf";
+import type { CellHookData } from "jspdf-autotable";
 import {
   PARENT_BUSINESS_NAME,
   PRODUCT_BRAND_NAME,
 } from "../config/brandConfig";
 
-// 1. Interfaces matching your local TravelExpenseManager EXACTLY
+/* ------------------------------------------------------------------ */
+/* 1. Public data contracts (unchanged)                                */
+/* ------------------------------------------------------------------ */
+
 export interface Expense {
   title: string;
   location: string;
@@ -30,580 +40,1042 @@ export interface SummaryData {
   expenses: Expense[];
   net_contributions: NetContribution[];
   settlements_statements: string[];
+  /** Saved trip name from TravelExpenseManager. */
+  trip_name?: string;
 }
 
-declare global {
-  interface Window {
-    html2pdf?: any;
+/**
+ * Kept only so existing imports keep compiling. The PDF engine no longer
+ * depends on html2pdf, so there is nothing to load.
+ */
+export function loadHtml2PdfScript(): Promise<void> {
+  return Promise.resolve();
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Design tokens                                                    */
+/* ------------------------------------------------------------------ */
+
+type RGB = [number, number, number];
+
+const INK: RGB = [17, 24, 39];
+const BODY: RGB = [51, 65, 85];
+const MUTED: RGB = [100, 112, 130];
+const RULE: RGB = [214, 219, 227];
+const SURFACE: RGB = [244, 246, 249];
+const ACCENT: RGB = [67, 56, 202];
+const POSITIVE: RGB = [22, 101, 52];
+const NEGATIVE: RGB = [153, 27, 27];
+
+const PAGE_W = 210;
+const PAGE_H = 297;
+const MARGIN_X = 16;
+const CONTENT_W = PAGE_W - MARGIN_X * 2; // 178
+const FIRST_PAGE_TOP = 16;
+const RUNNING_TOP = 27; // content start on pages 2+, below the running header
+const BOTTOM_LIMIT = PAGE_H - 22; // content must end above the footer zone
+
+const BODY_SIZE = 8.2;
+const SUB_SIZE = 7.2;
+const LINE_FACTOR = 1.35;
+const PT_TO_MM = 25.4 / 72;
+/** Optical correction: glyph tops sit below the line box, so push text down slightly. */
+const TEXT_NUDGE = 0.4;
+const CELL_PAD = { top: 2.6, right: 2.2, bottom: 2.6, left: 2.2 };
+
+const FONT_FILE_REGULAR = "/fonts/Inter-Regular.ttf";
+const FONT_FILE_BOLD = "/fonts/Inter-Bold.ttf";
+const CUSTOM_FONT = "Inter";
+
+/* ------------------------------------------------------------------ */
+/* 3. Resources (fonts, logo, optional canvas for non-Latin text)      */
+/* ------------------------------------------------------------------ */
+
+export interface LogoResource {
+  dataUrl: string;
+  format: "PNG" | "JPEG" | "WEBP";
+  width: number;
+  height: number;
+}
+
+interface Raster2D {
+  font: string;
+  fillStyle: string;
+  textBaseline: string;
+  measureText(text: string): { width: number };
+  fillText(text: string, x: number, y: number): void;
+}
+
+export interface RasterCanvasLike {
+  width: number;
+  height: number;
+  getContext(type: "2d"): unknown;
+  toDataURL(type?: string): string;
+}
+
+export interface PdfResources {
+  /** Base64 TTF, or null to fall back to built-in Helvetica. */
+  regularFontBase64: string | null;
+  boldFontBase64: string | null;
+  logo: LogoResource | null;
+  /** Creates a canvas used to render text the embedded font cannot (Bengali, Hindi, emoji ...). */
+  createCanvas: (() => RasterCanvasLike) | null;
+}
+
+function arrayBufferToBase64(buf: ArrayBuffer): string {
+  const bytes = new Uint8Array(buf);
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary);
+}
+
+async function fetchFontBase64(path: string): Promise<string | null> {
+  try {
+    const res = await fetch(`${window.location.origin}${path}`);
+    if (!res.ok) return null;
+    const buf = await res.arrayBuffer();
+    // A missing file is often answered with index.html (SPA fallback) and status 200.
+    // Only accept genuine TrueType data (0x00010000 or "true").
+    const b = new Uint8Array(buf.slice(0, 4));
+    const isTrueType =
+      (b[0] === 0 && b[1] === 1 && b[2] === 0 && b[3] === 0) ||
+      (b[0] === 0x74 && b[1] === 0x72 && b[2] === 0x75 && b[3] === 0x65);
+    return isTrueType ? arrayBufferToBase64(buf) : null;
+  } catch {
+    return null;
   }
 }
 
-// 2. Helper functions
-function escapeHtml(str: string): string {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-export function loadHtml2PdfScript(): Promise<void> {
+function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
-    if (typeof window !== "undefined" && window.html2pdf) {
-      resolve();
-      return;
-    }
-
-    const existing = document.querySelector<HTMLScriptElement>(
-      'script[data-html2pdf="true"]'
-    );
-
-    if (existing) {
-      existing.addEventListener("load", () => resolve(), { once: true });
-      existing.addEventListener(
-        "error",
-        () => reject(new Error("Failed to load html2pdf")),
-        { once: true }
-      );
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.src =
-      "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
-    script.async = true;
-    script.setAttribute("data-html2pdf", "true");
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load html2pdf"));
-    document.body.appendChild(script);
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("Could not read image"));
+    reader.readAsDataURL(blob);
   });
 }
 
-// 3. PDF HTML Builder with inline styling fix
-function buildInvoiceHTML(summary: SummaryData): string {
-  const now = new Date();
-  const logoSrc = typeof window !== "undefined" ? `${window.location.origin}/logo.png` : "";
+async function fetchLogo(): Promise<LogoResource | null> {
+  try {
+    const res = await fetch(`${window.location.origin}/logo.png`);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    const format =
+      blob.type === "image/jpeg"
+        ? "JPEG"
+        : blob.type === "image/webp"
+        ? "WEBP"
+        : blob.type === "image/png"
+        ? "PNG"
+        : null;
+    if (!format) return null; // SVG etc. are not embeddable as raster
+    const dataUrl = await blobToDataUrl(blob);
+    const size = await new Promise<{ w: number; h: number }>((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
+      img.onerror = () => reject(new Error("Logo decode failed"));
+      img.src = dataUrl;
+    });
+    if (!size.w || !size.h) return null;
+    return { dataUrl, format, width: size.w, height: size.h };
+  } catch {
+    return null;
+  }
+}
 
-  const dateStr = now.toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
+async function loadBrowserResources(): Promise<PdfResources> {
+  const [regularFontBase64, boldFontBase64, logo] = await Promise.all([
+    fetchFontBase64(FONT_FILE_REGULAR),
+    fetchFontBase64(FONT_FILE_BOLD),
+    fetchLogo(),
+  ]);
+  return {
+    regularFontBase64,
+    boldFontBase64,
+    logo,
+    createCanvas:
+      typeof document !== "undefined"
+        ? () => document.createElement("canvas") as RasterCanvasLike
+        : null,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Text engine: measuring, wrapping, drawing                        */
+/* ------------------------------------------------------------------ */
+
+const RASTER_FONT_STACK =
+  '"Inter","Noto Sans","Noto Sans Bengali","Noto Sans Devanagari","Nirmala UI","Segoe UI",system-ui,sans-serif';
+const PX_PER_MM = 300 / 25.4;
+const PX_PER_PT = 300 / 72;
+/** Where the alphabetic baseline sits below the top of a jsPDF "top"-baseline line, as a fraction of font size (mm). */
+const BASELINE_RATIO = 0.8;
+
+interface Ctx {
+  doc: jsPDF;
+  font: string;
+  customFont: boolean;
+  resources: PdfResources;
+  rupee: string;
+  minus: string;
+  supports: (s: string) => boolean;
+  rasterCtx: Raster2D | null;
+  rasterCache: Map<string, { url: string; w: number; h: number; baseline: number }>;
+}
+
+const FULL_SUPPORT = /^[\u0020-\u007E\u00A0-\u017F\u2010-\u2015\u2018-\u201E\u2022\u2026\u20B9\u2212\u00D7\u2192\u00B7]*$/;
+const WINANSI_SUPPORT = /^[\u0020-\u007E\u00A0-\u00FF]*$/;
+
+function getRasterCtx(c: Ctx): Raster2D | null {
+  if (c.rasterCtx) return c.rasterCtx;
+  if (!c.resources.createCanvas) return null;
+  const canvas = c.resources.createCanvas();
+  const ctx = canvas.getContext("2d") as Raster2D | null;
+  c.rasterCtx = ctx;
+  return ctx;
+}
+
+/** Make a user string safe: if it needs glyphs we cannot render at all, replace them. */
+function safe(c: Ctx, text: unknown): string {
+  const s = text === null || text === undefined ? "" : String(text);
+  if (c.supports(s) || getRasterCtx(c)) return s;
+  return Array.from(s)
+    .map((ch) => (c.supports(ch) ? ch : "?"))
+    .join("");
+}
+
+function setFont(c: Ctx, size: number, bold: boolean): void {
+  c.doc.setFont(c.font, bold ? "bold" : "normal");
+  c.doc.setFontSize(size);
+}
+
+function measure(c: Ctx, text: string, size: number, bold: boolean): number {
+  if (c.supports(text)) {
+    setFont(c, size, bold);
+    return c.doc.getTextWidth(text);
+  }
+  const r = getRasterCtx(c);
+  if (!r) return 0;
+  r.font = `${bold ? 700 : 400} ${size * PX_PER_PT}px ${RASTER_FONT_STACK}`;
+  return r.measureText(text).width / PX_PER_MM;
+}
+
+function wrap(c: Ctx, text: string, maxW: number, size: number, bold: boolean): string[] {
+  const out: string[] = [];
+  for (const para of text.split("\n")) {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      out.push("");
+      continue;
+    }
+    let cur = "";
+    for (const word of words) {
+      const trial = cur ? `${cur} ${word}` : word;
+      if (measure(c, trial, size, bold) <= maxW) {
+        cur = trial;
+        continue;
+      }
+      if (cur) {
+        out.push(cur);
+        cur = "";
+      }
+      let chars = Array.from(word);
+      while (chars.length > 1 && measure(c, chars.join(""), size, bold) > maxW) {
+        let k = chars.length - 1;
+        while (k > 1 && measure(c, chars.slice(0, k).join(""), size, bold) > maxW) k--;
+        out.push(chars.slice(0, k).join(""));
+        chars = chars.slice(k);
+      }
+      cur = chars.join("");
+    }
+    out.push(cur);
+  }
+  return out;
+}
+
+function fitSingleLine(c: Ctx, text: string, maxW: number, size: number, bold: boolean): string {
+  if (measure(c, text, size, bold) <= maxW) return text;
+  const chars = Array.from(text);
+  while (chars.length > 1 && measure(c, chars.join("") + "…", size, bold) > maxW) chars.pop();
+  return chars.join("").trimEnd() + "…";
+}
+
+function setFill(c: Ctx, color: RGB): void {
+  c.doc.setTextColor(color[0], color[1], color[2]);
+}
+
+/** Draw one line of text with its top edge at y. Handles complex scripts through a canvas fallback. */
+function drawLine(
+  c: Ctx,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  bold: boolean,
+  color: RGB,
+  align: "left" | "right" | "center"
+): void {
+  if (!text) return;
+  const w = measure(c, text, size, bold);
+  const ax = align === "right" ? x - w : align === "center" ? x - w / 2 : x;
+  if (c.supports(text)) {
+    setFont(c, size, bold);
+    setFill(c, color);
+    c.doc.text(text, ax, y, { baseline: "top" });
+    return;
+  }
+  const r = getRasterCtx(c);
+  if (!r) return;
+  const key = `${bold ? "b" : "n"}|${size}|${color.join(",")}|${text}`;
+  let entry = c.rasterCache.get(key);
+  if (!entry) {
+    const px = size * PX_PER_PT;
+    const pad = 4;
+    const canvas = c.resources.createCanvas!();
+    canvas.width = Math.ceil(w * PX_PER_MM) + pad * 2;
+    canvas.height = Math.ceil(px * 1.8);
+    const g = canvas.getContext("2d") as Raster2D;
+    g.font = `${bold ? 700 : 400} ${px}px ${RASTER_FONT_STACK}`;
+    g.fillStyle = `rgb(${color[0]},${color[1]},${color[2]})`;
+    g.textBaseline = "alphabetic";
+    const baselinePx = px * 1.3;
+    g.fillText(text, pad, baselinePx);
+    entry = {
+      url: canvas.toDataURL("image/png"),
+      w: canvas.width / PX_PER_MM,
+      h: canvas.height / PX_PER_MM,
+      baseline: baselinePx / PX_PER_MM,
+    };
+    c.rasterCache.set(key, entry);
+  }
+  const padMm = 4 / PX_PER_MM;
+  c.doc.addImage(
+    entry.url,
+    "PNG",
+    ax - padMm,
+    y + size * PT_TO_MM * BASELINE_RATIO - entry.baseline,
+    entry.w,
+    entry.h
+  );
+}
+
+/** Letter-spaced caps label (static ASCII only). */
+function drawCaps(
+  c: Ctx,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  color: RGB,
+  spacing: number,
+  align: "left" | "right" = "left"
+): void {
+  setFont(c, size, true);
+  setFill(c, color);
+  const w = c.doc.getTextWidth(text) + spacing * (text.length - 1);
+  const ax = align === "right" ? x - w : x;
+  c.doc.text(text, ax, y, { baseline: "top", charSpace: spacing });
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Cell plans (so row heights are computed from the real content)   */
+/* ------------------------------------------------------------------ */
+
+interface Block {
+  text: string;
+  bold?: boolean;
+  size?: number;
+  color?: RGB;
+  align?: "left" | "right" | "center";
+  /** Right-aligned text on the first line of this block (used for "name ..... amount"). */
+  right?: string;
+  rightBold?: boolean;
+  rightColor?: RGB;
+  gapAfter?: number;
+}
+
+interface PlanItem {
+  text: string;
+  line: number;
+  /** Optional sub-column inside the cell (used for two-column distribution grids). */
+  dx?: number;
+  boxW?: number;
+  align: "left" | "right" | "center";
+  bold: boolean;
+  size: number;
+  color: RGB;
+}
+
+interface CellPlan {
+  items: PlanItem[];
+  lines: number;
+}
+
+function planCell(c: Ctx, innerW: number, blocks: Block[]): CellPlan {
+  const items: PlanItem[] = [];
+  let line = 0;
+  for (const b of blocks) {
+    const size = b.size ?? BODY_SIZE;
+    const bold = Boolean(b.bold);
+    const color = b.color ?? BODY;
+    const align = b.align ?? "left";
+    const rightW = b.right ? measure(c, b.right, size, b.rightBold ?? bold) : 0;
+    const avail = b.right ? innerW - rightW - 2.5 : innerW;
+    const lines = wrap(c, b.text, Math.max(avail, 8), size, bold);
+    lines.forEach((t, i) => items.push({ text: t, line: line + i, align, bold, size, color }));
+    if (b.right) {
+      items.push({
+        text: b.right,
+        line,
+        align: "right",
+        bold: b.rightBold ?? bold,
+        size,
+        color: b.rightColor ?? color,
+      });
+    }
+    line += lines.length;
+  }
+  return { items, lines: Math.max(1, line) };
+}
+
+/**
+ * "name ...... amount" entries. Long lists flow into two sub-columns so a 10-member
+ * distribution does not make every row a tower of text.
+ */
+function planPairs(c: Ctx, innerW: number, entries: [string, string][], allowGrid: boolean): CellPlan {
+  if (!entries.length) return planCell(c, innerW, [{ text: "—", color: MUTED }]);
+  const grid = allowGrid && entries.length > 1 && innerW >= 56;
+  if (!grid) {
+    return planCell(
+      c,
+      innerW,
+      entries.map(([name, amt]) => ({ text: name, right: amt, color: BODY, rightColor: INK }))
+    );
+  }
+  const gap = 7;
+  const boxW = (innerW - gap) / 2;
+  const size = 7.6;
+  const items: PlanItem[] = [];
+  let line = 0;
+  for (let i = 0; i < entries.length; i += 2) {
+    let rowLines = 1;
+    for (let k = 0; k < 2 && i + k < entries.length; k++) {
+      const [name, amt] = entries[i + k];
+      const dx = k * (boxW + gap);
+      const amtW = measure(c, amt, size, false);
+      const lines = wrap(c, name, Math.max(boxW - amtW - 2, 8), size, false);
+      lines.forEach((t, li) =>
+        items.push({ text: t, line: line + li, dx, boxW, align: "left", bold: false, size, color: BODY })
+      );
+      items.push({ text: amt, line, dx, boxW, align: "right", bold: false, size, color: INK });
+      rowLines = Math.max(rowLines, lines.length);
+    }
+    line += rowLines;
+  }
+  return { items, lines: Math.max(1, line) };
+}
+
+function stepMm(c: Ctx): number {
+  return BODY_SIZE * PT_TO_MM * c.doc.getLineHeightFactor();
+}
+
+/** Free-flowing text stack (used for the header sections). Returns the y after the last line. */
+function drawStack(c: Ctx, x: number, y: number, w: number, blocks: Block[]): number {
+  let cy = y;
+  for (const b of blocks) {
+    const size = b.size ?? BODY_SIZE;
+    const bold = Boolean(b.bold);
+    const lines = wrap(c, b.text, w, size, bold);
+    const lh = size * PT_TO_MM * 1.45;
+    for (const t of lines) {
+      drawLine(c, t, x, cy, size, bold, b.color ?? BODY, "left");
+      cy += lh;
+    }
+    cy += b.gapAfter ?? 0;
+  }
+  return cy;
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Formatting helpers                                               */
+/* ------------------------------------------------------------------ */
+
+function num(v: unknown): number {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function groupIndian(intDigits: string): string {
+  if (intDigits.length <= 3) return intDigits;
+  const last3 = intDigits.slice(-3);
+  const rest = intDigits.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+  return `${rest},${last3}`;
+}
+
+/** Same digits as toFixed(2) (existing rounding behaviour), with Indian digit grouping. */
+function amountText(value: unknown): string {
+  const fixed = Math.abs(num(value)).toFixed(2);
+  const [int, dec] = fixed.split(".");
+  return `${groupIndian(int)}.${dec}`;
+}
+
+function money(c: Ctx, value: unknown): string {
+  return `${c.rupee}${amountText(value)}`;
+}
+
+function formatExpenseDate(raw: string): string {
+  const trimmed = (raw ?? "").trim();
+  if (!trimmed) return "";
+  const d = new Date(trimmed);
+  if (Number.isNaN(d.getTime())) return trimmed;
+  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+}
+
+const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu;
+
+function stripSymbols(s: string): string {
+  return s.replace(EMOJI_RE, "").replace(/\s+/g, " ").trim();
+}
+
+interface SettlementRow {
+  from: string;
+  to: string;
+  amount: string;
+  raw: string;
+  parsed: boolean;
+}
+
+function parseSettlement(statement: string): SettlementRow {
+  const parts = statement.split(/➡️|➡|→/).map((p) => stripSymbols(p));
+  if (parts.length === 3 && parts[0] && parts[2]) {
+    const amt = parts[1].replace(/[₹,\s]/g, "");
+    const n = Number(amt);
+    return {
+      from: parts[0],
+      to: parts[2],
+      amount: Number.isFinite(n) ? amountText(n) : parts[1].replace("₹", ""),
+      raw: statement,
+      parsed: true,
+    };
+  }
+  return { from: "", to: "", amount: "", raw: stripSymbols(statement), parsed: false };
+}
+
+function collectMembers(summary: SummaryData): string[] {
+  const seen = new Set<string>();
+  const add = (n: string) => {
+    const name = (n ?? "").trim();
+    if (name) seen.add(name);
+  };
+  summary.net_contributions.forEach((m) => add(m.person));
+  summary.expenses.forEach((e) => {
+    Object.keys(e.paid_by || {}).forEach(add);
+    Object.keys(e.distribution || {}).forEach(add);
+  });
+  return [...seen];
+}
+
+function buildReceiptNumber(now: Date): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `ORS-${y}${m}${d}-${Math.floor(Math.random() * 9000) + 1000}`;
+}
+
+/* ------------------------------------------------------------------ */
+/* 7. Table builder                                                    */
+/* ------------------------------------------------------------------ */
+
+interface Column {
+  header: string;
+  width: number;
+  align?: "left" | "right" | "center";
+}
+
+type AutoTableFn = (doc: jsPDF, options: Record<string, unknown>) => void;
+
+function drawTable(
+  c: Ctx,
+  autoTable: AutoTableFn,
+  startY: number,
+  columns: Column[],
+  rows: CellPlan[][]
+): number {
+  const plans = rows;
+  const body = rows.map((r) => r.map(() => ({ content: " " })));
+
+  autoTable(c.doc, {
+    startY,
+    margin: { top: RUNNING_TOP, bottom: PAGE_H - BOTTOM_LIMIT, left: MARGIN_X, right: MARGIN_X },
+    tableWidth: CONTENT_W,
+    theme: "plain",
+    showHead: "everyPage",
+    rowPageBreak: "avoid",
+    head: [columns.map((col) => ({ content: col.header.toUpperCase(), styles: { halign: col.align ?? "left" } }))],
+    body,
+    columnStyles: Object.fromEntries(columns.map((col, i) => [i, { cellWidth: col.width }])),
+    styles: {
+      font: c.font,
+      fontSize: BODY_SIZE,
+      textColor: BODY,
+      cellPadding: CELL_PAD,
+      valign: "top",
+      overflow: "linebreak",
+      lineWidth: 0,
+    },
+    headStyles: {
+      fontStyle: "bold",
+      fontSize: 6.6,
+      textColor: MUTED,
+      cellPadding: { top: 2, right: 2.2, bottom: 2, left: 2.2 },
+    },
+    didParseCell: (data: CellHookData) => {
+      if (data.section !== "body") return;
+      const plan = plans[data.row.index]?.[data.column.index];
+      if (plan) data.cell.text = Array.from({ length: plan.lines }, () => " ");
+    },
+    didDrawCell: (data: CellHookData) => {
+      const { cell, doc } = data;
+      if (data.section === "head") {
+        doc.setDrawColor(INK[0], INK[1], INK[2]);
+        doc.setLineWidth(0.35);
+        doc.line(cell.x, cell.y + cell.height, cell.x + cell.width, cell.y + cell.height);
+        return;
+      }
+      if (data.section !== "body") return;
+      doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
+      doc.setLineWidth(0.15);
+      doc.line(cell.x, cell.y + cell.height, cell.x + cell.width, cell.y + cell.height);
+
+      const plan = plans[data.row.index]?.[data.column.index];
+      if (!plan) return;
+      const step = stepMm(c);
+      const left = cell.x + CELL_PAD.left;
+      const right = cell.x + cell.width - CELL_PAD.right;
+      const centre = cell.x + cell.width / 2;
+      const top = cell.y + CELL_PAD.top;
+      for (const it of plan.items) {
+        const px =
+          it.boxW !== undefined
+            ? it.align === "right"
+              ? left + (it.dx ?? 0) + it.boxW
+              : left + (it.dx ?? 0)
+            : it.align === "right"
+            ? right
+            : it.align === "center"
+            ? centre
+            : left;
+        drawLine(c, it.text, px, top + TEXT_NUDGE + it.line * step, it.size, it.bold, it.color, it.align);
+      }
+    },
   });
 
-  const invoiceId = `ORS-${now.getFullYear()}${String(now.getMonth() + 1).padStart(
-    2,
-    "0"
-  )}${String(now.getDate()).padStart(2, "0")}-${Math.floor(Math.random() * 9000) + 1000}`;
+  const last = (c.doc as unknown as { lastAutoTable?: { finalY: number } }).lastAutoTable;
+  return last ? last.finalY : startY;
+}
 
-  const allMembers = new Set([
-    ...summary.expenses.flatMap((e: Expense) => Object.keys(e.paid_by || {})),
-    ...summary.expenses.flatMap((e: Expense) => Object.keys(e.distribution || {})),
+/* ------------------------------------------------------------------ */
+/* 8. Page furniture                                                   */
+/* ------------------------------------------------------------------ */
+
+function drawLogo(c: Ctx, x: number, y: number, box: number): void {
+  const logo = c.resources.logo;
+  if (!logo) return;
+  const ratio = logo.width / logo.height;
+  const w = ratio >= 1 ? box : box * ratio;
+  const h = ratio >= 1 ? box / ratio : box;
+  try {
+    c.doc.addImage(logo.dataUrl, logo.format, x + (box - w) / 2, y + (box - h) / 2, w, h);
+  } catch {
+    /* an unreadable logo must never block the receipt */
+  }
+}
+
+function drawSectionHeading(c: Ctx, y: number, title: string, meta: string): number {
+  drawCaps(c, title, MARGIN_X, y, 7.6, INK, 0.7);
+  if (meta) drawLine(c, meta, MARGIN_X + CONTENT_W, y + 0.2, 7.4, false, MUTED, "right");
+  return y + 5.2;
+}
+
+function ensureSpace(c: Ctx, y: number, needed: number): number {
+  if (y + needed <= BOTTOM_LIMIT) return y;
+  c.doc.addPage();
+  return RUNNING_TOP;
+}
+
+function drawFirstPageHeader(c: Ctx, receiptNo: string, dateStr: string): number {
+  const top = FIRST_PAGE_TOP;
+  drawLogo(c, MARGIN_X, top, 13);
+  const textX = c.resources.logo ? MARGIN_X + 16.5 : MARGIN_X;
+  drawLine(c, PRODUCT_BRAND_NAME, textX, top + 0.4, 17, true, INK, "left");
+  drawLine(c, "Travel Expense Manager", textX, top + 8.4, 8.2, false, MUTED, "left");
+  drawCaps(c, "EXPENSE RECEIPT", MARGIN_X + CONTENT_W, top + 2.2, 11, INK, 1.1, "right");
+
+  const ruleY = top + 17;
+  c.doc.setDrawColor(INK[0], INK[1], INK[2]);
+  c.doc.setLineWidth(0.7);
+  c.doc.line(MARGIN_X, ruleY, MARGIN_X + CONTENT_W, ruleY);
+
+  // Metadata strip
+  const metaY = ruleY + 4.5;
+  const cellW = CONTENT_W / 3;
+  const meta: [string, string][] = [
+    ["RECEIPT NUMBER", receiptNo],
+    ["RECEIPT DATE", dateStr],
+    ["CURRENCY", `INR (${c.rupee.trim()})`],
+  ];
+  meta.forEach(([label, value], i) => {
+    const x = MARGIN_X + i * cellW;
+    drawCaps(c, label, x, metaY, 6.4, MUTED, 0.6);
+    drawLine(c, value, x, metaY + 4.2, 9.4, true, INK, "left");
+  });
+  const metaEnd = metaY + 11.5;
+  c.doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
+  c.doc.setLineWidth(0.2);
+  c.doc.line(MARGIN_X, metaEnd, MARGIN_X + CONTENT_W, metaEnd);
+  return metaEnd + 6;
+}
+
+function drawInfoColumns(c: Ctx, y: number, members: string[], tripName: string): number {
+  const gutter = 8;
+  const colW = (CONTENT_W - gutter * 2) / 3;
+  const colX = (i: number) => MARGIN_X + i * (colW + gutter);
+
+  const heads = ["TECH PLATFORM", "MEMBER DETAILS", "TRIP DETAILS"];
+  heads.forEach((h, i) => {
+    drawCaps(c, h, colX(i), y, 6.8, ACCENT, 0.7);
+    c.doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
+    c.doc.setLineWidth(0.2);
+    c.doc.line(colX(i), y + 4.2, colX(i) + colW, y + 4.2);
+  });
+  const bodyY = y + 7;
+
+  const e1 = drawStack(c, colX(0), bodyY, colW, [
+    { text: `${PRODUCT_BRAND_NAME} by ${PARENT_BUSINESS_NAME}`, bold: true, size: 8.8, color: INK, gapAfter: 0.8 },
+    { text: "Travel Expense Manager", size: 8.2 },
+    { text: "Kolkata, India", size: 8.2 },
   ]);
-  const memberCount = allMembers.size;
-  const memberList = [...allMembers].join(", ") || "—";
 
-  // Expense rows mapped to paid_by
-  const expenseRows = summary.expenses
-    .map((exp: Expense, idx: number) => {
-      const paidByStr = Object.entries(exp.paid_by || {})
-        .map(([n, v]) => `${escapeHtml(n)}: ₹${Number(v).toFixed(2)}`)
-        .join("<br/>");
-      const distStr = Object.entries(exp.distribution || {})
-        .map(([n, v]) => `${escapeHtml(n)}: ₹${Number(v).toFixed(2)}`)
-        .join("<br/>");
+  const memberLabel = `${members.length} ${members.length === 1 ? "member" : "members"}`;
+  const e2 = drawStack(c, colX(1), bodyY, colW, [
+    { text: "Trip Group", bold: true, size: 8.8, color: INK },
+    { text: memberLabel, size: 8, color: MUTED, gapAfter: 1.2 },
+    { text: members.length ? members.join(", ") : "—", size: 8.2 },
+  ]);
 
-      const rowBg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+  const hasName = tripName.length > 0;
+  const e3 = drawStack(c, colX(2), bodyY, colW, [
+    { text: "Trip Name", size: 7.2, color: MUTED, gapAfter: 0.6 },
+    hasName
+      ? { text: tripName, bold: true, size: 11.5, color: INK }
+      : { text: "Not specified", size: 9, color: MUTED },
+  ]);
 
-      return `
-        <tr style="background:${rowBg};">
-          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:center;color:#64748b;font-size:12px;">${
-            idx + 1
-          }</td>
-          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;">
-            <div style="font-weight:700;color:#0f172a;font-size:12px;">${escapeHtml(
-              exp.title
-            )}</div>
-            <div style="color:#64748b;font-size:11px;margin-top:2px;">${escapeHtml(
-              exp.location || "—"
-            )}</div>
-            ${
-              exp.editCount > 0
-                ? `<div style="color:#7c3aed;font-size:10px;margin-top:2px;">Edited ${exp.editCount}×</div>`
-                : ""
-            }
-          </td>
-          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;color:#374151;">${
-            paidByStr || '<span style="color:#94a3b8;">—</span>'
-          }</td>
-          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:11px;color:#374151;">${
-            distStr || '<span style="color:#94a3b8;">—</span>'
-          }</td>
-          <td style="padding:9px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700;font-size:12px;color:#0f172a;white-space:nowrap;">₹${Number(
-            exp.amount
-          ).toFixed(2)}</td>
-        </tr>
-      `;
-    })
-    .join("");
+  return Math.max(e1, e2, e3) + 4;
+}
 
-  // Net contribution rows mapped to net_balance / should_pay
-  const contribRows = summary.net_contributions
-    .map((u: NetContribution, idx: number) => {
-      // Round to paise first: a tiny leftover such as -0.004 is treated as
-      // zero (green "+₹0.00") instead of a red "−₹0.00". The sign always
-      // comes before the rupee symbol, matching the on-screen summary.
-      const roundedNet = Math.round(u.net_balance * 100) / 100;
-      const isPos = roundedNet >= 0;
-      const rowBg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
-      return `
-        <tr style="background:${rowBg};">
-          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:12px;color:#0f172a;">${escapeHtml(
-            u.person
-          )}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-size:12px;color:#374151;">₹${u.paid.toFixed(
-            2
-          )}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;font-size:12px;color:#374151;">₹${u.should_pay.toFixed(
-            2
-          )}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;">
-            <span style="
-              display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;
-              background:${isPos ? "#dcfce7" : "#fee2e2"};
-              color:${isPos ? "#166534" : "#991b1b"};
-            ">${isPos ? "+" : "−"}₹${Math.abs(roundedNet).toFixed(2)}</span>
-          </td>
-        </tr>
-      `;
-    })
-    .join("");
+function drawTotalPanel(c: Ctx, y: number, total: number): number {
+  const h = 22;
+  c.doc.setFillColor(SURFACE[0], SURFACE[1], SURFACE[2]);
+  c.doc.rect(MARGIN_X, y, CONTENT_W, h, "F");
+  c.doc.setFillColor(INK[0], INK[1], INK[2]);
+  c.doc.rect(MARGIN_X, y, 1.3, h, "F");
+  drawCaps(c, "TOTAL EXPENSES", MARGIN_X + 7, y + 5, 7, MUTED, 0.9);
+  drawLine(c, money(c, total), MARGIN_X + 7, y + 10.2, 22, true, INK, "left");
+  return y + h + 9;
+}
 
-  // Settlement rows mapped to the string array structure
+function drawRunningHeaders(c: Ctx, tripName: string, receiptNo: string): void {
+  const total = c.doc.getNumberOfPages();
+  for (let p = 1; p <= total; p++) {
+    c.doc.setPage(p);
+
+    if (p > 1) {
+      drawLogo(c, MARGIN_X, 11, 7);
+      const tx = c.resources.logo ? MARGIN_X + 9.5 : MARGIN_X;
+      drawLine(c, PRODUCT_BRAND_NAME, tx, 11.2, 10, true, INK, "left");
+      drawLine(c, "Travel Expense Manager", tx, 15.8, 6.8, false, MUTED, "left");
+      drawCaps(c, "EXPENSE RECEIPT", MARGIN_X + CONTENT_W, 11.2, 7.2, INK, 0.8, "right");
+      const sub = fitSingleLine(c, tripName ? `${tripName}  ·  ${receiptNo}` : receiptNo, 90, 7, false);
+      drawLine(c, sub, MARGIN_X + CONTENT_W, 15.8, 7, false, MUTED, "right");
+      c.doc.setDrawColor(INK[0], INK[1], INK[2]);
+      c.doc.setLineWidth(0.4);
+      c.doc.line(MARGIN_X, 20.5, MARGIN_X + CONTENT_W, 20.5);
+    }
+
+    const fy = PAGE_H - 14;
+    c.doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
+    c.doc.setLineWidth(0.2);
+    c.doc.line(MARGIN_X, fy, MARGIN_X + CONTENT_W, fy);
+    drawLine(
+      c,
+      `${PRODUCT_BRAND_NAME} Travel Expense Manager  ·  ${PARENT_BUSINESS_NAME}  ·  Computer-generated, no signature required`,
+      MARGIN_X,
+      fy + 3,
+      6.8,
+      false,
+      MUTED,
+      "left"
+    );
+    drawLine(c, `${receiptNo}  ·  Page ${p} of ${total}`, MARGIN_X + CONTENT_W, fy + 3, 6.8, false, MUTED, "right");
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Document assembly                                                */
+/* ------------------------------------------------------------------ */
+
+export interface BuildOptions {
+  now?: Date;
+  receiptNumber?: string;
+}
+
+export async function buildExpensePdf(
+  summary: SummaryData,
+  resources: PdfResources,
+  options: BuildOptions = {}
+): Promise<jsPDF> {
+  const [{ jsPDF: JsPDF }, autoTableModule] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
+  const autoTable = autoTableModule.default as unknown as AutoTableFn;
+
+  const doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+  doc.setLineHeightFactor(LINE_FACTOR);
+
+  let customFont = false;
+  let fontName = "helvetica";
+  if (resources.regularFontBase64 && resources.boldFontBase64) {
+    try {
+      doc.addFileToVFS("Inter-Regular.ttf", resources.regularFontBase64);
+      doc.addFont("Inter-Regular.ttf", CUSTOM_FONT, "normal");
+      doc.addFileToVFS("Inter-Bold.ttf", resources.boldFontBase64);
+      doc.addFont("Inter-Bold.ttf", CUSTOM_FONT, "bold");
+      // jsPDF reports a bad font through its event bus instead of throwing, so verify it works.
+      for (const style of ["normal", "bold"] as const) {
+        doc.setFont(CUSTOM_FONT, style);
+        doc.setFontSize(10);
+        const w = doc.getTextWidth("\u20B9Ab1");
+        if (!Number.isFinite(w) || w <= 0) throw new Error("Embedded font is unusable");
+      }
+      customFont = true;
+      fontName = CUSTOM_FONT;
+    } catch {
+      customFont = false;
+      fontName = "helvetica";
+    }
+  }
+  doc.setFont(fontName, "normal");
+
+  const c: Ctx = {
+    doc,
+    font: fontName,
+    customFont,
+    resources,
+    rupee: customFont ? "₹" : "Rs. ",
+    minus: customFont ? "−" : "-",
+    supports: (s: string) => (customFont ? FULL_SUPPORT : WINANSI_SUPPORT).test(s),
+    rasterCtx: null,
+    rasterCache: new Map(),
+  };
+
+  doc.setProperties({
+    title: "Expense Receipt",
+    subject: "Travel expense settlement",
+    author: PARENT_BUSINESS_NAME,
+    creator: `${PRODUCT_BRAND_NAME} Travel Expense Manager`,
+  });
+
+  const now = options.now ?? new Date();
+  const receiptNo = options.receiptNumber ?? buildReceiptNumber(now);
+  const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
+  const tripName = safe(c, (summary.trip_name ?? "").trim());
+  const members = collectMembers(summary).map((m) => safe(c, m));
+
+  const cur = customFont ? "₹" : "Rs.";
+
+  // ---- Page 1 header, information, total ----
+  let y = drawFirstPageHeader(c, receiptNo, dateStr);
+  y = drawInfoColumns(c, y, members, tripName);
+  y = drawTotalPanel(c, y, num(summary.total_expense));
+
+  // ---- Expense line items ----
+  y = ensureSpace(c, y, 46);
+  y = drawSectionHeading(
+    c,
+    y,
+    "EXPENSE LINE ITEMS",
+    `${summary.expenses.length} ${summary.expenses.length === 1 ? "item" : "items"}`
+  );
+
+  const expCols: Column[] = [
+    { header: "#", width: 8, align: "center" },
+    { header: "Description", width: 42 },
+    { header: "Paid by", width: 38 },
+    { header: "Split / Distribution", width: 66 },
+    { header: `Amount (${cur})`, width: 24, align: "right" },
+  ];
+  const inner = (i: number) => expCols[i].width - CELL_PAD.left - CELL_PAD.right;
+
+  const pairEntries = (rec: Record<string, number> | undefined): [string, string][] =>
+    Object.entries(rec || {}).map(([name, v]) => [safe(c, name), money(c, v)]);
+
+  const expRows: CellPlan[][] = summary.expenses.map((exp, idx) => {
+    const sub: string[] = [];
+    if (exp.location && exp.location.trim()) sub.push(safe(c, exp.location.trim()));
+    const when = formatExpenseDate(exp.date);
+    if (when) sub.push(safe(c, when));
+    const descBlocks: Block[] = [{ text: safe(c, exp.title) || "Untitled expense", bold: true, color: INK }];
+    if (sub.length) descBlocks.push({ text: sub.join("  ·  "), size: SUB_SIZE, color: MUTED });
+    if (num(exp.editCount) > 0) descBlocks.push({ text: `Edited ${num(exp.editCount)}×`, size: SUB_SIZE, color: MUTED });
+    return [
+      planCell(c, inner(0), [{ text: String(idx + 1), color: MUTED, align: "center" }]),
+      planCell(c, inner(1), descBlocks),
+      planPairs(c, inner(2), pairEntries(exp.paid_by), false),
+      planPairs(c, inner(3), pairEntries(exp.distribution), true),
+      planCell(c, inner(4), [{ text: money(c, exp.amount), bold: true, color: INK, align: "right" }]),
+    ];
+  });
+  y = drawTable(c, autoTable, y, expCols, expRows) + 9;
+
+  // ---- Net contributions ----
+  y = ensureSpace(c, y, 46);
+  y = drawSectionHeading(
+    c,
+    y,
+    "NET CONTRIBUTIONS",
+    `${summary.net_contributions.length} ${summary.net_contributions.length === 1 ? "member" : "members"}`
+  );
+  const netCols: Column[] = [
+    { header: "Member", width: 64 },
+    { header: `Total paid (${cur})`, width: 36, align: "right" },
+    { header: `Should pay (${cur})`, width: 36, align: "right" },
+    { header: "Net balance", width: 42, align: "right" },
+  ];
+  const netInner = (i: number) => netCols[i].width - CELL_PAD.left - CELL_PAD.right;
+  const netRows: CellPlan[][] = summary.net_contributions.map((u) => {
+    // Round to paise first so a leftover such as -0.004 reads as +0.00, never "-0.00".
+    const rounded = Math.round(num(u.net_balance) * 100) / 100;
+    const positive = rounded >= 0;
+    const status = rounded > 0 ? "to receive" : rounded < 0 ? "to pay" : "settled";
+    return [
+      planCell(c, netInner(0), [{ text: safe(c, u.person), bold: true, color: INK }]),
+      planCell(c, netInner(1), [{ text: money(c, u.paid), align: "right" }]),
+      planCell(c, netInner(2), [{ text: money(c, u.should_pay), align: "right" }]),
+      planCell(c, netInner(3), [
+        {
+          text: `${positive ? "+" : c.minus}${money(c, Math.abs(rounded))}`,
+          bold: true,
+          align: "right",
+          color: positive ? POSITIVE : NEGATIVE,
+        },
+        { text: status, size: SUB_SIZE, align: "right", color: MUTED },
+      ]),
+    ];
+  });
+  y = drawTable(c, autoTable, y, netCols, netRows) + 3.5;
+  y = ensureSpace(c, y, 8);
+  drawLine(
+    c,
+    "+ paid more than their share and will receive money.    − paid less than their share and owes money.",
+    MARGIN_X,
+    y,
+    7,
+    false,
+    MUTED,
+    "left"
+  );
+  y += 11;
+
+  // ---- Settlement instructions ----
   const isAllSettled =
     summary.settlements_statements.length === 0 ||
-    summary.settlements_statements[0] === "All settled up ✅";
+    /^all settled/i.test(stripSymbols(summary.settlements_statements[0] ?? ""));
 
-  const settlementRows = isAllSettled
-    ? `<tr>
-        <td colspan="3" style="padding:16px;text-align:center;">
-          <span style="display:inline-block;padding:6px 20px;border-radius:999px;background:#dcfce7;color:#166534;font-weight:700;font-size:12px;">
-            ✅ All settled — no transfers needed
-          </span>
-        </td>
-      </tr>`
-    : summary.settlements_statements
-        .map((s: string, idx: number) => {
-          const parts = s.split("➡️").map((p) => p.trim());
-          if (parts.length !== 3) {
-            return `<tr><td colspan="3" style="padding:8px 10px;font-size:12px;">${escapeHtml(s)}</td></tr>`;
-          }
-          const rowBg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
-          return `
-          <tr style="background:${rowBg};">
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:12px;color:#0f172a;">${escapeHtml(
-              parts[0]
-            )}</td>
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;font-weight:600;font-size:12px;color:#0f172a;">${escapeHtml(
-              parts[2]
-            )}</td>
-            <td style="padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:right;">
-              <span style="display:inline-block;padding:3px 12px;border-radius:999px;font-size:11px;font-weight:700;background:#4f46e5;color:#fff;white-space:nowrap;">
-                ₹${escapeHtml(parts[1].replace("₹", ""))}
-              </span>
-            </td>
-          </tr>
-        `;
-        })
-        .join("");
+  y = ensureSpace(c, y, isAllSettled ? 36 : 56);
+  y = drawSectionHeading(
+    c,
+    y,
+    "SETTLEMENT INSTRUCTIONS",
+    isAllSettled
+      ? "Settled"
+      : `${summary.settlements_statements.length} ${summary.settlements_statements.length === 1 ? "transfer" : "transfers"}`
+  );
 
-  return `
-    <div id="pdf-render-container">
-      <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        .pdf-render-root {
-          font-family: Arial, Helvetica, sans-serif;
-          color: #0f172a;
-          background: #f1f5f9;
-          width: 190mm;
-          margin: 0 auto;
-          padding: 4mm;
-        }
-        .invoice-sheet { background: #ffffff; border-radius: 4px; border: 1px solid #cbd5e1; overflow: hidden; margin-bottom: 6mm; page-break-inside: avoid; }
-        .brand-bar { background: #1e293b; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
-        .brand-left { display: flex; align-items: center; gap: 12px; }
-        .brand-logo { width: 40px; height: 40px; border-radius: 8px; object-fit: contain; background: #fff; padding: 3px; }
-        .brand-name { color: #fff; font-size: 18px; font-weight: 800; letter-spacing: -0.04em; }
-        .brand-name span { color: #818cf8; }
-        .brand-tagline { color: #94a3b8; font-size: 10px; margin-top: 2px; letter-spacing: 0.04em; }
-        .tax-invoice-badge { background: #4f46e5; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 4px; border: 1px solid #6366f1; }
-        .meta-strip { background: #f8fafc; border-bottom: 2px solid #4f46e5; padding: 12px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-        .meta-block { flex: 1; }
-        .meta-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: #64748b; margin-bottom: 3px; }
-        .meta-value { font-size: 12px; font-weight: 700; color: #0f172a; }
-        .meta-value.mono { font-family: "Courier New", monospace; color: #4f46e5; font-size: 13px; }
-        .meta-divider { width: 1px; background: #e2e8f0; align-self: stretch; }
-        .address-row { display: flex; border-bottom: 1px solid #e2e8f0; }
-        .address-box { flex: 1; padding: 12px 20px; border-right: 1px solid #e2e8f0; }
-        .address-box:last-child { border-right: none; }
-        .address-head { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: #4f46e5; margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid #e2e8f0; }
-        .address-line { font-size: 11px; color: #374151; line-height: 1.7; }
-        .address-line strong { color: #0f172a; font-size: 12px; }
-        .section-header { background: #f8fafc; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 7px 20px; display: flex; align-items: center; gap: 8px; }
-        .section-header-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-        .section-header-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.8px; color: #374151; }
-        .section-header-count { margin-left: auto; font-size: 10px; color: #64748b; font-weight: 600; }
-        table { width: 100%; border-collapse: collapse; }
-        th { background: #f1f5f9; border-bottom: 2px solid #e2e8f0; border-top: 1px solid #e2e8f0; padding: 8px 10px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #475569; text-align: left; }
-        th.right { text-align: right; }
-        th.center { text-align: center; }
-        .totals-box { display: flex; justify-content: flex-end; border-top: 1px solid #e2e8f0; padding: 12px 20px; }
-        .totals-inner { width: 260px; }
-        .totals-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; color: #374151; border-bottom: 1px solid #f1f5f9; }
-        .totals-row.grand { padding: 8px 0 4px; border-top: 2px solid #0f172a; border-bottom: none; margin-top: 4px; }
-        .totals-row.grand .t-label { font-weight: 800; font-size: 13px; color: #0f172a; }
-        .totals-row.grand .t-val { font-weight: 900; font-size: 15px; color: #4f46e5; }
-        .t-label { color: #64748b; }
-        .t-val { font-weight: 700; color: #0f172a; }
-        .amount-words { background: #fefce8; border-top: 1px solid #fde047; border-bottom: 1px solid #fde047; padding: 8px 20px; font-size: 11px; color: #713f12; }
-        .stats-row { display: flex; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
-        .stat-cell { flex: 1; padding: 10px 14px; border-right: 1px solid #e2e8f0; text-align: center; }
-        .stat-cell:last-child { border-right: none; }
-        .stat-cell-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #64748b; margin-bottom: 3px; }
-        .stat-cell-value { font-size: 16px; font-weight: 900; color: #0f172a; letter-spacing: -0.03em; }
-        .stat-cell-value.accent { color: #4f46e5; }
-        .footer-bar { background: #1e293b; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-        .footer-left { color: #94a3b8; font-size: 10px; line-height: 1.6; }
-        .footer-left strong { color: #e2e8f0; }
-        .footer-right { text-align: right; color: #64748b; font-size: 9px; line-height: 1.6; }
-        .footer-stamp { background: #0f172a; border: 1px dashed #334155; border-radius: 4px; padding: 6px 14px; text-align: center; color: #64748b; font-size: 9px; letter-spacing: 0.5px; margin-top: 6px; }
-        .footer-stamp strong { color: #94a3b8; display: block; font-size: 11px; margin-bottom: 2px; }
-      </style>
-      
-      <div class="pdf-render-root">
-        <div class="invoice-sheet">
-          <div class="brand-bar">
-            <div class="brand-left">
-              ${logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="Flamepost Logo" class="brand-logo"/>` : ''}
-              <div>
-                <div class="brand-name">Flamepost</div>
-                <div class="brand-tagline">Travel Expense Manager</div>
-              </div>
-            </div>
-            <div class="tax-invoice-badge">EXPENSE RECEIPT</div>
-          </div>
+  if (!isAllSettled) {
+    const instr = wrap(
+      c,
+      "Each member listed under From should transfer the stated amount to the member listed under To. Once every transfer is made, all balances are zero.",
+      CONTENT_W,
+      7.8,
+      false
+    );
+    y = drawStack(c, MARGIN_X, y + 0.8, CONTENT_W, [{ text: instr.join(" "), size: 7.8, color: BODY }]) + 3;
+  }
 
-          <div class="meta-strip">
-            <div class="meta-block">
-              <div class="meta-label">Receipt No.</div>
-              <div class="meta-value mono">${escapeHtml(invoiceId)}</div>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-block">
-              <div class="meta-label">Receipt Date</div>
-              <div class="meta-value">${escapeHtml(dateStr)}</div>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-block">
-              <div class="meta-label">Payment Status</div>
-              <div class="meta-value">
-                <span style="display:inline-block;padding:2px 10px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11px;font-weight:800;">PAID</span>
-              </div>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-block">
-              <div class="meta-label">Currency</div>
-              <div class="meta-value">INR (₹)</div>
-            </div>
-          </div>
+  if (isAllSettled) {
+    const h = 15;
+    doc.setFillColor(SURFACE[0], SURFACE[1], SURFACE[2]);
+    doc.setDrawColor(RULE[0], RULE[1], RULE[2]);
+    doc.setLineWidth(0.2);
+    doc.rect(MARGIN_X, y, CONTENT_W, h, "FD");
+    drawLine(c, "All settled", MARGIN_X + 5, y + 3.2, 10, true, INK, "left");
+    drawLine(c, "No transfers are needed. Every member's balance is zero.", MARGIN_X + 5, y + 8.6, 8, false, BODY, "left");
+    y += h;
+  } else {
+    const setCols: Column[] = [
+      { header: "From (owes)", width: 64 },
+      { header: "To (receives)", width: 64 },
+      { header: `Transfer amount (${cur})`, width: 50, align: "right" },
+    ];
+    const setInner = (i: number) => setCols[i].width - CELL_PAD.left - CELL_PAD.right;
+    const setRows: CellPlan[][] = summary.settlements_statements.map((s) => {
+      const r = parseSettlement(s);
+      if (!r.parsed) {
+        return [
+          planCell(c, setInner(0), [{ text: safe(c, r.raw), color: INK }]),
+          planCell(c, setInner(1), [{ text: "—", color: MUTED }]),
+          planCell(c, setInner(2), [{ text: "—", color: MUTED, align: "right" }]),
+        ];
+      }
+      return [
+        planCell(c, setInner(0), [{ text: safe(c, r.from), bold: true, color: INK }]),
+        planCell(c, setInner(1), [{ text: safe(c, r.to), bold: true, color: INK }]),
+        planCell(c, setInner(2), [{ text: `${c.rupee}${r.amount}`, bold: true, color: INK, align: "right" }]),
+      ];
+    });
+    y = drawTable(c, autoTable, y, setCols, setRows);
+  }
 
-          <div class="address-row">
-            <div class="address-box">
-              <div class="address-head">TECH PLATFORM</div>
-              <div class="address-line">
-                <strong>${PRODUCT_BRAND_NAME} by ${PARENT_BUSINESS_NAME}</strong><br/>
-                Travel Expense Manager<br/>
-                Kolkata, India<br/>
-              </div>
-            </div>
-            <div class="address-box">
-              <div class="address-head">Member Details</div>
-              <div class="address-line">
-                <strong>Trip Group</strong><br/>
-                Members: ${escapeHtml(memberList)}<br/>
-                Total Members: ${memberCount}<br/>
-              </div>
-            </div>
-            <div class="address-box">
-              <div class="address-head">Trip Summary</div>
-              <div class="address-line">
-                Transactions: <strong>${summary.expenses.length}</strong><br/>
-                Members: <strong>${memberCount}</strong><br/>
-                Avg / Person: <strong>₹${
-                  memberCount > 0
-                    ? (summary.total_expense / memberCount).toFixed(2)
-                    : "0.00"
-                }</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="stats-row">
-            <div class="stat-cell">
-              <div class="stat-cell-label">Total Expenses</div>
-              <div class="stat-cell-value accent">₹${summary.total_expense.toFixed(2)}</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Transactions</div>
-              <div class="stat-cell-value">${summary.expenses.length}</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Members</div>
-              <div class="stat-cell-value">${memberCount}</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-cell-label">Avg / Person</div>
-              <div class="stat-cell-value">₹${
-                memberCount > 0
-                  ? (summary.total_expense / memberCount).toFixed(2)
-                  : "0.00"
-              }</div>
-            </div>
-          </div>
-
-          <div class="section-header">
-            <div class="section-header-dot" style="background:#4f46e5;"></div>
-            <div class="section-header-title">Expense Line Items</div>
-            <div class="section-header-count">${summary.expenses.length} item(s)</div>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th class="center" style="width:4%;">#</th>
-                <th style="width:28%;">Description</th>
-                <th style="width:26%;">Paid By</th>
-                <th style="width:26%;">Split / Distribution</th>
-                <th class="right" style="width:16%;">Amount (₹)</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${expenseRows}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td colspan="4" style="padding:8px 10px;background:#f8fafc;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#475569;border-top:2px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
-                  Grand Total (All Items)
-                </td>
-                <td style="padding:8px 10px;background:#f8fafc;text-align:right;font-weight:900;font-size:15px;color:#4f46e5;border-top:2px solid #e2e8f0;border-bottom:1px solid #e2e8f0;white-space:nowrap;">
-                  ₹${summary.total_expense.toFixed(2)}
-                </td>
-              </tr>
-            </tfoot>
-          </table>
-
-          <div class="totals-box">
-            <div class="totals-inner">
-              <div class="totals-row">
-                <span class="t-label">Sub Total</span>
-                <span class="t-val">₹${summary.total_expense.toFixed(2)}</span>
-              </div>
-              <div class="totals-row">
-                <span class="t-label">Tax (GST)</span>
-                <span class="t-val" style="color:#64748b;">Inclusive</span>
-              </div>
-              <div class="totals-row">
-                <span class="t-label">Discount</span>
-                <span class="t-val" style="color:#64748b;">₹0.00</span>
-              </div>
-              <div class="totals-row grand">
-                <span class="t-label">Grand Total</span>
-                <span class="t-val">₹${summary.total_expense.toFixed(2)}</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="amount-words">
-            <strong>Amount in Words:</strong>
-            This is a travel expense settlement document generated by Flamepost Smart Expense Manager.
-            Total trip expenditure: ₹${summary.total_expense.toFixed(2)}.
-          </div>
-        </div>
-
-        <div class="invoice-sheet">
-          <div class="brand-bar">
-            <div class="brand-left">
-              ${logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="Flamepost Logo" class="brand-logo"/>` : ''}
-              <div>
-                <div class="brand-name">Flamepost</div>
-                <div class="brand-tagline">Travel Expense Manager</div>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div style="color:#94a3b8;font-size:9px;letter-spacing:1px;text-transform:uppercase;">Settlement Sheet</div>
-              <div style="color:#818cf8;font-size:11px;font-weight:700;font-family:'Courier New',monospace;">${escapeHtml(invoiceId)}</div>
-            </div>
-          </div>
-
-          <div class="section-header">
-            <div class="section-header-dot" style="background:#059669;"></div>
-            <div class="section-header-title">Net Contributions per Member</div>
-            <div class="section-header-count">${summary.net_contributions.length} member(s)</div>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th style="width:34%;">Member</th>
-                <th class="right" style="width:22%;">Total Paid (₹)</th>
-                <th class="right" style="width:22%;">Should Pay (₹)</th>
-                <th class="right" style="width:22%;">Balance</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${contribRows}
-            </tbody>
-          </table>
-
-          <div style="display:flex;gap:16px;padding:8px 20px;background:#f8fafc;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
-            <span style="font-size:10px;color:#64748b;display:flex;align-items:center;gap:6px;">
-              <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#dcfce7;border:1px solid #86efac;"></span>
-              Positive = overpaid (will receive money)
-            </span>
-            <span style="font-size:10px;color:#64748b;display:flex;align-items:center;gap:6px;">
-              <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#fee2e2;border:1px solid #fca5a5;"></span>
-              Negative = underpaid (owes money)
-            </span>
-          </div>
-
-          <div class="section-header" style="margin-top:0;">
-            <div class="section-header-dot" style="background:#f59e0b;"></div>
-            <div class="section-header-title">Settlement Instructions</div>
-            <div class="section-header-count">${
-              isAllSettled ? "Settled" : `${summary.settlements_statements.length} transfer(s)`
-            }</div>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th style="width:34%;">From (Owes)</th>
-                <th style="width:34%;">To (Receives)</th>
-                <th class="right" style="width:32%;">Transfer Amount</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${settlementRows}
-            </tbody>
-          </table>
-
-          <div style="background:#f0fdf4;border-top:1px solid #bbf7d0;padding:10px 20px;display:flex;gap:12px;align-items:flex-start;">
-            <span style="font-size:20px;line-height:1;">✅</span>
-            <div>
-              <div style="font-size:11px;font-weight:800;color:#166534;margin-bottom:3px;">How to settle up</div>
-              <div style="font-size:11px;color:#15803d;line-height:1.55;">
-                Each person in the "From" column should transfer the listed amount to the "To" column recipient.
-                Once all transfers are complete, the trip is fully balanced with zero outstanding balances.
-              </div>
-            </div>
-          </div>
-
-          <div style="display:flex;border-top:2px solid #e2e8f0;margin-top:0;">
-            <div style="flex:1;padding:14px 20px;border-right:1px solid #e2e8f0;">
-              <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#64748b;margin-bottom:6px;">Terms &amp; Conditions</div>
-              <div style="font-size:10px;color:#64748b;line-height:1.7;">
-                1. This is a computer-generated document and does not require a physical signature.<br/>
-                2. Amounts are calculated based on user-entered data in Flamepost Expense Manager.<br/>
-                3. All settlements are final once confirmed by all trip members.<br/>
-                4. Openroot Systems operates this tool under the Flamepost brand.
-              </div>
-            </div>
-            <div style="width:180px;padding:14px 20px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;">
-                <div>
-                    <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#64748b;margin-bottom:4px;">Authorized By</div>
-                    <div style="font-size:11px;font-weight:700;color:#374151;">Flamepost</div>
-                </div>
-                <div>
-                    ${logoSrc ? `<img src="${escapeHtml(logoSrc)}" alt="Logo" style="width:32px;height:32px;object-fit:contain;border-radius:6px;background:#f1f5f9;padding:3px;display:block;margin:8px auto 4px;"/>` : ''}
-                    <div style="font-size:9px;color:#94a3b8;">flamepost.in</div>
-                </div>
-            </div>
-          </div>
-
-          <div class="footer-bar">
-            <div class="footer-left">
-              <strong>© 2026 Openroot Systems. Flamepost is its product brand.</strong><br/>
-              Travel Expense Manager &mdash; flamepost.in
-            </div>
-            <div>
-              <div class="footer-right">
-                <strong>COMPUTER GENERATED</strong>
-                &bull; Invoice ID: ${escapeHtml(invoiceId)}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+  drawRunningHeaders(c, tripName, receiptNo);
+  return doc;
 }
 
-// 4. Download Trigger
+/* ------------------------------------------------------------------ */
+/* 10. Download trigger                                                */
+/* ------------------------------------------------------------------ */
+
 export async function downloadExpensePdf(summary: SummaryData | null): Promise<void> {
   if (!summary || !summary.expenses.length) {
     throw new Error("No summary data to export.");
   }
 
-  const wrapper = document.createElement("div");
-  wrapper.style.position = "absolute";
-  wrapper.style.left = "-9999px";
-  wrapper.style.top = "-9999px";
-  wrapper.style.zIndex = "-1";
-  wrapper.style.pointerEvents = "none";
-  
-  wrapper.innerHTML = buildInvoiceHTML(summary);
-  document.body.appendChild(wrapper);
+  const resources = await loadBrowserResources();
+  const doc = await buildExpensePdf(summary, resources);
 
-  try {
-    await loadHtml2PdfScript();
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, "0");
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const year = today.getFullYear();
+  const safeTripFileName =
+    (summary.trip_name || "Trip")
+      .trim()
+      .replace(/[^a-z0-9]+/gi, "-")
+      .replace(/^-+|-+$/g, "") || "Trip";
 
-    await new Promise((resolve) => window.setTimeout(resolve, 300));
-
-    const target = wrapper.querySelector("#pdf-render-container") as HTMLElement;
-    if (!target) {
-      throw new Error("PDF container not found");
-    }
-
-    const today = new Date();
-    const day = String(today.getDate()).padStart(2, "0");
-    const month = String(today.getMonth() + 1).padStart(2, "0");
-    const year = today.getFullYear();
-
-    const pdfOptions = {
-      margin: [0, 0, 0, 0],
-      filename: `Trip-Expense-${day}-${month}-${year}.pdf`,
-      image: { type: "jpeg", quality: 1 },
-      html2canvas: {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: "#f1f5f9", 
-        scrollX: 0,
-        scrollY: 0,
-      },
-      jsPDF: {
-        unit: "mm",
-        format: "a4",
-        orientation: "portrait",
-      },
-      pagebreak: {
-        mode: ["css", "legacy"],
-      },
-    };
-
-    await window.html2pdf().set(pdfOptions).from(target).save();
-  } finally {
-    if (wrapper.parentNode) {
-      wrapper.parentNode.removeChild(wrapper);
-    }
-  }
+  doc.save(`${safeTripFileName}-Expense-${day}-${month}-${year}.pdf`);
 }

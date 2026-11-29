@@ -259,7 +259,7 @@ export default function Footer() {
 
         <div className="or-footer-license">
           <span className="or-footer-license-text">
-            © 2026 Openroot Systems. Flamepost is its product brand.
+            © 2026 Flamepost by Openroot Systems. All rights reserved.
           </span>
           <span className="or-footer-location">Kolkata, West Bengal, India</span>
         </div>

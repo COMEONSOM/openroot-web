@@ -38,10 +38,17 @@ export interface NetContribution {
 }
 
 export interface SummaryData {
+  /** Saved trip name associated with this expense report. */
+  trip_name: string;
   total_expense: number;
   expenses: Expense[];
   net_contributions: NetContribution[];
   settlements_statements: string[];
+}
+
+interface TripSettings {
+  name: string;
+  locked: boolean;
 }
 
 type Lang = "en" | "hi" | "bn";
@@ -61,6 +68,12 @@ interface Toast {
 const translations: Record<Lang, Record<string, string>> = {
   en: {
     main_title: "#Travel-Expense-Manager",
+    trip_name: "Trip Name",
+    trip_name_placeholder: "Enter trip name (e.g., Darjeeling Trip 2026)",
+    save_trip: "💾 Save Trip",
+    trip_saved: "✓ Trip Saved",
+    trip_saved_note: "Trip name is locked for this expense record.",
+    trip_not_saved: "⚠ Enter and save the trip name before adding expenses.",
     add_expense_title: "➕ Add Expense",
     input_title: "Expense name (e.g., Lunch, Hotel, Taxi)",
     input_location: "Expense details (e.g., Location, Description)",
@@ -88,6 +101,12 @@ const translations: Record<Lang, Record<string, string>> = {
   },
   hi: {
     main_title: "#यात्रा खर्च प्रबंधन",
+    trip_name: "यात्रा का नाम",
+    trip_name_placeholder: "यात्रा का नाम लिखें",
+    save_trip: "💾 यात्रा सुरक्षित करें",
+    trip_saved: "✓ यात्रा सुरक्षित",
+    trip_saved_note: "यात्रा का नाम लॉक कर दिया गया है।",
+    trip_not_saved: "⚠ खर्च जोड़ने से पहले यात्रा का नाम लिखकर सुरक्षित करें।",
     add_expense_title: "➕ खर्च जोड़ें",
     input_title: "खर्च का नाम (उदा., Lunch, Hotel, Taxi)",
     input_location: "खर्च का विवरण (उदा., स्थान, विवरण)",
@@ -115,6 +134,12 @@ const translations: Record<Lang, Record<string, string>> = {
   },
   bn: {
     main_title: "#ভ্রমণের খরচ পরিচালনা",
+    trip_name: "ট্রিপের নাম",
+    trip_name_placeholder: "ট্রিপের নাম লিখুন (উদাহরণ: দার্জিলিং ট্রিপ ২০২৬)",
+    save_trip: "💾 ট্রিপ সেভ করুন",
+    trip_saved: "✓ ট্রিপ সেভ হয়েছে",
+    trip_saved_note: "এই ট্রিপের নাম লক করা হয়েছে।",
+    trip_not_saved: "⚠ খরচ যোগ করার আগে ট্রিপের নাম লিখে সেভ করুন।",
     add_expense_title: "➕ খরচ যোগ করুন",
     input_title: "খরচের নাম (উদাহরণ: Lunch, Hotel, Taxi)",
     input_location: "খরচ বিবরণ (উদাহরণ: স্থান, বর্ণনা)",
@@ -147,6 +172,7 @@ const translations: Record<Lang, Record<string, string>> = {
 // ─────────────────────────────────────────────────────────────────────────────
 
 const MAX_TITLE_LENGTH = 80;
+const MAX_TRIP_NAME_LENGTH = 100;
 const MAX_LOCATION_LENGTH = 140;
 const MAX_MEMBER_LENGTH = 40;
 const MAX_AMOUNT = 1_000_000_000;
@@ -236,7 +262,11 @@ function generateSettlements(netContributions: NetContribution[]): string[] {
   return statements.length ? statements : ["All settled up ✅"];
 }
 
-function calculateSummary(expenses: Expense[], users: Set<string>): SummaryData {
+function calculateSummary(
+  expenses: Expense[],
+  users: Set<string>,
+  tripName: string
+): SummaryData {
   const contributions: Record<string, number> = {};
   const owedTotals: Record<string, number> = {};
   let total_expense = 0;
@@ -268,6 +298,7 @@ function calculateSummary(expenses: Expense[], users: Set<string>): SummaryData 
   });
 
   return {
+    trip_name: tripName,
     total_expense,
     expenses,
     net_contributions,
@@ -299,6 +330,29 @@ function loadUsersSafe(key: string): Set<string> {
       localStorage.removeItem(key);
     } catch {}
     return new Set();
+  }
+}
+
+function loadTripSafe(key: string): TripSettings {
+  try {
+    if (typeof window === "undefined") return { name: "", locked: false };
+
+    const raw = JSON.parse(localStorage.getItem(key) || "null");
+    const name =
+      typeof raw?.name === "string"
+        ? sanitizeTextInput(raw.name, MAX_TRIP_NAME_LENGTH).trim()
+        : "";
+
+    return {
+      name,
+      // A trip can only be locked when it has a non-empty name.
+      locked: Boolean(raw?.locked && name),
+    };
+  } catch {
+    try {
+      localStorage.removeItem(key);
+    } catch {}
+    return { name: "", locked: false };
   }
 }
 
@@ -452,6 +506,9 @@ const SummaryView: React.FC<SummaryViewProps> = ({ summary, onOpenEdit }) => {
 
   return (
     <div id="tem-summary-section" className="tem-summary-section">
+      {summary.trip_name && (
+        <div className="tem-section-title">Trip: {summary.trip_name}</div>
+      )}
       <div className="tem-total">Total Expense: ₹{total_expense.toFixed(2)}</div>
 
       <div className="tem-section-head">
@@ -806,6 +863,7 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
 const TravelExpenseManager: React.FC = () => {
   const USERS_KEY = "flamepost_travel_expense_users";
   const EXPENSES_KEY = "flamepost_travel_expense_expenses";
+  const TRIP_KEY = "flamepost_travel_expense_trip";
   const MAX_EXPENSES = 500;
   const MAX_MEMBERS = 75;
   const ACTION_LOCK_MS = 250;
@@ -813,6 +871,7 @@ const TravelExpenseManager: React.FC = () => {
   const [lang, setLang] = useState<Lang>("en");
   const [users, setUsers] = useState<Set<string>>(() => loadUsersSafe(USERS_KEY));
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpensesSafe(EXPENSES_KEY));
+  const [trip, setTrip] = useState<TripSettings>(() => loadTripSafe(TRIP_KEY));
 
   const [titleVal, setTitleVal] = useState("");
   const [locationVal, setLocationVal] = useState("");
@@ -855,6 +914,15 @@ const TravelExpenseManager: React.FC = () => {
     }
   }, [expenses]);
 
+  // Persist the trip name and its locked state across refreshes.
+  useEffect(() => {
+    try {
+      localStorage.setItem(TRIP_KEY, JSON.stringify(trip));
+    } catch (error) {
+      console.error("Failed to save trip details:", error);
+    }
+  }, [trip]);
+
   const dismissToast = useCallback((id: number) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
@@ -877,11 +945,31 @@ const TravelExpenseManager: React.FC = () => {
   );
 
   const summaryData = useMemo(
-    () => (expenses.length > 0 ? calculateSummary(expenses, users) : null),
-    [expenses, users]
+    () =>
+      expenses.length > 0
+        ? calculateSummary(expenses, users, trip.name)
+        : null,
+    [expenses, users, trip.name]
   );
 
   const usersArr = [...users];
+
+  const handleSaveTrip = () => {
+    if (trip.locked) return;
+
+    const safeTripName = sanitizeTextInput(
+      trip.name.trim(),
+      MAX_TRIP_NAME_LENGTH
+    ).trim();
+
+    if (!safeTripName) {
+      showToast("⚠ Enter a trip name before saving.", "error");
+      return;
+    }
+
+    setTrip({ name: safeTripName, locked: true });
+    showToast(`✅ Trip saved: ${safeTripName}`, "success");
+  };
 
   const addUser = () => {
     if (actionLockRef.current) return;
@@ -1022,7 +1110,7 @@ const TravelExpenseManager: React.FC = () => {
     const vals = Object.values(distAmounts);
     if (!vals.length) return true;
     let total = 0;
-    for (const v of vals) {
+    for (const v of vals as string[]) {
       const n = parseFloat(v);
       if (isNaN(n) || n < 0) return false;
       total += n;
@@ -1033,6 +1121,11 @@ const TravelExpenseManager: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmittingExpense || actionLockRef.current) return;
+
+    if (!trip.locked || !trip.name.trim()) {
+      showToast(t.trip_not_saved, "error");
+      return;
+    }
 
     actionLockRef.current = true;
     setIsSubmittingExpense(true);
@@ -1066,7 +1159,7 @@ const TravelExpenseManager: React.FC = () => {
       let totalPaid = 0;
       let validPayers = 0;
 
-      for (const [user, raw] of Object.entries(multiPayerAmounts)) {
+      for (const [user, raw] of Object.entries(multiPayerAmounts) as [string, string][]) {
         if (!users.has(user)) continue;
         const val = Number(sanitizeMoneyInput(raw));
         if (!Number.isFinite(val)) continue;
@@ -1249,12 +1342,14 @@ const TravelExpenseManager: React.FC = () => {
     try {
       localStorage.removeItem(USERS_KEY);
       localStorage.removeItem(EXPENSES_KEY);
+      localStorage.removeItem(TRIP_KEY);
     } catch (error) {
       console.error("Failed to clear storage:", error);
     }
 
     setUsers(new Set());
     setExpenses([]);
+    setTrip({ name: "", locked: false });
     setSoftDeleteBuffer([]);
     setSoftDeleteUsersBuffer([]);
     setDistMode(null);
@@ -1266,6 +1361,11 @@ const TravelExpenseManager: React.FC = () => {
   const exportPDF = async () => {
     if (!summaryData || summaryData.expenses.length === 0) {
       showToast("⚠ No summary data to export.", "error");
+      return;
+    }
+
+    if (!trip.locked || !trip.name.trim()) {
+      showToast(t.trip_not_saved, "error");
       return;
     }
 
@@ -1327,6 +1427,43 @@ const TravelExpenseManager: React.FC = () => {
       <main className="tem-main">
         <section className="tem-card">
           <h2>{t.add_expense_title}</h2>
+
+          {/* Trip name is saved once and then locked for this expense report. */}
+          <div className="tem-stack" style={{ marginBottom: 18 }}>
+            <div className="tem-section-title">{t.trip_name}</div>
+            <div className="tem-inline">
+              <input
+                className="tem-input"
+                type="text"
+                placeholder={t.trip_name_placeholder}
+                value={trip.name}
+                maxLength={MAX_TRIP_NAME_LENGTH}
+                autoComplete="off"
+                disabled={trip.locked}
+                aria-label={t.trip_name}
+                aria-required="true"
+                onChange={(e) =>
+                  setTrip((prev) => ({
+                    ...prev,
+                    name: sanitizeTextInput(e.target.value, MAX_TRIP_NAME_LENGTH),
+                  }))
+                }
+              />
+              <button
+                type="button"
+                className={`tem-btn ${trip.locked ? "tem-btn-secondary" : "tem-btn-primary"}`}
+                onClick={handleSaveTrip}
+                disabled={trip.locked}
+              >
+                {trip.locked ? t.trip_saved : t.save_trip}
+              </button>
+            </div>
+            {trip.locked && (
+              <p className="tem-modal-note" role="status">
+                {t.trip_saved_note}
+              </p>
+            )}
+          </div>
 
           <form onSubmit={handleSubmit} noValidate>
             <RequiredFieldWrapper>
