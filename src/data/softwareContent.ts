@@ -15,9 +15,9 @@ export const softwareContent: Record<string, SoftwareContent> = {
       "Organized categories that reduce time spent searching online"
     ],
 
-    purpose: `The primary goal of Flamepost NewsLetter is to make essential educational, productivity, financial, and career resources easily accessible through a single platform.
+    purpose: `The primary goal of Openroot Systems NewsLetter is to make essential educational, productivity, financial, and career resources easily accessible through a single platform.
 
-By organizing trusted websites into structured categories, the platform helps users quickly discover useful portals without spending time searching across multiple sources. The initiative reflects Flamepost’ mission of supporting digital learning, skill development, and career exploration through practical online tools.`
+By organizing trusted websites into structured categories, the platform helps users quickly discover useful portals without spending time searching across multiple sources. The initiative reflects Openroot Systems’ mission of supporting digital learning, skill development, and career exploration through practical online tools.`
   },
 
   "coevas-terminal": {
@@ -38,7 +38,7 @@ By organizing trusted websites into structured categories, the platform helps us
   The integration of the Coevas Panel processing system ensures stable performance and efficient handling of complex downloading workflows across different platforms.`
   },
 
-  "flamepost-classes": {
+  "openroot-training": {
     features: [
       "Prompt Engineering training for AI workflows: learn to write clear, effective prompts and use AI tools for research, writing, coding, and daily productivity",
       "Financial investing and financial literacy education: understand saving, budgeting, investing basics, and risk, so you can make confident money decisions",
@@ -51,7 +51,7 @@ By organizing trusted websites into structured categories, the platform helps us
       "Focus on future-ready digital skills: AI literacy, digital productivity, and money skills that stay useful as technology changes"
     ],
 
-    purpose: `Flamepost Classes aims to help individuals become future-ready by combining technology learning with financial literacy and practical skill development.
+    purpose: `Openroot Training aims to help individuals become future-ready by combining technology learning with financial literacy and practical skill development.
 The programs are designed to help learners understand AI tools, improve productivity, and build long-term financial awareness so they can make better career and investment decisions.
 Our approach is simple, practical, and result-oriented. Whether you are a student, a working professional, or a complete beginner, we teach step by step, in the language you are most comfortable with, so you gain skills you can apply immediately.
 Your growth is our mission.`
@@ -86,7 +86,7 @@ By combining financial calculators with an AI-guided workflow, the system helps 
 
     purpose: `The primary purpose of the MAKAUT GPA & Percentage Calculator is to simplify academic result interpretation for MAKAUT students. Converting GPA values into percentage often requires multiple formulas and credit-based calculations that can be confusing when done manually.
 
-Through this tool, Flamepost aims to provide students with a reliable academic utility that reduces calculation errors and makes academic performance evaluation faster, easier, and more transparent.`
+Through this tool, Openroot Systems aims to provide students with a reliable academic utility that reduces calculation errors and makes academic performance evaluation faster, easier, and more transparent.`
   },
 
   "travel-expense-manager": {

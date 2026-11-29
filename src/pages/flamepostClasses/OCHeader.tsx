@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import "../flamepostClasses/OCStyle/OCHeader.css";
-import logo from "/assets/flamepost-white-nobg.png";
+import logo from "/assets/company-wordmark-white-nobg.png";
 
 const HeaderNavbar = (): React.JSX.Element => {
   const [menuOpen, setMenuOpen] = useState(false);

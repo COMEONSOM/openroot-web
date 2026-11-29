@@ -1,14 +1,14 @@
 {
-  "name": "flamepost-server",
+  "name": "openrootSystems-server",
   "version": "1.0.0",
-  "description": "Flamepost Payment Backend",
+  "description": "Openroot Systems Payment Backend",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "dev": "nodemon index.js"
   },
   "keywords": [],
-  "author": "Flamepost",
+  "author": "Openroot Systems",
   "license": "ISC",
   "dependencies": {
     "body-parser": "^2.2.0",

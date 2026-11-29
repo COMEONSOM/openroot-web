@@ -18,7 +18,7 @@ const MAX_SEM = 8;
 const MAX_INPUT_LENGTH = 12; // guard against absurdly long strings
 
 // ─── SEO Content ──────────────────────────────────────────────────────────────
-// These strings strengthen discoverability for MAKAUT / WBUT / Flamepost queries
+// These strings strengthen discoverability for MAKAUT / WBUT / Openroot Systems queries
 // without changing any calculation logic.
 
 const SEO_KEYWORDS = [
@@ -43,7 +43,7 @@ const SEO_JSON_LD = {
   applicationCategory: "EducationalApplication",
   operatingSystem: "Web",
   description:
-    "Flamepost's MAKAUT GPA and percentage calculator for SGPA, YGPA, DGPA, CGPA to percentage conversion, and semester-wise grade calculation.",
+    "Openroot Systems's MAKAUT GPA and percentage calculator for SGPA, YGPA, DGPA, CGPA to percentage conversion, and semester-wise grade calculation.",
   keywords: SEO_KEYWORDS,
   offers: {
     "@type": "Offer",
@@ -52,7 +52,7 @@ const SEO_JSON_LD = {
   },
   publisher: {
     "@type": "Organization",
-    name: "Flamepost",
+    name: "Openroot Systems",
   },
 };
 
@@ -610,7 +610,7 @@ const HiddenSeoContent = memo(() => (
       SGPA to CGPA, Maulana Abul Kalam Azad University of Technology, WBUT.
     </p>
     <p>
-      This Flamepost page is designed for MAKAUT grade calculation, semester-wise CGPA,
+      This Openroot Systems page is designed for MAKAUT grade calculation, semester-wise CGPA,
       and related student search intent.
     </p>
   </div>
@@ -779,8 +779,8 @@ const Makaut: React.FC = () => {
       <header className="site-header" role="banner">
         <div className="brand-block">
           <img
-            src="./assets-makaut/flamepost-white-nobg.png"
-            alt="Flamepost logo"
+            src="./assets-makaut/openrootSystems-white-nobg.png"
+            alt="Openroot Systems logo"
             className="brand-logo"
             height={36}
           />
@@ -1213,7 +1213,7 @@ const Makaut: React.FC = () => {
 
       {/* ════════════════════ FOOTER ════════════════════ */}
       <footer className="site-footer">
-        <p>© 2026 Openroot Systems. Flamepost is its product brand.</p>
+        <p>© 2026 Openroot Systems. Openroot Systems is its product brand.</p>
         <p>Built for MAKAUT students.</p>
       </footer>
     </div>

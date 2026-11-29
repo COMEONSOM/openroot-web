@@ -23,8 +23,8 @@ const PROFILE = {
   lastName: "Banerjee",
   location: "Kolkata, West Bengal, India",
   linkedin: "https://www.linkedin.com/in/comeonsom",
-  website: "https://flamepost.in",
-  portrait: "/assets/founder-flamepost.avif",
+  website: "https://openrootsystems.in",
+  portrait: "/assets/founder-openrootSystems.avif",
 };
 
 const NAV_LINKS: Array<{ id: string; label: string }> = [
@@ -77,7 +77,7 @@ const EXPERIENCE: Entry[] = [
     span: "Mar to present",
     tone: "mint",
     title: "Founder",
-    org: "Flamepost · Kolkata",
+    org: "Openroot Systems · Kolkata",
     text: "Heads the company end to end. Delivers custom build softwares to automate processes, upskilling students and professionals with latest technologies for a better educated and empowered workforce.",
     tag: "Early-Stage Venture",
   },
@@ -720,10 +720,10 @@ function FounderPortfolioContent(): React.JSX.Element {
                   <span>{PROFILE.lastName}</span>
                 </h1>
                 <p className="role">
-                  Founder, <b>Flamepost</b>
+                  Founder, <b>Openroot Systems</b>
                 </p>
                 <p className="bio">
-                  I believe in building with purpose, turning ideas into things people can truly use. Through Flamepost, I’m creating, learning, and exploring better ways of doing things. Alongside this, I’m pursuing an MBA in Finance & Operations at the University of Calcutta. I’m still learning and building, but I believe meaningful work speaks for itself.
+                  I believe in building with purpose, turning ideas into things people can truly use. Through Openroot Systems, I’m creating, learning, and exploring better ways of doing things. Alongside this, I’m pursuing an MBA in Finance & Operations at the University of Calcutta. I’m still learning and building, but I believe meaningful work speaks for itself.
 
                 </p>
                 <div className="hero-cta">
@@ -761,7 +761,7 @@ function FounderPortfolioContent(): React.JSX.Element {
               <div className="now-card c-ink" data-zoom>
                 <div>
                   <small>From March 2025</small>
-                  <h2>Founder, Flamepost</h2>
+                  <h2>Founder, Openroot Systems</h2>
                   <p>Fast Integrated Software Support and a Prompt Engineering Learning Platform, from Kolkata.</p>
                 </div>
               </div>
@@ -822,16 +822,16 @@ function FounderPortfolioContent(): React.JSX.Element {
             <div className="build">
               <div className="big c-blue" data-zoom>
                 <div>
-                  <h3>Flamepost</h3>
+                  <h3>Openroot Systems</h3>
                   <p>
                     Openroot Systems is the MSME-registered business I founded
-                    in March 2026. Flamepost is its independent product brand,
+                    in March 2026. Openroot Systems is its independent product brand,
                     delivering frontend web development, SEO and digital products.
                   </p>
                 </div>
                 <div>
                   <a className="btn btn-white" href={PROFILE.website} target="_blank" rel="noreferrer">
-                    Visit flamepost.in
+                    Visit openrootsystems.in
                   </a>
                 </div>
               </div>
@@ -900,7 +900,7 @@ function FounderPortfolioContent(): React.JSX.Element {
                   Connect on LinkedIn
                 </a>
                 <a className="btn btn-ink" href={PROFILE.website} target="_blank" rel="noreferrer">
-                  Visit Flamepost
+                  Visit Openroot Systems
                 </a>
               </div>
             </div>
@@ -910,7 +910,7 @@ function FounderPortfolioContent(): React.JSX.Element {
 
       <footer>
         <div className="wrap foot">
-          <span>© 2026 {PROFILE.name} · Flamepost</span>
+          <span>© 2026 {PROFILE.name} · Openroot Systems</span>
           <span>{PROFILE.location}</span>
         </div>
       </footer>

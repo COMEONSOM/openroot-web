@@ -1,6 +1,6 @@
 // exportPdf.ts
 //
-// Flamepost expense receipt generator.
+// Openroot Systems expense receipt generator.
 // Vector PDF (selectable text, crisp at any zoom) built with jsPDF + jspdf-autotable.
 // Replaces the previous html2pdf/html2canvas pipeline, which rasterised a single tall
 // DOM element and sliced it into pages (the cause of clipped rows and cut-off content).
@@ -11,6 +11,7 @@ import {
   PARENT_BUSINESS_NAME,
   PRODUCT_BRAND_NAME,
 } from "../config/brandConfig";
+import { BRAND_ASSETS } from "../config/brandAssets";
 
 /* ------------------------------------------------------------------ */
 /* 1. Public data contracts (unchanged)                                */
@@ -160,7 +161,9 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 
 async function fetchLogo(): Promise<LogoResource | null> {
   try {
-    const res = await fetch(`${window.location.origin}/logo.png`);
+    // Expense exports have a fixed white page background, so never inherit
+    // the browser theme's white-on-dark logo.
+    const res = await fetch(`${window.location.origin}${BRAND_ASSETS.wordmark.dark}`);
     if (!res.ok) return null;
     const blob = await res.blob();
     const format =

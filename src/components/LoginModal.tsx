@@ -29,13 +29,13 @@ type Step =
   | "confirmLogout";
 type ProviderName = "google" | "facebook" | "github";
 type Accent = "blue" | "mint" | "yellow" | "coral";
-const FLAMEPOST_USER_KEY = "flamepostUser";
-const FLAMEPOST_USER_UID_KEY = "flamepostUserUID";
-const FLAMEPOST_PROFILE_DETAILS_KEY = "flamepostOpenProfileDetails";
+const OPENROOT_SYSTEMS_USER_KEY = "openrootSystemsUser";
+const OPENROOT_SYSTEMS_USER_UID_KEY = "openrootSystemsUserUID";
+const OPENROOT_SYSTEMS_PROFILE_DETAILS_KEY = "openrootSystemsOpenProfileDetails";
 const IS_LOGGED_IN_KEY = "isLoggedIn";
 // ─── Data ─────────────────────────────────────────────────────────────────────
-const LOGO_LIGHT_SRC = "/assets/flamepost-black-nobg.png";
-const LOGO_DARK_SRC = "/assets/company-icon-nobg.png";
+const LOGO_LIGHT_SRC = "/assets/company-wordmark-dark-nobg.png";
+const LOGO_DARK_SRC = "/assets/company-wordmark-white-nobg.png";
 const FLOW_STEPS: Array<{ n: string; title: string; text: string; accent: Accent }> = [
   { n: "01", title: "Start session", text: "Open a secure sign-in session.", accent: "blue" },
   { n: "02", title: "Choose provider", text: "Approve access in the provider popup.", accent: "mint" },
@@ -111,15 +111,15 @@ const isRestrictedBrowser = (): boolean => {
   return /FBAN|FBAV|Instagram|WhatsApp|Line|WebView/i.test(navigator.userAgent ?? "");
 };
 const getUsername = (user: User): string => {
-  if (user.email) return `${user.email.split("@")[0].toLowerCase()}@flamepost`;
-  if (user.phoneNumber) return `${user.phoneNumber.replace(/[^0-9]/g, "")}@flamepost`;
+  if (user.email) return `${user.email.split("@")[0].toLowerCase()}@openrootsystems`;
+  if (user.phoneNumber) return `${user.phoneNumber.replace(/[^0-9]/g, "")}@openrootsystems`;
   if (user.displayName) {
     return `${user.displayName
       .toLowerCase()
       .replace(/[^a-z0-9]/g, "")
-      .slice(0, 16)}@flamepost`;
+      .slice(0, 16)}@openrootsystems`;
   }
-  return `guest${user.uid.slice(0, 5)}@flamepost`;
+  return `guest${user.uid.slice(0, 5)}@openrootsystems`;
 };
 const getInitial = (name?: string | null): string =>
   name?.trim()?.charAt(0)?.toUpperCase() ?? "O";
@@ -134,8 +134,8 @@ const getProfilePhoto = (user: User): string | null => {
 };
 const syncUserSession = (user: User, username: string) => {
   try {
-    sessionStorage.setItem(FLAMEPOST_USER_KEY, username);
-    sessionStorage.setItem(FLAMEPOST_USER_UID_KEY, user.uid);
+    sessionStorage.setItem(OPENROOT_SYSTEMS_USER_KEY, username);
+    sessionStorage.setItem(OPENROOT_SYSTEMS_USER_UID_KEY, user.uid);
     localStorage.setItem(IS_LOGGED_IN_KEY, "true");
   } catch {
     // optional
@@ -144,10 +144,10 @@ const syncUserSession = (user: User, username: string) => {
 const clearUserSession = () => {
   try {
     localStorage.removeItem(IS_LOGGED_IN_KEY);
-    localStorage.removeItem(FLAMEPOST_USER_UID_KEY);
-    sessionStorage.removeItem(FLAMEPOST_USER_KEY);
-    sessionStorage.removeItem(FLAMEPOST_USER_UID_KEY);
-    sessionStorage.removeItem(FLAMEPOST_PROFILE_DETAILS_KEY);
+    localStorage.removeItem(OPENROOT_SYSTEMS_USER_UID_KEY);
+    sessionStorage.removeItem(OPENROOT_SYSTEMS_USER_KEY);
+    sessionStorage.removeItem(OPENROOT_SYSTEMS_USER_UID_KEY);
+    sessionStorage.removeItem(OPENROOT_SYSTEMS_PROFILE_DETAILS_KEY);
   } catch {
     // optional
   }
@@ -156,7 +156,7 @@ const clearUserSession = () => {
 export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: LoginModalProps) {
   const [step, setStep] = useState<Step>("loading");
   const [userData, setUserData] = useState<User | null>(null);
-  const [username, setUsername] = useState("guest@flamepost");
+  const [username, setUsername] = useState("guest@openrootsystems");
   const [countdown, setCountdown] = useState(5);
   const [errorMessage, setErrorMessage] = useState("");
   const [authenticatingProvider, setAuthenticatingProvider] =
@@ -210,7 +210,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
   }, [step]);
   // tell the header chooser this modal is on screen
   useEffect(() => {
-    window.dispatchEvent(new Event("flamepost-auth-modal-ready"));
+    window.dispatchEvent(new Event("openroot-systems-auth-modal-ready"));
   }, []);
   // close with Escape (not during the success / error screens)
   useEffect(() => {
@@ -227,7 +227,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
       if (!mountedRef.current) return;
       const wantDetails =
         typeof window !== "undefined" &&
-        sessionStorage.getItem(FLAMEPOST_PROFILE_DETAILS_KEY) === "1";
+        sessionStorage.getItem(OPENROOT_SYSTEMS_PROFILE_DETAILS_KEY) === "1";
       if (user) {
         const uName = getUsername(user);
         setUserData(user);
@@ -235,7 +235,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
         syncUserSession(user, uName);
         if (wantDetails) {
           try {
-            sessionStorage.removeItem(FLAMEPOST_PROFILE_DETAILS_KEY);
+            sessionStorage.removeItem(OPENROOT_SYSTEMS_PROFILE_DETAILS_KEY);
           } catch {
             // ignore
           }
@@ -245,7 +245,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
         return;
       }
       setUserData(null);
-      setUsername("guest@flamepost");
+      setUsername("guest@openrootsystems");
       clearUserSession();
       setStep((prev) => (prev === "success" || prev === "error" ? prev : "initial"));
     });
@@ -312,7 +312,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
       await signOut(auth);
       if (!mountedRef.current) return;
       setUserData(null);
-      setUsername("guest@flamepost");
+      setUsername("guest@openrootsystems");
       clearUserSession();
       onLogout?.();
       resetToInitial();
@@ -349,51 +349,51 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
   ) => (
     <button
       type="button"
-      className="flamepost-auth__provider"
+      className="openrootSystems-auth__provider"
       onClick={onClick}
       disabled={isAuthenticating}
       aria-busy={authenticatingProvider === name}
     >
-      <span className="flamepost-auth__provider-icon">{icon}</span>
-      <span className="flamepost-auth__provider-label">
+      <span className="openrootSystems-auth__provider-icon">{icon}</span>
+      <span className="openrootSystems-auth__provider-label">
         {authenticatingProvider === name ? "Connecting…" : label}
       </span>
     </button>
   );
   return (
-    <div className="flamepost-auth" role="presentation">
+    <div className="openrootSystems-auth" role="presentation">
       <div
-        className="flamepost-auth__shell"
+        className="openrootSystems-auth__shell"
         role="dialog"
         aria-modal="true"
         aria-labelledby="login-modal-title"
         ref={shellRef}
       >
         {/* TOP BAR */}
-        <header className="flamepost-auth__bar">
+        <header className="openrootSystems-auth__bar">
           <span
-            className="flamepost-auth__logo"
+            className="openrootSystems-auth__logo"
             role="img"
-            aria-label="Flamepost"
+            aria-label="Openroot Systems"
           >
             <img
               src={LOGO_LIGHT_SRC}
               alt=""
-              className="flamepost-auth__logo-img flamepost-auth__logo-img--light"
+              className="openrootSystems-auth__logo-img openrootSystems-auth__logo-img--light"
               fetchPriority="high"
               decoding="async"
             />
             <img
               src={LOGO_DARK_SRC}
               alt=""
-              className="flamepost-auth__logo-img flamepost-auth__logo-img--dark"
+              className="openrootSystems-auth__logo-img openrootSystems-auth__logo-img--dark"
               decoding="async"
             />
           </span>
           {canClose && (
             <button
               type="button"
-              className="flamepost-auth__close"
+              className="openrootSystems-auth__close"
               onClick={onClose}
               aria-label="Close"
             >
@@ -401,28 +401,28 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
             </button>
           )}
         </header>
-        <div className="flamepost-auth__body">
+        <div className="openrootSystems-auth__body">
           {/* LEFT: states */}
-          <div className="flamepost-auth__main">
+          <div className="openrootSystems-auth__main">
             {step === "loading" && (
-              <div className="flamepost-auth__status" role="status">
-                <h3 id="login-modal-title" className="flamepost-auth__h3 flamepost-auth__loading">
+              <div className="openrootSystems-auth__status" role="status">
+                <h3 id="login-modal-title" className="openrootSystems-auth__h3 openrootSystems-auth__loading">
                   Authenticating…
                 </h3>
               </div>
             )}
             {step === "initial" && (
-              <div className="flamepost-auth__stack">
+              <div className="openrootSystems-auth__stack">
                 <div>
-                  <span className="flamepost-auth__label">Flamepost account</span>
-                  <h2 id="login-modal-title" className="flamepost-auth__h2">
+                  <span className="openrootSystems-auth__label">Openroot Systems account</span>
+                  <h2 id="login-modal-title" className="openrootSystems-auth__h2">
                     Welcome to the world of smart people.
                   </h2>
-                  <p className="flamepost-auth__text">
+                  <p className="openrootSystems-auth__text">
                     Sign in to continue to your dashboard and profile.
                   </p>
                 </div>
-                <div className="flamepost-auth__providers">
+                <div className="openrootSystems-auth__providers">
                   {providerButton("google", "Continue with Google", <GoogleIcon />, () =>
                     void handleOAuthLogin(googleProvider, "google")
                   )}
@@ -431,18 +431,18 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
                     void handleOAuthLogin(githubProvider, "github")
                   )}
                 </div>
-                <p className="flamepost-auth__terms">
+                <p className="openrootSystems-auth__terms">
                   By continuing you agree to the Terms &amp; Privacy Policy.
                 </p>
               </div>
             )}
             {step === "success" && (
-              <div className="flamepost-auth__status" role="status">
-                <div className="flamepost-auth__lottie-frame">
+              <div className="openrootSystems-auth__status" role="status">
+                <div className="openrootSystems-auth__lottie-frame">
                   {successAnimation && (
                     <Suspense fallback={null}>
                       <Lottie
-                        className="flamepost-auth__lottie"
+                        className="openrootSystems-auth__lottie"
                         animationData={successAnimation}
                         loop={false}
                         autoplay
@@ -450,21 +450,21 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
                     </Suspense>
                   )}
                 </div>
-                <h3 id="login-modal-title" className="flamepost-auth__h3">
+                <h3 id="login-modal-title" className="openrootSystems-auth__h3">
                   Login successful
                 </h3>
-                <p className="flamepost-auth__text">
+                <p className="openrootSystems-auth__text">
                   Closing in <strong>{Math.max(countdown, 0)}s</strong>
                 </p>
               </div>
             )}
             {step === "error" && (
-              <div className="flamepost-auth__status" role="alert">
-                <div className="flamepost-auth__lottie-frame">
+              <div className="openrootSystems-auth__status" role="alert">
+                <div className="openrootSystems-auth__lottie-frame">
                   {failedAnimation && (
                     <Suspense fallback={null}>
                       <Lottie
-                        className="flamepost-auth__lottie"
+                        className="openrootSystems-auth__lottie"
                         animationData={failedAnimation}
                         loop={false}
                         autoplay
@@ -472,13 +472,13 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
                     </Suspense>
                   )}
                 </div>
-                <h3 id="login-modal-title" className="flamepost-auth__h3">
+                <h3 id="login-modal-title" className="openrootSystems-auth__h3">
                   Something went wrong
                 </h3>
-                <p className="flamepost-auth__text">{errorMessage}</p>
+                <p className="openrootSystems-auth__text">{errorMessage}</p>
                 <button
                   type="button"
-                  className="flamepost-auth__button flamepost-auth__button--ink"
+                  className="openrootSystems-auth__button openrootSystems-auth__button--ink"
                   onClick={resetToInitial}
                 >
                   <RetryIcon />
@@ -487,41 +487,41 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
               </div>
             )}
             {step === "profile" && userData && (
-              <div className="flamepost-auth__profile">
-                <div className="flamepost-auth__identity">
+              <div className="openrootSystems-auth__profile">
+                <div className="openrootSystems-auth__identity">
                   {getProfilePhoto(userData) ? (
                     <img
                       src={getProfilePhoto(userData)!}
-                      className="flamepost-auth__avatar"
+                      className="openrootSystems-auth__avatar"
                       alt="User avatar"
                       referrerPolicy="no-referrer"
                     />
                   ) : (
-                    <div className="flamepost-auth__avatar flamepost-auth__avatar--fallback" aria-hidden="true">
+                    <div className="openrootSystems-auth__avatar openrootSystems-auth__avatar--fallback" aria-hidden="true">
                       {getInitial(userData.displayName)}
                     </div>
                   )}
-                  <div className="flamepost-auth__identity-copy">
-                    <span className="flamepost-auth__chip">
+                  <div className="openrootSystems-auth__identity-copy">
+                    <span className="openrootSystems-auth__chip">
                       <VerifiedBadgeIcon />
                       Verified user
                     </span>
-                    <h3 id="login-modal-title" className="flamepost-auth__h3">
-                      {safe(userData.displayName, "Flamepost user")}
+                    <h3 id="login-modal-title" className="openrootSystems-auth__h3">
+                      {safe(userData.displayName, "Openroot Systems user")}
                     </h3>
                   </div>
                 </div>
-                <dl className="flamepost-auth__rows">
-                  <div className="flamepost-auth__row">
+                <dl className="openrootSystems-auth__rows">
+                  <div className="openrootSystems-auth__row">
                     <dt>Email</dt>
                     <dd>{safe(userData.email, "No email linked")}</dd>
                   </div>
-                  <div className="flamepost-auth__row">
+                  <div className="openrootSystems-auth__row">
                     <dt>Username</dt>
                     <dd>{username}</dd>
                   </div>
                   {userData.phoneNumber && (
-                    <div className="flamepost-auth__row">
+                    <div className="openrootSystems-auth__row">
                       <dt>Phone</dt>
                       <dd>{safe(userData.phoneNumber)}</dd>
                     </div>
@@ -529,7 +529,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
                 </dl>
                 <button
                   type="button"
-                  className="flamepost-auth__button flamepost-auth__button--line"
+                  className="openrootSystems-auth__button openrootSystems-auth__button--line"
                   onClick={() => setStep("confirmLogout")}
                   disabled={isAuthenticating}
                 >
@@ -539,17 +539,17 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
               </div>
             )}
             {step === "confirmLogout" && (
-              <div className="flamepost-auth__status">
-                <h3 id="login-modal-title" className="flamepost-auth__h3">
+              <div className="openrootSystems-auth__status">
+                <h3 id="login-modal-title" className="openrootSystems-auth__h3">
                   Confirm logout
                 </h3>
-                <p className="flamepost-auth__text">
+                <p className="openrootSystems-auth__text">
                   You will need to sign in again to use your dashboard.
                 </p>
-                <div className="flamepost-auth__pair">
+                <div className="openrootSystems-auth__pair">
                   <button
                     type="button"
-                    className="flamepost-auth__button flamepost-auth__button--coral"
+                    className="openrootSystems-auth__button openrootSystems-auth__button--coral"
                     onClick={() => void handleLogout()}
                     disabled={isAuthenticating}
                   >
@@ -558,7 +558,7 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
                   </button>
                   <button
                     type="button"
-                    className="flamepost-auth__button flamepost-auth__button--line"
+                    className="openrootSystems-auth__button openrootSystems-auth__button--line"
                     onClick={() => setStep("profile")}
                   >
                     Cancel
@@ -568,23 +568,23 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
             )}
           </div>
           {/* RIGHT: auth flow */}
-          <aside className="flamepost-auth__flow" aria-label="How sign-in works">
-            <span className="flamepost-auth__label">How sign-in works</span>
-            <ol className="flamepost-auth__flow-list">
+          <aside className="openrootSystems-auth__flow" aria-label="How sign-in works">
+            <span className="openrootSystems-auth__label">How sign-in works</span>
+            <ol className="openrootSystems-auth__flow-list">
               {FLOW_STEPS.map((item, i) => (
                 <li
                   key={item.n}
-                  className={`flamepost-auth__flow-item ${
+                  className={`openrootSystems-auth__flow-item ${
                     i === flowIndex ? "is-active" : i < flowIndex ? "is-done" : ""
                   }`}
                   aria-current={i === flowIndex ? "step" : undefined}
                 >
                   <span
-                    className={`flamepost-auth__marker flamepost-auth__marker--${item.accent}`}
+                    className={`openrootSystems-auth__marker openrootSystems-auth__marker--${item.accent}`}
                   >
                     {item.n}
                   </span>
-                  <span className="flamepost-auth__flow-copy">
+                  <span className="openrootSystems-auth__flow-copy">
                     <strong>{item.title}</strong>
                     <span>{item.text}</span>
                   </span>

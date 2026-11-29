@@ -1,10 +1,10 @@
 /* ============================================================
-   FLAMEPOST HEADER + LOGIN CHOOSER
+   OPENROOT SYSTEMS HEADER + LOGIN CHOOSER
    Same base design as About, GDrive and the login modals:
    flat surfaces, square framed cells, textured grid in the modal.
    No gradients, shadows, glows or rounded corners.
 
-   Namespaced under .flamepost-header and .flamepost-choice.
+   Namespaced under .openrootSystems-header and .openrootSystems-choice.
    Colours follow the theme: the header is light in light mode and
    dark in dark mode (it used to be always dark).
    ============================================================ */
@@ -13,8 +13,8 @@
 
 /* ── TOKENS (shared by header and chooser) ────────────────── */
 
-.flamepost-header,
-.flamepost-choice {
+.openrootSystems-header,
+.openrootSystems-choice {
   --oh-text: var(--color-text, var(--ot-text, #101319));
   --oh-muted: var(--color-text-muted, var(--ot-text-muted, rgba(16, 19, 25, 0.68)));
   --oh-bg: var(--ot-section-bg, var(--ot-bg, #f2f4f8));
@@ -29,51 +29,51 @@
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
-  .flamepost-header,
-  .flamepost-choice {
+  .openrootSystems-header,
+  .openrootSystems-choice {
     --oh-line: color-mix(in srgb, var(--oh-text) 55%, transparent);
     --oh-hover: color-mix(in srgb, var(--oh-text) 8%, transparent);
   }
 }
 
-.flamepost-header *,
-.flamepost-header *::before,
-.flamepost-header *::after,
-.flamepost-choice *,
-.flamepost-choice *::before,
-.flamepost-choice *::after {
+.openrootSystems-header *,
+.openrootSystems-header *::before,
+.openrootSystems-header *::after,
+.openrootSystems-choice *,
+.openrootSystems-choice *::before,
+.openrootSystems-choice *::after {
   box-sizing: border-box;
 }
 
-.flamepost-header :where(h2, p),
-.flamepost-choice :where(h2, p) {
+.openrootSystems-header :where(h2, p),
+.openrootSystems-choice :where(h2, p) {
   margin: 0;
   padding: 0;
 }
 
-.flamepost-header button,
-.flamepost-choice button {
+.openrootSystems-header button,
+.openrootSystems-choice button {
   font: inherit;
 }
 
-.flamepost-choice button {
+.openrootSystems-choice button {
   border-radius: 0;
 }
 
-.flamepost-header__login {
+.openrootSystems-header__login {
   border-radius: 0;
 }
 
-.flamepost-header a:focus-visible,
-.flamepost-header button:focus-visible,
-.flamepost-choice button:focus-visible {
+.openrootSystems-header a:focus-visible,
+.openrootSystems-header button:focus-visible,
+.openrootSystems-choice button:focus-visible {
   outline: 2px solid var(--oh-text);
   outline-offset: -4px;
 }
 
 /* ── HEADER BAR ───────────────────────────────────────────── */
 
-.flamepost-header {
+.openrootSystems-header {
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -95,7 +95,7 @@
 
 /* ── LOGO (two files, one per theme) ──────────────────────── */
 
-.flamepost-header__logo {
+.openrootSystems-header__logo {
   display: inline-flex;
   align-items: center;
   align-self: center;
@@ -105,7 +105,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.flamepost-header__logo img {
+.openrootSystems-header__logo img {
   display: block;
   width: auto;
   height: 36px;
@@ -113,43 +113,43 @@
 }
 
 /* The selectors below are deliberately more specific than
-   ".flamepost-header__logo img" above, otherwise its display:block wins
+   ".openrootSystems-header__logo img" above, otherwise its display:block wins
    and both logos show at once. */
 
 /* light theme (default): black logo only */
-.flamepost-header__logo .flamepost-header__logo-img--dark {
+.openrootSystems-header__logo .openrootSystems-header__logo-img--dark {
   display: none;
 }
 
 /* dark theme (manual toggle): white logo only */
-[data-theme="dark"] .flamepost-header__logo .flamepost-header__logo-img--light {
+[data-theme="dark"] .openrootSystems-header__logo .openrootSystems-header__logo-img--light {
   display: none;
 }
 
-[data-theme="dark"] .flamepost-header__logo .flamepost-header__logo-img--dark {
+[data-theme="dark"] .openrootSystems-header__logo .openrootSystems-header__logo-img--dark {
   display: block;
 }
 
 /* dark theme (system setting, when no manual theme is set): white logo only */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .flamepost-header__logo .flamepost-header__logo-img--light {
+  :root:not([data-theme]) .openrootSystems-header__logo .openrootSystems-header__logo-img--light {
     display: none;
   }
 
-  :root:not([data-theme]) .flamepost-header__logo .flamepost-header__logo-img--dark {
+  :root:not([data-theme]) .openrootSystems-header__logo .openrootSystems-header__logo-img--dark {
     display: block;
   }
 }
 
-.flamepost-header__logo:focus-visible {
+.openrootSystems-header__logo:focus-visible {
   outline: 2px solid var(--oh-text);
   outline-offset: 6px;
 }
 
 /* ── LOGIN + PROFILE (full-height cells on the right) ─────── */
 
-.flamepost-header__login,
-.flamepost-header__profile {
+.openrootSystems-header__login,
+.openrootSystems-header__profile {
   align-self: stretch;
   border: 0;
   cursor: pointer;
@@ -158,7 +158,7 @@
 
 
 /* text-only login: same background as the header, so only the word shows */
-.flamepost-header__login {
+.openrootSystems-header__login {
   min-width: 0;
   padding: 0 clamp(1.25rem, 3vw, 2rem);
 
@@ -172,7 +172,7 @@
 }
 
 /* profile: a single round button (no square box around it) */
-.flamepost-header .flamepost-header__profile {
+.openrootSystems-header .openrootSystems-header__profile {
   display: grid;
   place-items: center;
 
@@ -195,25 +195,25 @@
 }
 
 @media (hover: hover) {
-  .flamepost-header .flamepost-header__profile:hover {
+  .openrootSystems-header .openrootSystems-header__profile:hover {
     transform: translateY(-1px) scale(1.06);
     border-color: var(--oh-text); /* black in light mode, white in dark mode */
   }
 }
 
-.flamepost-header .flamepost-header__profile:active {
+.openrootSystems-header .openrootSystems-header__profile:active {
   transform: scale(0.95);
   transition-duration: 0.08s;
 }
 
-.flamepost-header .flamepost-header__profile:focus-visible {
+.openrootSystems-header .openrootSystems-header__profile:focus-visible {
   outline: 2px solid var(--oh-text);
   outline-offset: 3px;
 }
 
 /* ── AVATAR ───────────────────────────────────────────────── */
 
-.flamepost-header__avatar {
+.openrootSystems-header__avatar {
   display: block;
   width: 100%;
   height: 100%;
@@ -223,7 +223,7 @@
 }
 
 /* initial: white on dark theme, black on light theme (same as the original look) */
-.flamepost-header__avatar--fallback {
+.openrootSystems-header__avatar--fallback {
   display: grid;
   place-items: center;
 
@@ -237,7 +237,7 @@
 
 /* ── CHOOSER OVERLAY ──────────────────────────────────────── */
 
-.flamepost-choice {
+.openrootSystems-choice {
   position: fixed;
   inset: 0;
   z-index: 9999;
@@ -257,7 +257,7 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.flamepost-choice__card {
+.openrootSystems-choice__card {
   position: relative;
   isolation: isolate;
 
@@ -271,7 +271,7 @@
 }
 
 /* texture: fine square grid */
-.flamepost-choice__card::before {
+.openrootSystems-choice__card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -286,7 +286,7 @@
 }
 
 /* top bar */
-.flamepost-choice__bar {
+.openrootSystems-choice__bar {
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -297,14 +297,14 @@
   background-color: var(--oh-bg);
 }
 
-.flamepost-choice__bar-title {
+.openrootSystems-choice__bar-title {
   align-self: center;
   margin-left: clamp(1rem, 3vw, 1.5rem);
   font-size: 0.95rem;
   font-weight: 700;
 }
 
-.flamepost-choice__close {
+.openrootSystems-choice__close {
   width: 56px;
   border: 0;
   border-left: 1px solid var(--oh-line);
@@ -317,20 +317,20 @@
 }
 
 @media (hover: hover) {
-  .flamepost-choice__close:hover {
+  .openrootSystems-choice__close:hover {
     background-color: var(--oh-text);
     color: var(--oh-bg);
   }
 }
 
 /* body */
-.flamepost-choice__body {
+.openrootSystems-choice__body {
   display: grid;
   gap: 1.5rem;
   padding: clamp(1.5rem, 5vw, 2.25rem);
 }
 
-.flamepost-choice__label {
+.openrootSystems-choice__label {
   display: block;
   color: var(--oh-muted);
   font-size: 0.92rem;
@@ -338,7 +338,7 @@
   line-height: 1.4;
 }
 
-.flamepost-choice__h2 {
+.openrootSystems-choice__h2 {
   margin-top: 0.7rem;
 
   font-family: var(--oh-display);
@@ -350,13 +350,13 @@
 }
 
 /* options: framed cells with a coloured icon block */
-.flamepost-choice__options {
+.openrootSystems-choice__options {
   display: grid;
   border-top: 1px solid var(--oh-line);
   border-left: 1px solid var(--oh-line);
 }
 
-.flamepost-choice__option {
+.openrootSystems-choice__option {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
   align-items: stretch;
@@ -377,78 +377,78 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.flamepost-choice__icon {
+.openrootSystems-choice__icon {
   display: grid;
   place-items: center;
   border-right: 1px solid var(--oh-line);
 }
 
-.flamepost-choice__icon--blue { background: var(--oh-blue); color: var(--oh-white); }
-.flamepost-choice__icon--ink { background: var(--oh-text); color: var(--oh-bg); }
+.openrootSystems-choice__icon--blue { background: var(--oh-blue); color: var(--oh-white); }
+.openrootSystems-choice__icon--ink { background: var(--oh-text); color: var(--oh-bg); }
 
-.flamepost-choice__copy {
+.openrootSystems-choice__copy {
   display: grid;
   align-content: center;
   gap: 0.15rem;
   padding: 0.85rem 1.1rem;
 }
 
-.flamepost-choice__copy strong {
+.openrootSystems-choice__copy strong {
   font-size: 1rem;
   font-weight: 700;
 }
 
-.flamepost-choice__copy span {
+.openrootSystems-choice__copy span {
   color: var(--oh-muted);
   font-size: 0.88rem;
   line-height: 1.45;
 }
 
 @media (hover: hover) {
-  .flamepost-choice__option:not(:disabled):hover {
+  .openrootSystems-choice__option:not(:disabled):hover {
     background-image: linear-gradient(var(--oh-hover), var(--oh-hover));
   }
 }
 
-.flamepost-choice__option:disabled {
+.openrootSystems-choice__option:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
 /* the option that was chosen turns solid while the next screen opens */
-.flamepost-choice__option[aria-busy="true"] {
+.openrootSystems-choice__option[aria-busy="true"] {
   opacity: 1;
   background-color: var(--oh-text);
   color: var(--oh-bg);
 }
 
-.flamepost-choice__option[aria-busy="true"] .flamepost-choice__copy span {
+.openrootSystems-choice__option[aria-busy="true"] .openrootSystems-choice__copy span {
   color: inherit;
   opacity: 0.8;
 }
 
-.flamepost-choice__option:not(:disabled):active {
+.openrootSystems-choice__option:not(:disabled):active {
   background-image: linear-gradient(var(--oh-hover), var(--oh-hover));
 }
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 
 @media (max-width: 640px) {
-  .flamepost-header {
+  .openrootSystems-header {
     min-height: 60px;
     padding-left: 14px;
   }
 
-  .flamepost-header__logo img {
+  .openrootSystems-header__logo img {
     height: 28px;
   }
 
-  .flamepost-header__login {
+  .openrootSystems-header__login {
     padding: 0 1.25rem;
     font-size: 0.95rem;
   }
 
-  .flamepost-header__profile {
+  .openrootSystems-header__profile {
     width: 38px;
     height: 38px;
     margin-right: 14px;
@@ -456,18 +456,18 @@
 }
 
 @media (max-width: 480px) {
-  .flamepost-choice {
+  .openrootSystems-choice {
     align-items: flex-end;
     padding: 0;
   }
 
-  .flamepost-choice__card {
+  .openrootSystems-choice__card {
     width: 100%;
   }
 }
 
 @media (max-width: 380px) {
-  .flamepost-header__logo img {
+  .openrootSystems-header__logo img {
     height: 24px;
   }
 }
@@ -475,15 +475,15 @@
 /* ── REDUCED MOTION ───────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .flamepost-header__login,
-  .flamepost-header__profile {
+  .openrootSystems-header__login,
+  .openrootSystems-header__profile {
     transition: none !important;
     transform: none !important;
   }
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
-  .flamepost-choice {
+  .openrootSystems-choice {
     background-color: color-mix(in srgb, var(--oh-text) 7%, var(--oh-bg));
   }
 }

@@ -1,10 +1,10 @@
 /* ============================================================
-   FLAMEPOST ADMIN LOGIN
+   OPENROOT SYSTEMS ADMIN LOGIN
    Same base design as About, GDrive and the user login modal:
    textured square-grid surface, square framed cells, flat colour
    blocks. No gradients, shadows, glows or rounded corners.
 
-   Fully namespaced under .flamepost-admin. Borders follow the theme
+   Fully namespaced under .openrootSystems-admin. Borders follow the theme
    text colour (white in dark mode, black in light mode).
    ============================================================ */
 
@@ -12,7 +12,7 @@
 
 /* ── OVERLAY + TOKENS ─────────────────────────────────────── */
 
-.flamepost-admin {
+.openrootSystems-admin {
   --oa-text: var(--color-text, var(--ot-text, #101319));
   --oa-muted: var(--color-text-muted, var(--ot-text-muted, rgba(16, 19, 25, 0.68)));
   --oa-bg: var(--ot-section-bg, var(--ot-bg, #f2f4f8));
@@ -48,38 +48,38 @@
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
-  .flamepost-admin {
+  .openrootSystems-admin {
     --oa-line: color-mix(in srgb, var(--oa-text) 55%, transparent);
     --oa-line-soft: color-mix(in srgb, var(--oa-text) 22%, transparent);
     --oa-hover: color-mix(in srgb, var(--oa-text) 8%, transparent);
   }
 }
 
-.flamepost-admin *,
-.flamepost-admin *::before,
-.flamepost-admin *::after {
+.openrootSystems-admin *,
+.openrootSystems-admin *::before,
+.openrootSystems-admin *::after {
   box-sizing: border-box;
 }
 
-.flamepost-admin :where(h2, h3, p, dl, dd, dt) {
+.openrootSystems-admin :where(h2, h3, p, dl, dd, dt) {
   margin: 0;
   padding: 0;
 }
 
-.flamepost-admin button,
-.flamepost-admin input {
+.openrootSystems-admin button,
+.openrootSystems-admin input {
   font: inherit;
   border-radius: 0;
 }
 
-.flamepost-admin button:focus-visible {
+.openrootSystems-admin button:focus-visible {
   outline: 2px solid var(--oa-text);
   outline-offset: 3px;
 }
 
 /* ── CARD ─────────────────────────────────────────────────── */
 
-.flamepost-admin__card {
+.openrootSystems-admin__card {
   position: relative;
   isolation: isolate;
 
@@ -93,7 +93,7 @@
 }
 
 /* texture: fine square grid */
-.flamepost-admin__card::before {
+.openrootSystems-admin__card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -109,7 +109,7 @@
 
 /* ── TOP BAR ──────────────────────────────────────────────── */
 
-.flamepost-admin__bar {
+.openrootSystems-admin__bar {
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -120,7 +120,7 @@
   background-color: var(--oa-bg);
 }
 
-.flamepost-admin__bar-title {
+.openrootSystems-admin__bar-title {
   align-self: center;
   margin-left: clamp(1rem, 3vw, 1.5rem);
 
@@ -128,7 +128,7 @@
   font-weight: 700;
 }
 
-.flamepost-admin__close {
+.openrootSystems-admin__close {
   width: 56px;
   border: 0;
   border-left: 1px solid var(--oa-line);
@@ -141,7 +141,7 @@
 }
 
 @media (hover: hover) {
-  .flamepost-admin__close:hover {
+  .openrootSystems-admin__close:hover {
     background-color: var(--oa-text);
     color: var(--oa-bg);
   }
@@ -149,18 +149,18 @@
 
 /* ── BODY ─────────────────────────────────────────────────── */
 
-.flamepost-admin__body {
+.openrootSystems-admin__body {
   padding: clamp(1.5rem, 5vw, 2.5rem);
 }
 
-.flamepost-admin__stack {
+.openrootSystems-admin__stack {
   display: grid;
   gap: 1.5rem;
 }
 
 /* ── TYPE ─────────────────────────────────────────────────── */
 
-.flamepost-admin__label {
+.openrootSystems-admin__label {
   display: block;
   color: var(--oa-muted);
   font-size: 0.92rem;
@@ -168,28 +168,28 @@
   line-height: 1.4;
 }
 
-.flamepost-admin__h2,
-.flamepost-admin__h3 {
+.openrootSystems-admin__h2,
+.openrootSystems-admin__h3 {
   font-family: var(--oa-display);
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
-.flamepost-admin__h2 {
+.openrootSystems-admin__h2 {
   margin-top: 0.7rem;
   font-size: clamp(1.7rem, 4.2vw, 2.3rem);
   font-weight: 700;
   line-height: 1.06;
 }
 
-.flamepost-admin__h3 {
+.openrootSystems-admin__h3 {
   font-size: clamp(1.3rem, 3vw, 1.65rem);
   font-weight: 700;
   line-height: 1.12;
   overflow-wrap: anywhere;
 }
 
-.flamepost-admin__text {
+.openrootSystems-admin__text {
   margin-top: 0.7rem;
   max-width: 40ch;
   color: var(--oa-muted);
@@ -199,22 +199,22 @@
 
 /* ── FORM ─────────────────────────────────────────────────── */
 
-.flamepost-admin__fields {
+.openrootSystems-admin__fields {
   display: grid;
   gap: 1rem;
 }
 
-.flamepost-admin__field {
+.openrootSystems-admin__field {
   display: grid;
   gap: 0.45rem;
 }
 
-.flamepost-admin__field-label {
+.openrootSystems-admin__field-label {
   font-size: 0.9rem;
   font-weight: 700;
 }
 
-.flamepost-admin__input {
+.openrootSystems-admin__input {
   width: 100%;
   min-width: 0;
   min-height: 52px;
@@ -227,24 +227,24 @@
   font-size: 1rem;
 }
 
-.flamepost-admin__input::placeholder {
+.openrootSystems-admin__input::placeholder {
   color: var(--oa-muted);
   opacity: 0.8;
 }
 
-.flamepost-admin__input:focus {
+.openrootSystems-admin__input:focus {
   outline: 2px solid var(--oa-text);
   outline-offset: 2px;
   border-color: var(--oa-text);
 }
 
-.flamepost-admin__input:disabled {
+.openrootSystems-admin__input:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
 /* error message: framed strip with a coral edge */
-.flamepost-admin__alert {
+.openrootSystems-admin__alert {
   padding: 0.85rem 1rem;
 
   border: 1px solid var(--oa-line);
@@ -258,7 +258,7 @@
 
 /* ── BUTTONS ──────────────────────────────────────────────── */
 
-.flamepost-admin__button {
+.openrootSystems-admin__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -278,44 +278,44 @@
   transition: opacity 0.2s ease;
 }
 
-.flamepost-admin__button--full {
+.openrootSystems-admin__button--full {
   width: 100%;
 }
 
-.flamepost-admin__button--ink {
+.openrootSystems-admin__button--ink {
   background: var(--oa-text);
   color: var(--oa-bg);
 }
 
-.flamepost-admin__button--coral {
+.openrootSystems-admin__button--coral {
   background: var(--oa-coral);
   color: var(--oa-ink);
 }
 
-.flamepost-admin__button--line {
+.openrootSystems-admin__button--line {
   border-color: var(--oa-text);
   background-color: var(--oa-bg);
   color: var(--oa-text);
 }
 
-.flamepost-admin__button:disabled {
+.openrootSystems-admin__button:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 @media (hover: hover) {
-  .flamepost-admin__button:not(:disabled):hover {
+  .openrootSystems-admin__button:not(:disabled):hover {
     opacity: 0.88;
   }
 }
 
-.flamepost-admin__button:not(:disabled):active {
+.openrootSystems-admin__button:not(:disabled):active {
   opacity: 0.8;
 }
 
 /* ── STATUS SCREENS (verifying / success / error / confirm) ── */
 
-.flamepost-admin__status {
+.openrootSystems-admin__status {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -325,16 +325,16 @@
   padding-block: 0.5rem;
 }
 
-.flamepost-admin__status .flamepost-admin__text {
+.openrootSystems-admin__status .openrootSystems-admin__text {
   margin-inline: auto;
 }
 
-.flamepost-admin__status .flamepost-admin__button,
-.flamepost-admin__status .flamepost-admin__pair {
+.openrootSystems-admin__status .openrootSystems-admin__button,
+.openrootSystems-admin__status .openrootSystems-admin__pair {
   margin-top: 1.25rem;
 }
 
-.flamepost-admin__pair {
+.openrootSystems-admin__pair {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -342,7 +342,7 @@
 }
 
 /* animation sits free: no frame, no ribbon, no cropping */
-.flamepost-admin__lottie-box {
+.openrootSystems-admin__lottie-box {
   display: grid;
   place-items: center;
 
@@ -351,13 +351,13 @@
   margin-bottom: 1.25rem;
 }
 
-.flamepost-admin__lottie {
+.openrootSystems-admin__lottie {
   width: 100%;
   height: 100%;
 }
 
 /* flat progress track for the verifying step */
-.flamepost-admin__track {
+.openrootSystems-admin__track {
   width: min(240px, 100%);
   height: 8px;
   margin-top: 1.5rem;
@@ -366,35 +366,35 @@
   border: 1px solid var(--oa-line);
 }
 
-.flamepost-admin__track-fill {
+.openrootSystems-admin__track-fill {
   display: block;
   width: 40%;
   height: 100%;
   background: var(--oa-blue);
-  animation: flamepost-admin-slide 1.1s ease-in-out infinite;
+  animation: openrootSystems-admin-slide 1.1s ease-in-out infinite;
 }
 
-@keyframes flamepost-admin-slide {
+@keyframes openrootSystems-admin-slide {
   from { transform: translateX(-100%); }
   to { transform: translateX(250%); }
 }
 
 /* ── PROFILE ──────────────────────────────────────────────── */
 
-.flamepost-admin__identity {
+.openrootSystems-admin__identity {
   display: flex;
   align-items: center;
   gap: 1.1rem;
   min-width: 0;
 }
 
-.flamepost-admin__identity-copy {
+.openrootSystems-admin__identity-copy {
   display: grid;
   gap: 0.5rem;
   min-width: 0;
 }
 
-.flamepost-admin__avatar {
+.openrootSystems-admin__avatar {
   display: grid;
   place-items: center;
 
@@ -409,7 +409,7 @@
   font-weight: 800;
 }
 
-.flamepost-admin__chip {
+.openrootSystems-admin__chip {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -424,12 +424,12 @@
   font-weight: 700;
 }
 
-.flamepost-admin__rows {
+.openrootSystems-admin__rows {
   border-top: 1px solid var(--oa-line);
   border-left: 1px solid var(--oa-line);
 }
 
-.flamepost-admin__row {
+.openrootSystems-admin__row {
   display: grid;
   grid-template-columns: 110px minmax(0, 1fr);
 
@@ -438,19 +438,19 @@
   background-color: var(--oa-bg);
 }
 
-.flamepost-admin__row dt,
-.flamepost-admin__row dd {
+.openrootSystems-admin__row dt,
+.openrootSystems-admin__row dd {
   padding: 0.8rem 1rem;
   font-size: 0.92rem;
 }
 
-.flamepost-admin__row dt {
+.openrootSystems-admin__row dt {
   border-right: 1px solid var(--oa-line);
   color: var(--oa-muted);
   font-weight: 600;
 }
 
-.flamepost-admin__row dd {
+.openrootSystems-admin__row dd {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -459,50 +459,50 @@
   font-weight: 600;
 }
 
-.flamepost-admin__dot {
+.openrootSystems-admin__dot {
   width: 10px;
   height: 10px;
   flex: 0 0 auto;
   background: #35d381;
 }
 
-.flamepost-admin__stack > .flamepost-admin__button {
+.openrootSystems-admin__stack > .openrootSystems-admin__button {
   justify-self: start;
 }
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 
 @media (max-width: 480px) {
-  .flamepost-admin {
+  .openrootSystems-admin {
     align-items: flex-end;
     padding: 0;
   }
 
-  .flamepost-admin__card {
+  .openrootSystems-admin__card {
     width: 100%;
   }
 
-  .flamepost-admin__identity {
+  .openrootSystems-admin__identity {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .flamepost-admin__row {
+  .openrootSystems-admin__row {
     grid-template-columns: 1fr;
   }
 
-  .flamepost-admin__row dt {
+  .openrootSystems-admin__row dt {
     padding-bottom: 0;
     border-right: 0;
   }
 
-  .flamepost-admin__stack > .flamepost-admin__button,
-  .flamepost-admin__pair,
-  .flamepost-admin__pair .flamepost-admin__button {
+  .openrootSystems-admin__stack > .openrootSystems-admin__button,
+  .openrootSystems-admin__pair,
+  .openrootSystems-admin__pair .openrootSystems-admin__button {
     width: 100%;
   }
 
-  .flamepost-admin__pair .flamepost-admin__button {
+  .openrootSystems-admin__pair .openrootSystems-admin__button {
     flex: 1 1 100%;
   }
 }
@@ -510,18 +510,18 @@
 /* ── REDUCED MOTION ───────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .flamepost-admin__track-fill {
+  .openrootSystems-admin__track-fill {
     animation: none;
     width: 100%;
   }
 
-  .flamepost-admin__button {
+  .openrootSystems-admin__button {
     transition: none !important;
   }
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
-  .flamepost-admin {
+  .openrootSystems-admin {
     background-color: color-mix(in srgb, var(--oa-text) 7%, var(--oa-bg));
   }
 }

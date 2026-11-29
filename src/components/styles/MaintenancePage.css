@@ -26,21 +26,7 @@
   padding: 24px;
 }
 
-.maintenance-overlay {
-  position: absolute;
-  inset: 0;
-
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.015),
-      rgba(255, 255, 255, 0.015) 2px,
-      transparent 2px,
-      transparent 30px
-    );
-
-  pointer-events: none;
-}
+.maintenance-overlay { display: none; }
 
 .maintenance-content {
   position: relative;

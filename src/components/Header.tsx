@@ -1,6 +1,6 @@
 /**
  * ============================================================
- * HEADER COMPONENT — FLAMEPOST
+ * HEADER COMPONENT — OPENROOT SYSTEMS
  * Redesigned to match the About / GDrive / login modal system.
  * Logic is unchanged: auth listener, admin session sync, profile
  * routing and the login-type chooser.
@@ -17,17 +17,17 @@ import { Link, useNavigate } from "react-router-dom";
 import "./styles/Header.css";
 
 // ── Constants ─────────────────────────────────────────────────
-const ADMIN_SESSION_KEY = "flamepostAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "flamepost-admin-session-sync";
+const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
+const ADMIN_SESSION_SYNC_EVENT = "openroot-systems-admin-session-sync";
 
 // Fired by the login / admin modals once they are on screen, so the chooser can
 // hand over to them without the page behind flashing in between.
-const AUTH_MODAL_READY_EVENT = "flamepost-auth-modal-ready";
+const AUTH_MODAL_READY_EVENT = "openroot-systems-auth-modal-ready";
 
 // Two logo files, one per theme. Both live in /public/assets.
 // The light-mode logo is the black one, the dark-mode logo is the white one.
-const LOGO_LIGHT_SRC = "/assets/flamepost-withoutbg.png";
-const LOGO_DARK_SRC = "/assets/flamepost-white-nobg.png";
+const LOGO_LIGHT_SRC = "/assets/company-wordmark-dark-nobg.png";
+const LOGO_DARK_SRC = "/assets/company-wordmark-white-nobg.png";
 
 // ── Types ──────────────────────────────────────────────────────
 interface AdminData {
@@ -126,7 +126,7 @@ const UserAvatar = memo(({ user, admin }: UserAvatarProps) => {
       <img
         src={getHighResPhoto(user)}
         alt=""
-        className="flamepost-header__avatar"
+        className="openrootSystems-header__avatar"
         referrerPolicy="no-referrer"
         width={84}
         height={84}
@@ -137,7 +137,7 @@ const UserAvatar = memo(({ user, admin }: UserAvatarProps) => {
 
   return (
     <span
-      className="flamepost-header__avatar flamepost-header__avatar--fallback"
+      className="openrootSystems-header__avatar openrootSystems-header__avatar--fallback"
       aria-hidden="true"
     >
       {initial}
@@ -196,7 +196,7 @@ const Header = () => {
       return;
     }
     if (user) {
-      sessionStorage.setItem("flamepostOpenProfileDetails", "1");
+      sessionStorage.setItem("openrootSystemsOpenProfileDetails", "1");
       navigate("/userlogin");
       return;
     }
@@ -236,36 +236,36 @@ const Header = () => {
 
   return (
     <>
-      <header className="flamepost-header">
+      <header className="openrootSystems-header">
         <Link
           to="/"
-          className="flamepost-header__logo"
-          aria-label="Flamepost home"
+          className="openrootSystems-header__logo"
+          aria-label="Openroot Systems home"
         >
           {/* Both images carry width/height so no layout shift; CSS shows the
               one that matches the active theme. */}
           <img
-            className="flamepost-header__logo-img flamepost-header__logo-img--light"
+            className="openrootSystems-header__logo-img openrootSystems-header__logo-img--light"
             src={LOGO_LIGHT_SRC}
             alt=""
             decoding="async"
-            width={197}
-            height={45}
+            width={1279}
+            height={296}
           />
           <img
-            className="flamepost-header__logo-img flamepost-header__logo-img--dark"
+            className="openrootSystems-header__logo-img openrootSystems-header__logo-img--dark"
             src={LOGO_DARK_SRC}
             alt=""
             decoding="async"
-            width={197}
-            height={45}
+            width={1279}
+            height={296}
           />
         </Link>
 
         {!showProfileButton ? (
           <button
             type="button"
-            className="flamepost-header__login"
+            className="openrootSystems-header__login"
             onClick={() => setShowLoginChoice(true)}
           >
             Login
@@ -273,7 +273,7 @@ const Header = () => {
         ) : (
           <button
             type="button"
-            className="flamepost-header__profile"
+            className="openrootSystems-header__profile"
             onClick={openProfile}
             aria-label="Open profile"
           >
@@ -284,18 +284,18 @@ const Header = () => {
 
       {/* Login type chooser */}
       {showLoginChoice && (
-        <div className="flamepost-choice">
+        <div className="openrootSystems-choice">
           <div
-            className="flamepost-choice__card"
+            className="openrootSystems-choice__card"
             role="dialog"
             aria-modal="true"
             aria-labelledby="choice-title"
           >
-            <div className="flamepost-choice__bar">
-              <span className="flamepost-choice__bar-title">Login</span>
+            <div className="openrootSystems-choice__bar">
+              <span className="openrootSystems-choice__bar-title">Login</span>
               <button
                 type="button"
-                className="flamepost-choice__close"
+                className="openrootSystems-choice__close"
                 onClick={closeModal}
                 aria-label="Close"
               >
@@ -303,26 +303,26 @@ const Header = () => {
               </button>
             </div>
 
-            <div className="flamepost-choice__body">
+            <div className="openrootSystems-choice__body">
               <div>
-                <span className="flamepost-choice__label">Flamepost account</span>
-                <h2 id="choice-title" className="flamepost-choice__h2">
+                <span className="openrootSystems-choice__label">Openroot Systems account</span>
+                <h2 id="choice-title" className="openrootSystems-choice__h2">
                   Choose how to sign in.
                 </h2>
               </div>
 
-              <div className="flamepost-choice__options">
+              <div className="openrootSystems-choice__options">
                 <button
                   type="button"
-                  className="flamepost-choice__option"
+                  className="openrootSystems-choice__option"
                   onClick={() => goAuth("user", "/userlogin")}
                   disabled={pending !== null}
                   aria-busy={pending === "user"}
                 >
-                  <span className="flamepost-choice__icon flamepost-choice__icon--blue">
+                  <span className="openrootSystems-choice__icon openrootSystems-choice__icon--blue">
                     <UserIcon />
                   </span>
-                  <span className="flamepost-choice__copy">
+                  <span className="openrootSystems-choice__copy">
                     <strong>{pending === "user" ? "Opening…" : "Continue as user"}</strong>
                     <span>Sign in with Google, Facebook or GitHub.</span>
                   </span>
@@ -330,15 +330,15 @@ const Header = () => {
 
                 <button
                   type="button"
-                  className="flamepost-choice__option"
+                  className="openrootSystems-choice__option"
                   onClick={() => goAuth("admin", "/adminlogin")}
                   disabled={pending !== null}
                   aria-busy={pending === "admin"}
                 >
-                  <span className="flamepost-choice__icon flamepost-choice__icon--ink">
+                  <span className="openrootSystems-choice__icon openrootSystems-choice__icon--ink">
                     <ShieldIcon />
                   </span>
-                  <span className="flamepost-choice__copy">
+                  <span className="openrootSystems-choice__copy">
                     <strong>{pending === "admin" ? "Opening…" : "Continue as admin"}</strong>
                     <span>Authorised personnel only.</span>
                   </span>

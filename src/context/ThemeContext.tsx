@@ -16,7 +16,7 @@ import {
 
 export type ThemeMode = "light" | "dark" | "system";
 
-const STORAGE_KEY = "flamepost-theme-mode";
+const STORAGE_KEY = "openroot-systems-theme-mode";
 const PREVIOUS_STORAGE_KEY = "ot-theme-mode";
 const LEGACY_STORAGE_KEY = "ot-theme";
 const THEME_MODES: ThemeMode[] = ["light", "dark", "system"];

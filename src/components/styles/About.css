@@ -1,11 +1,11 @@
 /* ============================================================
-   FLAMEPOST ABOUT
+   OPENROOT SYSTEMS ABOUT
    Same base design as the rest of the site: textured square-grid
    background, square framed cells, plain-text labels, flat colour.
    This page adds a multi-colour palette of flat blocks. No gradients,
    shadows, glows, lifting or scaling.
 
-   Fully namespaced under .flamepost-about. It does not touch
+   Fully namespaced under .openrootSystems-about. It does not touch
    html, body, the root element or any global UI.
    Strips and borders follow the theme text colour:
    white in dark mode, black in light mode.
@@ -15,7 +15,7 @@
 
 /* ── ROOT + TOKENS ────────────────────────────────────────── */
 
-.flamepost-about {
+.openrootSystems-about {
   /* theme-following tokens, with safe fallbacks */
   --oa-text: var(--color-text, var(--ot-text, #101319));
   --oa-muted: var(--color-text-muted, var(--ot-text-muted, rgba(16, 19, 25, 0.68)));
@@ -55,14 +55,14 @@
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
-  .flamepost-about {
+  .openrootSystems-about {
     --oa-line: color-mix(in srgb, var(--oa-text) 55%, transparent);
     --oa-line-soft: color-mix(in srgb, var(--oa-text) 22%, transparent);
   }
 }
 
 /* texture: fine square grid across the whole page */
-.flamepost-about::before {
+.openrootSystems-about::before {
   content: "";
 
   position: absolute;
@@ -79,44 +79,44 @@
   opacity: 0.09;
 }
 
-.flamepost-about *,
-.flamepost-about *::before,
-.flamepost-about *::after {
+.openrootSystems-about *,
+.openrootSystems-about *::before,
+.openrootSystems-about *::after {
   box-sizing: border-box;
 }
 
-.flamepost-about a:not(.flamepost-about__button) {
+.openrootSystems-about a:not(.openrootSystems-about__button) {
   color: inherit;
   text-decoration: none;
 }
 
-.flamepost-about__button {
+.openrootSystems-about__button {
   text-decoration: none;
 }
 
-.flamepost-about a:focus-visible {
+.openrootSystems-about a:focus-visible {
   outline: 2px solid var(--oa-text);
   outline-offset: 3px;
 }
 
 /* :where() keeps this reset at zero specificity, so class margins always win */
-.flamepost-about :where(h1, h2, h3, h4, p, ul) {
+.openrootSystems-about :where(h1, h2, h3, h4, p, ul) {
   margin: 0;
   padding: 0;
 }
 
-.flamepost-about ul {
+.openrootSystems-about ul {
   list-style: none;
 }
 
-.flamepost-about__container {
+.openrootSystems-about__container {
   width: min(var(--oa-max), calc(100% - 2 * var(--ot-page-inline, 1.5rem)));
   margin-inline: auto;
 }
 
 /* ── TYPE ─────────────────────────────────────────────────── */
 
-.flamepost-about__label {
+.openrootSystems-about__label {
   display: block;
 
   color: var(--oa-muted);
@@ -125,20 +125,20 @@
   line-height: 1.4;
 }
 
-.flamepost-about__label--on-color {
+.openrootSystems-about__label--on-color {
   color: inherit;
   opacity: 0.8;
 }
 
-.flamepost-about__h1,
-.flamepost-about__h2,
-.flamepost-about__h3,
-.flamepost-about__h4 {
+.openrootSystems-about__h1,
+.openrootSystems-about__h2,
+.openrootSystems-about__h3,
+.openrootSystems-about__h4 {
   font-family: var(--oa-display);
   letter-spacing: -0.04em;
 }
 
-.flamepost-about__h1 {
+.openrootSystems-about__h1 {
   max-width: 11ch;
   margin-top: 1rem;
 
@@ -148,32 +148,32 @@
   letter-spacing: -0.05em;
 }
 
-.flamepost-about__h1 span {
+.openrootSystems-about__h1 span {
   display: block;
 }
 
-.flamepost-about__h2 {
+.openrootSystems-about__h2 {
   font-size: clamp(1.9rem, 4.2vw, 3.4rem);
   font-weight: 700;
   line-height: 1.04;
   text-wrap: balance;
 }
 
-.flamepost-about__h3 {
+.openrootSystems-about__h3 {
   font-size: clamp(1.6rem, 3.2vw, 2.7rem);
   font-weight: 700;
   line-height: 1.04;
   text-wrap: balance;
 }
 
-.flamepost-about__h4 {
+.openrootSystems-about__h4 {
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.flamepost-about__lead {
+.openrootSystems-about__lead {
   max-width: 46rem;
   margin-top: 2.5rem;
 
@@ -182,18 +182,18 @@
   line-height: 1.85;
 }
 
-.flamepost-about__lead strong {
+.openrootSystems-about__lead strong {
   color: var(--oa-text);
   font-weight: 600;
 }
 
-.flamepost-about__text {
+.openrootSystems-about__text {
   color: var(--oa-muted);
   font-size: 1rem;
   line-height: 1.8;
 }
 
-.flamepost-about__body {
+.openrootSystems-about__body {
   color: var(--oa-muted);
   font-size: 0.94rem;
   line-height: 1.7;
@@ -201,7 +201,7 @@
 
 /* ── CHIPS (flat colour tags) ─────────────────────────────── */
 
-.flamepost-about__chips {
+.openrootSystems-about__chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -209,7 +209,7 @@
   margin-top: 1.5rem;
 }
 
-.flamepost-about__chip {
+.openrootSystems-about__chip {
   display: inline-flex;
   align-items: center;
 
@@ -220,31 +220,31 @@
   font-weight: 600;
 }
 
-.flamepost-about__chip--blue { background: var(--oa-blue); color: var(--oa-white); }
-.flamepost-about__chip--mint { background: var(--oa-mint); color: var(--oa-ink); }
-.flamepost-about__chip--yellow { background: var(--oa-yellow); color: var(--oa-ink); }
-.flamepost-about__chip--coral { background: var(--oa-coral); color: var(--oa-ink); }
-.flamepost-about__chip--violet { background: var(--oa-violet); color: var(--oa-white); }
+.openrootSystems-about__chip--blue { background: var(--oa-blue); color: var(--oa-white); }
+.openrootSystems-about__chip--mint { background: var(--oa-mint); color: var(--oa-ink); }
+.openrootSystems-about__chip--yellow { background: var(--oa-yellow); color: var(--oa-ink); }
+.openrootSystems-about__chip--coral { background: var(--oa-coral); color: var(--oa-ink); }
+.openrootSystems-about__chip--violet { background: var(--oa-violet); color: var(--oa-white); }
 
 /* ── HERO ─────────────────────────────────────────────────── */
 
-.flamepost-about__hero {
+.openrootSystems-about__hero {
   padding: clamp(3rem, 6vw, 5rem) 0;
 }
 
-.flamepost-about__hero-grid {
+.openrootSystems-about__hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
 }
 
-.flamepost-about__hero-side {
+.openrootSystems-about__hero-side {
   display: grid;
   gap: 0.6rem;
 }
 
-.flamepost-about__idea {
+.openrootSystems-about__idea {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -257,7 +257,7 @@
   color: var(--oa-white);
 }
 
-.flamepost-about__idea p {
+.openrootSystems-about__idea p {
   max-width: 16ch;
 
   font-family: var(--oa-display);
@@ -267,13 +267,13 @@
   letter-spacing: -0.04em;
 }
 
-.flamepost-about__steps {
+.openrootSystems-about__steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
 }
 
-.flamepost-about__step {
+.openrootSystems-about__step {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -283,25 +283,25 @@
   padding: 1rem;
 }
 
-.flamepost-about__step strong {
+.openrootSystems-about__step strong {
   font-family: var(--oa-display);
   font-size: 1.3rem;
   font-weight: 700;
 }
 
-.flamepost-about__step span {
+.openrootSystems-about__step span {
   font-size: 0.85rem;
   font-weight: 600;
   line-height: 1.4;
 }
 
-.flamepost-about__step--ink { background: var(--oa-ink); color: var(--oa-white); }
-.flamepost-about__step--yellow { background: var(--oa-yellow); color: var(--oa-ink); }
-.flamepost-about__step--mint { background: var(--oa-mint); color: var(--oa-ink); }
+.openrootSystems-about__step--ink { background: var(--oa-ink); color: var(--oa-white); }
+.openrootSystems-about__step--yellow { background: var(--oa-yellow); color: var(--oa-ink); }
+.openrootSystems-about__step--mint { background: var(--oa-mint); color: var(--oa-ink); }
 
 /* ── SECTIONS ─────────────────────────────────────────────── */
 
-.flamepost-about__section {
+.openrootSystems-about__section {
   padding: clamp(3rem, 6vw, 5rem) 0;
 
   border-top: 1px solid var(--oa-line-soft);
@@ -310,7 +310,7 @@
 }
 
 /* heading on the left, supporting text fills the rest of the width */
-.flamepost-about__head {
+.openrootSystems-about__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem clamp(1.5rem, 4vw, 3rem);
@@ -321,30 +321,30 @@
 
 /* ── COLOUR BLOCKS ────────────────────────────────────────── */
 
-.flamepost-about__feature,
-.flamepost-about__lesson-lead,
-.flamepost-about__motive-copy {
+.openrootSystems-about__feature,
+.openrootSystems-about__lesson-lead,
+.openrootSystems-about__motive-copy {
   padding: clamp(1.6rem, 4vw, 3rem);
 }
 
-.flamepost-about__feature p,
-.flamepost-about__lesson-lead p,
-.flamepost-about__motive-copy p {
+.openrootSystems-about__feature p,
+.openrootSystems-about__lesson-lead p,
+.openrootSystems-about__motive-copy p {
   font-size: 1rem;
   line-height: 1.8;
 }
 
-.flamepost-about__feature {
+.openrootSystems-about__feature {
   background: var(--oa-blue);
   color: var(--oa-white);
 }
 
-.flamepost-about__feature .flamepost-about__h3 {
+.openrootSystems-about__feature .openrootSystems-about__h3 {
   max-width: 16ch;
   margin-top: 0.8rem;
 }
 
-.flamepost-about__feature p {
+.openrootSystems-about__feature p {
   max-width: 46rem;
   margin-top: 1rem;
 
@@ -353,20 +353,20 @@
 
 /* ── FRAMED CELLS ─────────────────────────────────────────── */
 
-.flamepost-about__cells {
+.openrootSystems-about__cells {
   display: grid;
 
   border-top: 1px solid var(--oa-line);
   border-left: 1px solid var(--oa-line);
 }
 
-.flamepost-about__cells--3 {
+.openrootSystems-about__cells--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 
   margin-top: 0.6rem;
 }
 
-.flamepost-about__cell {
+.openrootSystems-about__cell {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -382,12 +382,12 @@
   background-color: var(--oa-bg);
 }
 
-.flamepost-about__cell .flamepost-about__h4 {
+.openrootSystems-about__cell .openrootSystems-about__h4 {
   margin-top: 1.25rem;
 }
 
 /* small coloured number block */
-.flamepost-about__marker {
+.openrootSystems-about__marker {
   display: inline-grid;
   place-items: center;
 
@@ -402,15 +402,15 @@
   color: var(--oa-ink);
 }
 
-.flamepost-about__marker--blue { background: var(--oa-blue); color: var(--oa-white); }
-.flamepost-about__marker--mint { background: var(--oa-mint); }
-.flamepost-about__marker--yellow { background: var(--oa-yellow); }
-.flamepost-about__marker--coral { background: var(--oa-coral); }
-.flamepost-about__marker--violet { background: var(--oa-violet); color: var(--oa-white); }
+.openrootSystems-about__marker--blue { background: var(--oa-blue); color: var(--oa-white); }
+.openrootSystems-about__marker--mint { background: var(--oa-mint); }
+.openrootSystems-about__marker--yellow { background: var(--oa-yellow); }
+.openrootSystems-about__marker--coral { background: var(--oa-coral); }
+.openrootSystems-about__marker--violet { background: var(--oa-violet); color: var(--oa-white); }
 
 /* ── STRIPS (statement rows with a solid colour strip) ────── */
 
-.flamepost-about__strip {
+.openrootSystems-about__strip {
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   align-items: stretch;
@@ -423,18 +423,18 @@
   background-color: var(--oa-bg);
 }
 
-.flamepost-about__strip--blue { border-left-color: var(--oa-blue); }
-.flamepost-about__strip--mint { border-left-color: var(--oa-mint); }
+.openrootSystems-about__strip--blue { border-left-color: var(--oa-blue); }
+.openrootSystems-about__strip--mint { border-left-color: var(--oa-mint); }
 
-.flamepost-about__strip .flamepost-about__label,
-.flamepost-about__strip p {
+.openrootSystems-about__strip .openrootSystems-about__label,
+.openrootSystems-about__strip p {
   padding: 1.15rem 1.4rem;
 
   font-size: 1.05rem;
   line-height: 1.7;
 }
 
-.flamepost-about__strip .flamepost-about__label {
+.openrootSystems-about__strip .openrootSystems-about__label {
   border-right: 1px solid var(--oa-line);
 
   color: var(--oa-text);
@@ -443,13 +443,13 @@
 
 /* ── TRAINING ─────────────────────────────────────────────── */
 
-.flamepost-about__education {
+.openrootSystems-about__education {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 0.6rem;
 }
 
-.flamepost-about__lesson-lead {
+.openrootSystems-about__lesson-lead {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -460,24 +460,24 @@
   color: var(--oa-white);
 }
 
-.flamepost-about__lesson-lead .flamepost-about__h3 {
+.openrootSystems-about__lesson-lead .openrootSystems-about__h3 {
   max-width: 14ch;
   margin-top: 0.8rem;
 }
 
-.flamepost-about__lesson-lead p {
+.openrootSystems-about__lesson-lead p {
   max-width: 38rem;
   margin-top: 1rem;
 
   color: rgba(255, 255, 255, 0.92);
 }
 
-.flamepost-about__courses {
+.openrootSystems-about__courses {
   display: grid;
   gap: 0.6rem;
 }
 
-.flamepost-about__course {
+.openrootSystems-about__course {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 1.25rem;
@@ -486,21 +486,21 @@
   padding: clamp(1.4rem, 3vw, 2.2rem);
 }
 
-.flamepost-about__course--blue { background: var(--oa-blue); color: var(--oa-white); }
-.flamepost-about__course--yellow { background: var(--oa-yellow); color: var(--oa-ink); }
+.openrootSystems-about__course--blue { background: var(--oa-blue); color: var(--oa-white); }
+.openrootSystems-about__course--yellow { background: var(--oa-yellow); color: var(--oa-ink); }
 
-.flamepost-about__course-n {
+.openrootSystems-about__course-n {
   font-family: var(--oa-display);
   font-size: 0.95rem;
   font-weight: 700;
   opacity: 0.7;
 }
 
-.flamepost-about__course .flamepost-about__h3 {
+.openrootSystems-about__course .openrootSystems-about__h3 {
   font-size: clamp(1.5rem, 2.6vw, 2.3rem);
 }
 
-.flamepost-about__course p {
+.openrootSystems-about__course p {
   max-width: 39rem;
   margin-top: 0.7rem;
 
@@ -511,35 +511,35 @@
 
 /* ── MOTIVE ───────────────────────────────────────────────── */
 
-.flamepost-about__motive {
+.openrootSystems-about__motive {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 0.6rem;
   align-items: stretch;
 }
 
-.flamepost-about__motive-copy {
+.openrootSystems-about__motive-copy {
   background: var(--oa-coral);
   color: var(--oa-ink);
 }
 
-.flamepost-about__motive-copy .flamepost-about__h3 {
+.openrootSystems-about__motive-copy .openrootSystems-about__h3 {
   max-width: 16ch;
   margin-top: 0.8rem;
 }
 
-.flamepost-about__motive-copy p {
+.openrootSystems-about__motive-copy p {
   max-width: 42rem;
   margin-top: 1rem;
 }
 
-.flamepost-about__cells--list {
+.openrootSystems-about__cells--list {
   grid-template-columns: 1fr;
   align-content: stretch;
   grid-auto-rows: 1fr;
 }
 
-.flamepost-about__row {
+.openrootSystems-about__row {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   gap: 1rem;
@@ -553,12 +553,12 @@
   background-color: var(--oa-bg);
 }
 
-.flamepost-about__row strong {
+.openrootSystems-about__row strong {
   font-size: 1rem;
   font-weight: 600;
 }
 
-.flamepost-about__closing {
+.openrootSystems-about__closing {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 1rem clamp(1.5rem, 4vw, 3rem);
@@ -567,7 +567,7 @@
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
-.flamepost-about__closing p {
+.openrootSystems-about__closing p {
   font-family: var(--oa-display);
   font-size: clamp(1.3rem, 2.4vw, 2rem);
   font-weight: 600;
@@ -575,7 +575,7 @@
   letter-spacing: -0.03em;
 }
 
-.flamepost-about__closing .flamepost-about__closing-secondary {
+.openrootSystems-about__closing .openrootSystems-about__closing-secondary {
   color: var(--oa-muted);
   font-family: inherit;
   font-size: 1rem;
@@ -586,13 +586,13 @@
 
 /* ── CTA ──────────────────────────────────────────────────── */
 
-.flamepost-about__cta {
+.openrootSystems-about__cta {
   padding: clamp(3rem, 6vw, 5rem) 0 clamp(4rem, 8vw, 6rem);
 
   border-top: 1px solid var(--oa-line-soft);
 }
 
-.flamepost-about__cta-panel {
+.openrootSystems-about__cta-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
@@ -606,23 +606,23 @@
   background-color: var(--oa-bg);
 }
 
-.flamepost-about__cta-panel .flamepost-about__h2 {
+.openrootSystems-about__cta-panel .openrootSystems-about__h2 {
   margin-top: 0.8rem;
 }
 
-.flamepost-about__cta-panel .flamepost-about__text {
+.openrootSystems-about__cta-panel .openrootSystems-about__text {
   max-width: 36rem;
   margin-top: 1rem;
 }
 
-.flamepost-about__cta-actions {
+.openrootSystems-about__cta-actions {
   display: grid;
   gap: 0.6rem;
 
   min-width: 220px;
 }
 
-.flamepost-about__button {
+.openrootSystems-about__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -642,82 +642,82 @@
   transition: opacity 0.2s ease;
 }
 
-.flamepost-about__button--blue {
+.openrootSystems-about__button--blue {
   background: var(--oa-blue);
   color: var(--oa-white);
 }
 
-.flamepost-about__button--line {
+.openrootSystems-about__button--line {
   border-color: var(--oa-text);
   background-color: var(--oa-bg);
   color: var(--oa-text);
 }
 
 @media (hover: hover) {
-  .flamepost-about__button:hover {
+  .openrootSystems-about__button:hover {
     opacity: 0.88;
   }
 }
 
-.flamepost-about__button:active {
+.openrootSystems-about__button:active {
   opacity: 0.8;
 }
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 
 @media (max-width: 980px) {
-  .flamepost-about__hero-grid,
-  .flamepost-about__education,
-  .flamepost-about__motive,
-  .flamepost-about__cta-panel,
-  .flamepost-about__head,
-  .flamepost-about__closing {
+  .openrootSystems-about__hero-grid,
+  .openrootSystems-about__education,
+  .openrootSystems-about__motive,
+  .openrootSystems-about__cta-panel,
+  .openrootSystems-about__head,
+  .openrootSystems-about__closing {
     grid-template-columns: 1fr;
   }
 
-  .flamepost-about__lesson-lead {
+  .openrootSystems-about__lesson-lead {
     min-height: 320px;
   }
 
-  .flamepost-about__cells--3 {
+  .openrootSystems-about__cells--3 {
     grid-template-columns: 1fr;
   }
 
-  .flamepost-about__cell {
+  .openrootSystems-about__cell {
     min-height: 0;
   }
 
-  .flamepost-about__cta-actions {
+  .openrootSystems-about__cta-actions {
     max-width: 340px;
   }
 }
 
 @media (max-width: 640px) {
-  .flamepost-about__steps {
+  .openrootSystems-about__steps {
     grid-template-columns: 1fr;
   }
 
-  .flamepost-about__step {
+  .openrootSystems-about__step {
     min-height: 0;
     flex-direction: row;
     align-items: center;
   }
 
-  .flamepost-about__strip {
+  .openrootSystems-about__strip {
     grid-template-columns: 1fr;
   }
 
-  .flamepost-about__strip .flamepost-about__label {
+  .openrootSystems-about__strip .openrootSystems-about__label {
     border-right: 0;
     border-bottom: 1px solid var(--oa-line);
   }
 
-  .flamepost-about__course {
+  .openrootSystems-about__course {
     grid-template-columns: 1fr;
     gap: 0.6rem;
   }
 
-  .flamepost-about__cta-actions {
+  .openrootSystems-about__cta-actions {
     max-width: none;
     width: 100%;
   }
@@ -726,7 +726,7 @@
 /* ── REDUCED MOTION ───────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .flamepost-about__button {
+  .openrootSystems-about__button {
     transition: none !important;
   }
 }

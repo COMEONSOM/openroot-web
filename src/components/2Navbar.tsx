@@ -24,7 +24,7 @@ const ALLOWED_SLUGS = new Set([
   "travel-expense-manager",
   "nior-ai",
   "newsletter",
-  "flamepost-classes",
+  "openroot-training",
   "coevas-terminal",
   "makaut-grade-pro",
   "gdrive-web-extension",
@@ -206,7 +206,7 @@ const iconMap: Record<string, React.ReactNode> = {
   "travel-expense-manager": Icons.travelExpense,
   "nior-ai": Icons.NiorAI,
   "newsletter": Icons.NewsLetter,
-  "flamepost-classes": Icons.Classes,
+  "openroot-training": Icons.Classes,
   "coevas-terminal": Icons.Coevas,
   "makaut-grade-pro": Icons.makaut,
   "gdrive-web-extension": Icons.gdrive,
@@ -218,23 +218,23 @@ const iconMap: Record<string, React.ReactNode> = {
 // ─────────────────────────────────────────────────────────────
 
 const SITELINK_PAGES = [
-  { name: "Nior AI by Openroot Systems", url: "https://flamepost.in/softwares/nior-ai" },
-  { name: "Newsletter", url: "https://flamepost.in/softwares/newsletter" },
-  { name: "MAKAUT Grade Calculator", url: "https://flamepost.in/softwares/makaut-grade-pro" },
-  { name: "Travel Expense Manager", url: "https://flamepost.in/softwares/travel-expense-manager" },
-  { name: "Flamepost Classes", url: "https://flamepost.in/softwares/flamepost-classes" },
-  { name: "Software as a Service", url: "https://flamepost.in/software-solutions" },
-  { name: "Coevas Terminal", url: "https://flamepost.in/softwares/coevas-terminal" },
-  { name: "Openroot G Drive Automation System", url: "https://flamepost.in/softwares/gdrive-web-extension" },
-  { name: "Certificate Verification", url: "https://flamepost.in/certificate-verification" },
-  { name: "Software Hub", url: "https://flamepost.in/softwares" },
+  { name: "Nior AI by Openroot Systems", url: "https://openrootsystems.in/softwares/nior-ai" },
+  { name: "Newsletter", url: "https://openrootsystems.in/softwares/newsletter" },
+  { name: "MAKAUT Grade Calculator", url: "https://openrootsystems.in/softwares/makaut-grade-pro" },
+  { name: "Travel Expense Manager", url: "https://openrootsystems.in/softwares/travel-expense-manager" },
+  { name: "Openroot Training", url: "https://openrootsystems.in/openroot-training" },
+  { name: "Openroot Services", url: "https://openrootsystems.in/software-solutions" },
+  { name: "Coevas Terminal", url: "https://openrootsystems.in/softwares/coevas-terminal" },
+  { name: "Openroot G Drive Automation System", url: "https://openrootsystems.in/softwares/gdrive-web-extension" },
+  { name: "Certificate Verification", url: "https://openrootsystems.in/certificate-verification" },
+  { name: "Software Hub", url: "https://openrootsystems.in/softwares" },
 ] as const;
 
 const siteNavSchema = {
   "@context": "https://schema.org",
   "@type": "SiteLinksSearchBox",
 
-  url: "https://flamepost.in",
+  url: "https://openrootsystems.in",
 
   potentialAction: {
     "@type": "SearchAction",
@@ -242,7 +242,7 @@ const siteNavSchema = {
     target: {
       "@type": "EntryPoint",
       urlTemplate:
-        "https://flamepost.in/softwares?q={search_term_string}",
+        "https://openrootsystems.in/softwares?q={search_term_string}",
     },
 
     "query-input": "required name=search_term_string",
@@ -257,7 +257,7 @@ const siteNavigationSchema = {
 
   "@type": "ItemList",
 
-  name: "Flamepost – Main Navigation",
+  name: "Openroot Systems – Main Navigation",
 
   itemListElement: SITELINK_PAGES.map((page, i) => ({
     "@type": "SiteNavigationElement",
@@ -459,7 +459,7 @@ export default function Navbar() {
                   onMouseMove={handleMouseMove}
                 />
 
-                {app.slug === "flamepost-classes" && (
+                {app.slug === "openroot-training" && (
                   <SoftwareButton
                     slug={SOFTWARE_AS_A_SERVICE_SLUG}
                     name="Software as a Service"

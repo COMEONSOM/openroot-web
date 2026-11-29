@@ -17,7 +17,7 @@ const sections: Section[] = [
     title: "Grant of License",
 
     content:
-      "Flamepost grants you a limited, non-exclusive, non-transferable, and revocable license to install and use the Software solely for your internal or personal use, in accordance with this Agreement.",
+      "Openroot Systems grants you a limited, non-exclusive, non-transferable, and revocable license to install and use the Software solely for your internal or personal use, in accordance with this Agreement.",
   },
 
   {
@@ -37,7 +37,7 @@ const sections: Section[] = [
     title:
       "Ownership and Intellectual Property",
 
-    content: `The Software is licensed, not sold. All rights, title, and interest in and to the Software, including all intellectual property rights, are and shall remain the property of ${BUSINESS_LEGAL_NAME} or its applicable licensors. The Software is offered under the Flamepost product brand.`,
+    content: `The Software is licensed, not sold. All rights, title, and interest in and to the Software, including all intellectual property rights, are and shall remain the property of ${BUSINESS_LEGAL_NAME} or its applicable licensors. The Software is offered under the Openroot Systems product brand.`,
   },
 
   {
@@ -45,7 +45,7 @@ const sections: Section[] = [
     title: "Updates and Modifications",
 
     content:
-      `Openroot Systems may provide updates, patches, or new versions of the Software from time to time. This Agreement shall apply to all such updates unless accompanied by a separate license agreement. The Software is offered under the Flamepost product brand.`,
+      `Openroot Systems may provide updates, patches, or new versions of the Software from time to time. This Agreement shall apply to all such updates unless accompanied by a separate license agreement. The Software is offered under the Openroot Systems product brand.`,
   },
 
   {
@@ -60,7 +60,7 @@ const sections: Section[] = [
     id: "6",
     title: "Limitation of Liability",
 
-    content: `To the maximum extent permitted by law, ${BUSINESS_LEGAL_NAME}, operating under the Flamepost product brand, shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use or inability to use the Software.`,
+    content: `To the maximum extent permitted by law, ${BUSINESS_LEGAL_NAME}, operating under the Openroot Systems product brand, shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or related to your use or inability to use the Software.`,
   },
 
   {
@@ -84,7 +84,7 @@ const sections: Section[] = [
     title: "Contact Information",
 
     content:
-      "If you have any questions about this Agreement, please contact Flamepost through the official website.",
+      "If you have any questions about this Agreement, please contact Openroot Systems through the official website.",
   },
 ];
 
@@ -209,7 +209,7 @@ export default function License() {
                 <div className={styles.brand}>
                   <img
                     src="/logo.png"
-                    alt="Flamepost"
+                    alt="Openroot Systems"
                     className={
                       styles.logoImg
                     }
@@ -220,7 +220,7 @@ export default function License() {
                       styles.brandName
                     }
                   >
-                    Flamepost
+                    Openroot Systems
                   </div>
                 </div>
 
@@ -233,7 +233,7 @@ export default function License() {
                   Agreement governs your use
                   of the Coevas Panel software
                   platform provided by
-                  Flamepost.
+                  Openroot Systems.
                 </p>
 
                 <div
@@ -482,11 +482,11 @@ export default function License() {
                           <p>
                             Website:{" "}
                             <a
-                              href="https://flamepost.in"
+                              href="https://openrootsystems.in"
                               target="_blank"
                               rel="noreferrer"
                             >
-                              flamepost.in
+                              openrootsystems.in
                             </a>
                           </p>
                         )}
@@ -508,7 +508,7 @@ export default function License() {
               License Agreement?
 
               <a
-                href="https://flamepost.in"
+                href="https://openrootsystems.in"
                 target="_blank"
                 rel="noreferrer"
                 className={
@@ -516,12 +516,12 @@ export default function License() {
                 }
               >
                 {" "}
-                flamepost.in
+                openrootsystems.in
               </a>
             </div>
 
             <div className={styles.footerSub}>
-              © 2026 Openroot Systems. Flamepost is its product brand.
+              © 2026 Openroot Systems. Openroot Systems is its product brand.
             </div>
           </footer>
         </main>

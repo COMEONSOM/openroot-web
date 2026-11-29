@@ -1,10 +1,10 @@
 /* ============================================================
-   FLAMEPOST FAQ MODAL
+   OPENROOT SYSTEMS FAQ MODAL
    Same base design as About, GDrive and the login modals:
    textured square-grid surface, square framed cells, flat colour
    blocks. No gradients, shadows, glows or rounded corners.
 
-   Fully namespaced under .flamepost-faq. Borders follow the theme
+   Fully namespaced under .openrootSystems-faq. Borders follow the theme
    text colour (white in dark mode, black in light mode).
    The panel keeps a fixed size, so it never reflows while
    searching or switching sections.
@@ -14,7 +14,7 @@
 
 /* ── OVERLAY + TOKENS ─────────────────────────────────────── */
 
-.flamepost-faq {
+.openrootSystems-faq {
   --of-text: var(--color-text, var(--ot-text, #101319));
   --of-muted: var(--color-text-muted, var(--ot-text-muted, rgba(16, 19, 25, 0.68)));
   --of-bg: var(--ot-section-bg, var(--ot-bg, #f2f4f8));
@@ -50,7 +50,7 @@
 }
 
 @supports (color: color-mix(in srgb, red, blue)) {
-  .flamepost-faq {
+  .openrootSystems-faq {
     --of-line: color-mix(in srgb, var(--of-text) 55%, transparent);
     --of-line-soft: color-mix(in srgb, var(--of-text) 22%, transparent);
     --of-hover: color-mix(in srgb, var(--of-text) 8%, transparent);
@@ -58,32 +58,32 @@
   }
 }
 
-.flamepost-faq *,
-.flamepost-faq *::before,
-.flamepost-faq *::after {
+.openrootSystems-faq *,
+.openrootSystems-faq *::before,
+.openrootSystems-faq *::after {
   box-sizing: border-box;
 }
 
-.flamepost-faq :where(h2, p) {
+.openrootSystems-faq :where(h2, p) {
   margin: 0;
   padding: 0;
 }
 
-.flamepost-faq button,
-.flamepost-faq input {
+.openrootSystems-faq button,
+.openrootSystems-faq input {
   font: inherit;
   border-radius: 0;
 }
 
-.flamepost-faq button:focus-visible,
-.flamepost-faq a:focus-visible {
+.openrootSystems-faq button:focus-visible,
+.openrootSystems-faq a:focus-visible {
   outline: 2px solid var(--of-text);
   outline-offset: -4px;
 }
 
 /* ── PANEL (fixed size) ───────────────────────────────────── */
 
-.flamepost-faq__panel {
+.openrootSystems-faq__panel {
   position: relative;
   isolation: isolate;
 
@@ -102,7 +102,7 @@
 }
 
 /* texture: fine square grid */
-.flamepost-faq__panel::before {
+.openrootSystems-faq__panel::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -118,7 +118,7 @@
 
 /* ── TOP BAR ──────────────────────────────────────────────── */
 
-.flamepost-faq__bar {
+.openrootSystems-faq__bar {
   display: flex;
   align-items: stretch;
   flex-shrink: 0;
@@ -129,7 +129,7 @@
   background-color: var(--of-bg);
 }
 
-.flamepost-faq__title {
+.openrootSystems-faq__title {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -143,13 +143,13 @@
   font-weight: 700;
 }
 
-.flamepost-faq__count {
+.openrootSystems-faq__count {
   color: var(--of-muted);
   font-size: 0.85rem;
   font-weight: 600;
 }
 
-.flamepost-faq__search-wrap {
+.openrootSystems-faq__search-wrap {
   position: relative;
   display: flex;
   align-items: stretch;
@@ -157,7 +157,7 @@
   min-width: 0;
 }
 
-.flamepost-faq__search-icon {
+.openrootSystems-faq__search-icon {
   position: absolute;
   top: 50%;
   left: 1rem;
@@ -167,7 +167,7 @@
   pointer-events: none;
 }
 
-.flamepost-faq__search {
+.openrootSystems-faq__search {
   width: 100%;
   min-width: 0;
   padding: 0 3rem 0 2.75rem;
@@ -178,21 +178,21 @@
   font-size: 1rem;
 }
 
-.flamepost-faq__search::placeholder {
+.openrootSystems-faq__search::placeholder {
   color: var(--of-muted);
   opacity: 0.85;
 }
 
-.flamepost-faq__search:focus {
+.openrootSystems-faq__search:focus {
   outline: 2px solid var(--of-text);
   outline-offset: -4px;
 }
 
-.flamepost-faq__search::-webkit-search-cancel-button {
+.openrootSystems-faq__search::-webkit-search-cancel-button {
   display: none;
 }
 
-.flamepost-faq__clear {
+.openrootSystems-faq__clear {
   position: absolute;
   top: 0;
   right: 0;
@@ -207,7 +207,7 @@
   cursor: pointer;
 }
 
-.flamepost-faq__close {
+.openrootSystems-faq__close {
   width: 56px;
   flex-shrink: 0;
 
@@ -222,19 +222,19 @@
 }
 
 @media (hover: hover) {
-  .flamepost-faq__close:hover {
+  .openrootSystems-faq__close:hover {
     background-color: var(--of-text);
     color: var(--of-bg);
   }
 
-  .flamepost-faq__clear:hover {
+  .openrootSystems-faq__clear:hover {
     background-image: linear-gradient(var(--of-hover), var(--of-hover));
   }
 }
 
 /* ── BODY ─────────────────────────────────────────────────── */
 
-.flamepost-faq__body {
+.openrootSystems-faq__body {
   display: flex;
   flex: 1;
   min-height: 0;
@@ -243,7 +243,7 @@
 
 /* ── SIDEBAR ──────────────────────────────────────────────── */
 
-.flamepost-faq__sidebar {
+.openrootSystems-faq__sidebar {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -260,18 +260,18 @@
 }
 
 /* while searching: fade out but keep the width, so nothing shifts */
-.flamepost-faq__sidebar.is-hidden {
+.openrootSystems-faq__sidebar.is-hidden {
   opacity: 0;
   pointer-events: none;
 }
 
-.flamepost-faq__tabs {
+.openrootSystems-faq__tabs {
   display: grid;
   border-top: 1px solid var(--of-line);
   border-left: 1px solid var(--of-line);
 }
 
-.flamepost-faq__tab {
+.openrootSystems-faq__tab {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: stretch;
@@ -292,19 +292,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.flamepost-faq__marker {
+.openrootSystems-faq__marker {
   display: grid;
   place-items: center;
 
   color: var(--of-ink);
 }
 
-.flamepost-faq__marker--blue { background: var(--of-blue); color: var(--of-white); }
-.flamepost-faq__marker--mint { background: var(--of-mint); }
-.flamepost-faq__marker--yellow { background: var(--of-yellow); }
-.flamepost-faq__marker--coral { background: var(--of-coral); }
+.openrootSystems-faq__marker--blue { background: var(--of-blue); color: var(--of-white); }
+.openrootSystems-faq__marker--mint { background: var(--of-mint); }
+.openrootSystems-faq__marker--yellow { background: var(--of-yellow); }
+.openrootSystems-faq__marker--coral { background: var(--of-coral); }
 
-.flamepost-faq__tab-label {
+.openrootSystems-faq__tab-label {
   display: flex;
   align-items: center;
   padding: 0.5rem 0.8rem;
@@ -314,7 +314,7 @@
   line-height: 1.3;
 }
 
-.flamepost-faq__tab-count {
+.openrootSystems-faq__tab-count {
   display: flex;
   align-items: center;
   padding-right: 0.9rem;
@@ -324,19 +324,19 @@
   opacity: 0.7;
 }
 
-.flamepost-faq__tab.is-active {
+.openrootSystems-faq__tab.is-active {
   background-color: var(--of-text);
   color: var(--of-bg);
 }
 
 @media (hover: hover) {
-  .flamepost-faq__tab:not(.is-active):hover {
+  .openrootSystems-faq__tab:not(.is-active):hover {
     background-image: linear-gradient(var(--of-hover), var(--of-hover));
   }
 }
 
 /* help */
-.flamepost-faq__help {
+.openrootSystems-faq__help {
   display: grid;
   gap: 0.7rem;
   justify-items: start;
@@ -347,12 +347,12 @@
   border-top: 1px solid var(--of-line-soft);
 }
 
-.flamepost-faq__help p {
+.openrootSystems-faq__help p {
   font-size: 0.95rem;
   font-weight: 700;
 }
 
-.flamepost-faq__help-link {
+.openrootSystems-faq__help-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -369,7 +369,7 @@
 }
 
 @media (hover: hover) {
-  .flamepost-faq__help-link:hover {
+  .openrootSystems-faq__help-link:hover {
     background-color: var(--of-text);
     color: var(--of-bg);
   }
@@ -377,7 +377,7 @@
 
 /* ── CONTENT ──────────────────────────────────────────────── */
 
-.flamepost-faq__content {
+.openrootSystems-faq__content {
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -389,12 +389,12 @@
   scrollbar-gutter: stable;
 }
 
-.flamepost-faq__view {
+.openrootSystems-faq__view {
   display: grid;
   gap: 1.25rem;
 }
 
-.flamepost-faq__label {
+.openrootSystems-faq__label {
   display: block;
   color: var(--of-muted);
   font-size: 0.92rem;
@@ -402,7 +402,7 @@
   line-height: 1.4;
 }
 
-.flamepost-faq__h2 {
+.openrootSystems-faq__h2 {
   margin-top: 0.4rem;
 
   font-family: var(--of-display);
@@ -415,19 +415,19 @@
 
 /* ── ACCORDION ────────────────────────────────────────────── */
 
-.flamepost-faq__list {
+.openrootSystems-faq__list {
   border-top: 1px solid var(--of-line);
   border-left: 1px solid var(--of-line);
 }
 
-.flamepost-faq__item {
+.openrootSystems-faq__item {
   border-right: 1px solid var(--of-line);
   border-bottom: 1px solid var(--of-line);
 
   background-color: var(--of-bg);
 }
 
-.flamepost-faq__trigger {
+.openrootSystems-faq__trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -446,20 +446,20 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.flamepost-faq__trigger-copy {
+.openrootSystems-faq__trigger-copy {
   display: grid;
   gap: 0.45rem;
   justify-items: start;
   min-width: 0;
 }
 
-.flamepost-faq__question {
+.openrootSystems-faq__question {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
 }
 
-.flamepost-faq__tag {
+.openrootSystems-faq__tag {
   display: inline-flex;
   align-items: center;
 
@@ -471,13 +471,13 @@
   font-weight: 700;
 }
 
-.flamepost-faq__tag--blue { background: var(--of-blue); color: var(--of-white); }
-.flamepost-faq__tag--mint { background: var(--of-mint); }
-.flamepost-faq__tag--yellow { background: var(--of-yellow); }
-.flamepost-faq__tag--coral { background: var(--of-coral); }
+.openrootSystems-faq__tag--blue { background: var(--of-blue); color: var(--of-white); }
+.openrootSystems-faq__tag--mint { background: var(--of-mint); }
+.openrootSystems-faq__tag--yellow { background: var(--of-yellow); }
+.openrootSystems-faq__tag--coral { background: var(--of-coral); }
 
 /* plus / minus box */
-.flamepost-faq__toggle {
+.openrootSystems-faq__toggle {
   display: grid;
   place-items: center;
 
@@ -491,19 +491,19 @@
   line-height: 1;
 }
 
-.flamepost-faq__item.is-open .flamepost-faq__toggle {
+.openrootSystems-faq__item.is-open .openrootSystems-faq__toggle {
   background-color: var(--of-text);
   color: var(--of-bg);
 }
 
 @media (hover: hover) {
-  .flamepost-faq__trigger:hover {
+  .openrootSystems-faq__trigger:hover {
     background-image: linear-gradient(var(--of-hover), var(--of-hover));
   }
 }
 
 /* answer: framed strip with a coloured edge */
-.flamepost-faq__answer {
+.openrootSystems-faq__answer {
   margin: 0 1.1rem 1.1rem;
   padding: 0.9rem 1.1rem;
 
@@ -511,25 +511,25 @@
   border-left-width: 6px;
 }
 
-.flamepost-faq__answer--blue { border-left-color: var(--of-blue); }
-.flamepost-faq__answer--mint { border-left-color: var(--of-mint); }
-.flamepost-faq__answer--yellow { border-left-color: var(--of-yellow); }
-.flamepost-faq__answer--coral { border-left-color: var(--of-coral); }
+.openrootSystems-faq__answer--blue { border-left-color: var(--of-blue); }
+.openrootSystems-faq__answer--mint { border-left-color: var(--of-mint); }
+.openrootSystems-faq__answer--yellow { border-left-color: var(--of-yellow); }
+.openrootSystems-faq__answer--coral { border-left-color: var(--of-coral); }
 
-.flamepost-faq__para {
+.openrootSystems-faq__para {
   max-width: 62ch;
   color: var(--of-muted);
   font-size: 0.98rem;
   line-height: 1.75;
 }
 
-.flamepost-faq__para + .flamepost-faq__para {
+.openrootSystems-faq__para + .openrootSystems-faq__para {
   margin-top: 0.7rem;
 }
 
 /* ── EMPTY SEARCH ─────────────────────────────────────────── */
 
-.flamepost-faq__empty {
+.openrootSystems-faq__empty {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -540,12 +540,12 @@
   text-align: center;
 }
 
-.flamepost-faq__empty-icon {
+.openrootSystems-faq__empty-icon {
   display: flex;
   color: var(--of-muted);
 }
 
-.flamepost-faq__empty-title {
+.openrootSystems-faq__empty-title {
   font-family: var(--of-display);
   font-size: 1.3rem;
   font-weight: 700;
@@ -553,7 +553,7 @@
   overflow-wrap: anywhere;
 }
 
-.flamepost-faq__empty-sub {
+.openrootSystems-faq__empty-sub {
   color: var(--of-muted);
   font-size: 1rem;
 }
@@ -561,29 +561,29 @@
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 
 @media (max-width: 820px) {
-  .flamepost-faq__sidebar {
+  .openrootSystems-faq__sidebar {
     width: 220px;
   }
 }
 
 @media (max-width: 640px) {
-  .flamepost-faq {
+  .openrootSystems-faq {
     align-items: flex-end;
     padding: 0;
   }
 
-  .flamepost-faq__panel {
+  .openrootSystems-faq__panel {
     width: 100%;
     height: 92dvh;
     max-height: none;
   }
 
-  .flamepost-faq__body {
+  .openrootSystems-faq__body {
     flex-direction: column;
   }
 
   /* sections become a horizontal strip */
-  .flamepost-faq__sidebar {
+  .openrootSystems-faq__sidebar {
     width: 100%;
     flex-direction: row;
     gap: 0;
@@ -595,13 +595,13 @@
     border-bottom: 1px solid var(--of-line);
   }
 
-  .flamepost-faq__tabs {
+  .openrootSystems-faq__tabs {
     display: flex;
     border-top: 0;
     border-left: 0;
   }
 
-  .flamepost-faq__tab {
+  .openrootSystems-faq__tab {
     display: flex;
     flex: 0 0 auto;
     width: auto;
@@ -609,45 +609,45 @@
     border-bottom: 0;
   }
 
-  .flamepost-faq__marker {
+  .openrootSystems-faq__marker {
     width: 44px;
   }
 
-  .flamepost-faq__tab-label {
+  .openrootSystems-faq__tab-label {
     white-space: nowrap;
   }
 
-  .flamepost-faq__help {
+  .openrootSystems-faq__help {
     display: none;
   }
 
   /* on phones, hiding the strip collapses its height instead of its width */
-  .flamepost-faq__sidebar.is-hidden {
+  .openrootSystems-faq__sidebar.is-hidden {
     height: 0;
     min-height: 0;
     overflow: hidden;
     border-bottom: 0;
   }
 
-  .flamepost-faq__content {
+  .openrootSystems-faq__content {
     padding: 1rem;
   }
 }
 
 @media (max-width: 480px) {
-  .flamepost-faq__count {
+  .openrootSystems-faq__count {
     display: none;
   }
 
-  .flamepost-faq__title {
+  .openrootSystems-faq__title {
     padding: 0 0.9rem;
   }
 
-  .flamepost-faq__trigger {
+  .openrootSystems-faq__trigger {
     padding: 0.8rem 0.9rem;
   }
 
-  .flamepost-faq__answer {
+  .openrootSystems-faq__answer {
     margin: 0 0.9rem 0.9rem;
   }
 }
@@ -655,7 +655,7 @@
 /* ── REDUCED MOTION ───────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .flamepost-faq__sidebar {
+  .openrootSystems-faq__sidebar {
     transition: none !important;
   }
 }

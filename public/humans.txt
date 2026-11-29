@@ -1,8 +1,8 @@
 /* TEAM */
 
 Registered Business: Openroot Systems
-Product Brand: Flamepost
-Official Website: https://flamepost.in
+Product Brand: Openroot Systems
+Official Website: https://openrootsystems.in
 Openroot Systems UDYAM Registration: UDYAM-WB-14-0263034
 
 Founder & Developer:
@@ -11,7 +11,7 @@ Founder & Developer:
   LinkedIn: https://www.linkedin.com/in/comeonsom/
   GitHub: https://github.com/COMEONSOM
   Twitter/X: https://x.com/comeonsom_
-  Profile: https://flamepost.in/founder
+  Profile: https://openrootsystems.in/founder
 
 /* THANKS */
 
@@ -38,8 +38,8 @@ Founder & Developer:
 
 /* LEGAL */
 
-  Flamepost is an independent digital product brand owned and operated by Openroot Systems, an MSME-registered business.
+  Openroot Systems is an MSME-registered business.
   Openroot Systems UDYAM Registration Number: UDYAM-WB-14-0263034
   Based in West Bengal, India.
-  The only official website is https://flamepost.in
+  The official website is https://openrootsystems.in
   Independent Openroot Systems products include Nior AI by Openroot Systems and the Openroot G Drive Automation System.

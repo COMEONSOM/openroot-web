@@ -1,0 +1,706 @@
+/* =============================================================================
+   SoftwareSolutions.css
+   Openroot Systems: software solutions page
+
+   Same minimal base design as the footer, certificate and company pages:
+   flat theme background, square framed cells, plain-text labels,
+   flat surfaces (no gradients, glows, shadows, lifting or scaling).
+   Strips and borders follow the theme text colour:
+   white in dark mode, black in light mode.
+
+   Fonts are inherited from the site, so nothing is imported here.
+============================================================================= */
+
+/* =============================================================================
+   PAGE + TOKENS
+============================================================================= */
+
+.ss-page {
+  --ss-text: var(--color-text, var(--ot-text));
+  --ss-muted: var(--color-text-muted, var(--ot-text-muted));
+  --ss-faint: var(--ot-text-faint, var(--color-text-muted));
+  --ss-bg: var(--ot-section-bg, var(--ot-bg));
+  --ss-line: var(--ss-text);
+  --ss-line-soft: var(--ss-text);
+  --ss-hover: rgba(128, 128, 140, 0.14);
+
+  position: relative;
+  isolation: isolate;
+
+  min-height: 100vh;
+  padding: clamp(3.5rem, 5vw, 4.5rem) var(--ot-page-inline) clamp(3rem, 6vw, 5rem);
+
+  background-color: var(--ss-bg);
+  color: var(--ss-text);
+
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .ss-page {
+    --ss-line: color-mix(in srgb, var(--ss-text) 55%, transparent);
+    --ss-line-soft: color-mix(in srgb, var(--ss-text) 22%, transparent);
+    --ss-hover: color-mix(in srgb, var(--ss-text) 8%, transparent);
+  }
+}
+
+.ss-shell {
+  width: 100%;
+  max-width: var(--ot-max-w, 1200px);
+  margin-inline: auto;
+}
+
+.ss-page a:not(.ss-btn) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ss-btn {
+  text-decoration: none;
+}
+
+.ss-page a:focus-visible {
+  outline: 2px solid var(--ss-text);
+  outline-offset: 3px;
+}
+
+/* =============================================================================
+   TYPE
+============================================================================= */
+
+.ss-label {
+  display: block;
+
+  color: var(--ss-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ss-h1 {
+  margin: 0.9rem 0 0;
+  max-width: 18ch;
+
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: var(--ss-text);
+  text-wrap: balance;
+}
+
+.ss-h2 {
+  margin: 0;
+
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--ss-text);
+}
+
+.ss-h3 {
+  margin: 0;
+
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ss-text);
+}
+
+.ss-lead {
+  margin: 1.1rem 0 0;
+  max-width: 52ch;
+
+  color: var(--ss-muted);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.75;
+}
+
+.ss-text {
+  margin: 0;
+
+  color: var(--ss-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.ss-body {
+  margin: 0;
+
+  color: var(--ss-muted);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+/* =============================================================================
+   BUTTONS
+============================================================================= */
+
+.ss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  margin-top: 1.75rem;
+}
+
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  min-height: 52px;
+  padding: 0.8rem 1.6rem;
+
+  border: 1px solid var(--ss-text);
+  border-radius: 0;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+}
+
+/* primary: theme text colour on page colour (white on dark, black on light) */
+.ss-btn--primary {
+  background: var(--ss-text);
+  color: var(--ss-bg);
+}
+
+.ss-btn--ghost {
+  background-color: var(--ss-bg);
+  border-color: var(--ss-line);
+  color: var(--ss-text);
+}
+
+.ss-wa-icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+@media (hover: hover) {
+  .ss-btn--primary:hover {
+    opacity: 0.88;
+  }
+
+  .ss-btn--ghost:hover {
+    background-image: linear-gradient(var(--ss-hover), var(--ss-hover));
+  }
+}
+
+.ss-btn--primary:active {
+  opacity: 0.8;
+}
+
+.ss-btn--ghost:active {
+  background-image: linear-gradient(var(--ss-hover), var(--ss-hover));
+}
+
+/* =============================================================================
+   HERO
+============================================================================= */
+
+.ss-hero {
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.ss-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start; /* text lines up with the top of the animation */
+}
+
+.ss-hero-grid--single {
+  grid-template-columns: 1fr;
+}
+
+/* animation frame: same size and zoom for every Lottie on the page */
+.ss-visual {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+
+  aspect-ratio: 1 / 1;
+  max-height: 460px;
+  width: 100%;
+  padding: 0;
+
+  border: 1px solid var(--ss-line);
+
+  background-color: var(--ss-bg);
+
+  --ss-zoom: 1.25;
+}
+
+.ss-lottie {
+  width: 100%;
+  height: 100%;
+
+  /* zoom hides watermarks near the edges: raise towards 1.3 for more, lower if content gets cut off */
+  transform: scale(var(--ss-zoom, 1.3));
+  transform-origin: center;
+}
+
+/* facts: three cells framed by strips */
+.ss-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  margin-top: clamp(2rem, 4vw, 3rem);
+
+  border-top: 1px solid var(--ss-line);
+  border-left: 1px solid var(--ss-line);
+}
+
+.ss-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+
+  padding: 1rem 1.2rem;
+
+  border-right: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+
+  background-color: var(--ss-bg);
+}
+
+.ss-fact-value {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* =============================================================================
+   SECTIONS
+============================================================================= */
+
+.ss-section {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+
+  border-top: 1px solid var(--ss-line-soft);
+
+  scroll-margin-top: 5rem;
+}
+
+/* heading on the left, supporting text fills the rest of the width */
+.ss-head,
+.ss-split {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+  gap: 0.75rem clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.ss-head {
+  align-items: end;
+
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* =============================================================================
+   CELL GRIDS  (squares framed by strips)
+============================================================================= */
+
+.ss-grid {
+  display: grid;
+
+  border-top: 1px solid var(--ss-line);
+  border-left: 1px solid var(--ss-line);
+}
+
+.ss-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ss-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* five services: three on the first row, two wider cells below */
+.ss-grid--services {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.ss-grid--services .ss-cell {
+  grid-column: span 2;
+}
+
+.ss-grid--services .ss-cell:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.ss-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+
+  min-width: 0;
+  padding: clamp(1.1rem, 2vw, 1.5rem);
+
+  border-right: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+
+  /* solid surface to keep text legible */
+  background-color: var(--ss-bg);
+}
+
+.ss-cell--service .ss-body {
+  flex: 1 1 auto;
+}
+
+/* detail list: hairline rows */
+.ss-lines {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-lines li {
+  padding: 0.55rem 0;
+
+  border-top: 1px solid var(--ss-line-soft);
+
+  color: var(--ss-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =============================================================================
+   PRICING
+============================================================================= */
+
+.ss-cell--price {
+  gap: 0.6rem;
+
+  border-top: 2px solid var(--ss-text);
+}
+
+.ss-price {
+  margin: 0.2rem 0 0;
+
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.ss-price-unit {
+  color: var(--ss-muted);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ss-rows {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ss-rows li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 0.7rem 0;
+
+  border-top: 1px solid var(--ss-line-soft);
+
+  color: var(--ss-muted);
+  font-size: 0.92rem;
+}
+
+.ss-rows strong {
+  color: var(--ss-text);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* comparison table */
+.ss-compare {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.ss-table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.ss-table {
+  width: 100%;
+
+  border-collapse: collapse;
+  border: 1px solid var(--ss-line);
+
+  background-color: var(--ss-bg);
+  font-size: 0.94rem;
+}
+
+.ss-table th,
+.ss-table td {
+  padding: 0.9rem 1.1rem;
+
+  border-bottom: 1px solid var(--ss-line-soft);
+
+  text-align: left;
+  vertical-align: top;
+}
+
+.ss-table th {
+  color: var(--ss-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ss-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ss-table-muted {
+  color: var(--ss-muted);
+}
+
+.ss-table-strong {
+  color: var(--ss-text);
+  font-weight: 700;
+}
+
+/* =============================================================================
+   PROCESS  (numbered rows, each a framed cell)
+============================================================================= */
+
+.ss-process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.ss-process-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.ss-process-visual {
+  position: sticky;
+  top: 6rem;
+}
+
+.ss-steps {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  border-top: 1px solid var(--ss-line);
+  border-left: 1px solid var(--ss-line);
+}
+
+.ss-step {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+
+  border-right: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+
+  background-color: var(--ss-bg);
+}
+
+.ss-step-n {
+  display: grid;
+  place-items: center;
+
+  border-right: 1px solid var(--ss-line);
+
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text);
+}
+
+.ss-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  padding: clamp(1rem, 2vw, 1.4rem);
+}
+
+/* =============================================================================
+   APPROACH
+============================================================================= */
+
+.ss-prose {
+  display: grid;
+  gap: 0.9rem;
+
+  color: var(--ss-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.ss-prose p {
+  margin: 0;
+}
+
+/* =============================================================================
+   CTA
+============================================================================= */
+
+.ss-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+
+  margin-top: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+
+  border: 1px solid var(--ss-line);
+  border-top: 2px solid var(--ss-text);
+
+  background-color: var(--ss-bg);
+}
+
+.ss-cta .ss-text {
+  margin-top: 0.7rem;
+  max-width: 52ch;
+}
+
+/* =============================================================================
+   RESPONSIVE
+============================================================================= */
+
+@media (max-width: 980px) {
+  .ss-hero-grid,
+  .ss-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-process-visual {
+    position: static;
+  }
+
+  /* smaller screens: show the whole animation at its own proportions, no crop */
+  .ss-visual {
+    aspect-ratio: var(--ss-ratio, 1 / 1);
+    max-height: none;
+    max-width: min(100%, 520px);
+    margin-inline: auto;
+  }
+
+
+  .ss-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* services: two across, the last odd cell spans the row */
+  .ss-grid--services .ss-cell,
+  .ss-grid--services .ss-cell:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  .ss-grid--services .ss-cell:last-child:nth-child(odd) {
+    grid-column: span 6;
+  }
+
+  .ss-grid--3 > *:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 820px) {
+  .ss-head,
+  .ss-split {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-grid--2 {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-cta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ss-grid--3,
+  .ss-grid--services {
+    grid-template-columns: 1fr;
+  }
+
+  .ss-grid--services .ss-cell,
+  .ss-grid--services .ss-cell:nth-child(n + 4),
+  .ss-grid--services .ss-cell:last-child:nth-child(odd),
+  .ss-grid--3 > *:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .ss-actions {
+    flex-direction: column;
+  }
+
+  .ss-btn {
+    width: 100%;
+  }
+
+  .ss-step {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .ss-table th,
+  .ss-table td {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.86rem;
+  }
+}
+
+/* =============================================================================
+   REDUCED MOTION
+============================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-btn {
+    transition: none !important;
+  }
+}
+
+.ss-steps {
+  border: 0;
+}
+
+.ss-step {
+  border: 1px solid var(--ss-line);
+  margin-top: -1px; /* neighbouring borders overlap instead of doubling */
+}
+
+.ss-process-grid {
+  align-items: start; /* the visual must NOT stretch to the table's height */
+}
+
+@media (min-width: 981px) {
+  .ss-process-visual {
+    position: sticky;
+    top: 6rem;          /* gap from the top while sliding; match your navbar height */
+    align-self: start;  /* required, otherwise it has no room to move */
+  }
+}

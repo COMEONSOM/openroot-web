@@ -74,7 +74,7 @@ const helpCards: HelpCard[] = [
     description:
       "Visit Openroot Systems' business information page and product directory.",
     linkText: "Openroot Systems",
-    href: "https://flamepost.in/flamepost-systems",
+    href: "https://openrootsystems.in/openroot-systems",
   },
 
   {
@@ -82,7 +82,7 @@ const helpCards: HelpCard[] = [
     description:
       "Read how the extension handles user data and permissions.",
     linkText: "View Policy",
-    href: "https://flamepost.in/privacy-policy",
+    href: "https://openrootsystems.in/privacy-policy",
   },
 
   {
@@ -176,7 +176,7 @@ export default function OpenrootGDriveSupport() {
             </a>
 
             <a
-              href="https://flamepost.in/privacy-policy"
+              href="https://openrootsystems.in/privacy-policy"
               target="_blank"
               rel="noreferrer"
               className={styles.secondaryBtn}
@@ -444,7 +444,7 @@ export default function OpenrootGDriveSupport() {
             </a>
 
             <a
-              href="https://flamepost.in/flamepost-systems"
+              href="https://openrootsystems.in/openroot-systems"
               target="_blank"
               rel="noreferrer"
               className={

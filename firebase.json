@@ -114,7 +114,7 @@
             "value": "www.openroot.in"
           }
         ],
-        "destination": "https://flamepost.in/:splat",
+        "destination": "https://openrootsystems.in/:splat",
         "type": 301
       },
       {
@@ -125,7 +125,7 @@
             "value": "openroot.in"
           }
         ],
-        "destination": "https://flamepost.in/:splat",
+        "destination": "https://openrootsystems.in/:splat",
         "type": 301
       },
       {
@@ -133,10 +133,10 @@
         "has": [
           {
             "type": "host",
-            "value": "www.flamepost.in"
+            "value": "www.openrootsystems.in"
           }
         ],
-        "destination": "https://flamepost.in/:splat",
+        "destination": "https://openrootsystems.in/:splat",
         "type": 301
       }
     ],

@@ -76,7 +76,7 @@ export default function CertificateVerification() {
         <div className="cert-card">
           <div className="cert-header">
             <div>
-              <p className="cert-kicker">Flamepost</p>
+              <p className="cert-kicker">Openroot Systems</p>
               <h1 className="cert-title">Certificate Verification</h1>
               <p className="cert-subtitle">
                 Enter your Certificate ID or scan its QR code to check the record. Certificates on this platform are issued by {CERTIFICATE_ISSUER_NAME}.

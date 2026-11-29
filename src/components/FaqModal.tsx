@@ -88,15 +88,15 @@ const faqs: FaqSection[] = [
     items: [
       {
         question: "Will I receive a certificate after completing the course?",
-        answer: `A course-completion certificate is provided for eligible programs. Certificates are issued by ${CERTIFICATE_ISSUER_NAME} through the Flamepost platform.`,
+        answer: `A course-completion certificate is provided for eligible programs. Certificates are issued by ${CERTIFICATE_ISSUER_NAME} through the Openroot Systems platform.`,
       },
       {
         question: "What is the value of this certificate?",
-        answer: `Certificates are issued by ${CERTIFICATE_ISSUER_NAME} for eligible Flamepost programs. They document course completion and are not presented as government-recognized or accredited qualifications.`,
+        answer: `Certificates are issued by ${CERTIFICATE_ISSUER_NAME} for eligible Openroot Systems programs. They document course completion and are not presented as government-recognized or accredited qualifications.`,
       },
       {
-        question: "How to take a course in Flamepost?",
-        answer: "Go to Released Softwares → Flamepost Classes.",
+        question: "How to take a course in Openroot Systems?",
+        answer: "Go to Released Softwares → Openroot Training.",
       },
       {
         question: "How to make payment?",
@@ -291,9 +291,9 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
 
   return createPortal(
     <MotionConfig reducedMotion="user">
-      <div className="flamepost-faq">
+      <div className="openrootSystems-faq">
         <motion.div
-          className="flamepost-faq__panel"
+          className="openrootSystems-faq__panel"
           role="dialog"
           aria-modal="true"
           aria-label="Frequently asked questions"
@@ -302,22 +302,22 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
           animate="visible"
         >
           {/* TOP BAR */}
-          <div className="flamepost-faq__bar">
-            <div className="flamepost-faq__title">
+          <div className="openrootSystems-faq__bar">
+            <div className="openrootSystems-faq__title">
               <span>FAQ</span>
-              <span className="flamepost-faq__count">
+              <span className="openrootSystems-faq__count">
                 {TOTAL_QUESTIONS} questions
               </span>
             </div>
 
-            <div className="flamepost-faq__search-wrap">
-              <span className="flamepost-faq__search-icon">
+            <div className="openrootSystems-faq__search-wrap">
+              <span className="openrootSystems-faq__search-icon">
                 <IconSearch />
               </span>
 
               <input
                 ref={searchRef}
-                className="flamepost-faq__search"
+                className="openrootSystems-faq__search"
                 type="search"
                 placeholder="Search questions"
                 aria-label="Search questions"
@@ -331,7 +331,7 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
               {query && (
                 <button
                   type="button"
-                  className="flamepost-faq__clear"
+                  className="openrootSystems-faq__clear"
                   aria-label="Clear search"
                   onClick={() => {
                     setQuery("");
@@ -345,7 +345,7 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
 
             <button
               type="button"
-              className="flamepost-faq__close"
+              className="openrootSystems-faq__close"
               onClick={onClose}
               aria-label="Close"
             >
@@ -354,21 +354,21 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
           </div>
 
           {/* BODY */}
-          <div className="flamepost-faq__body">
+          <div className="openrootSystems-faq__body">
             {/* SIDEBAR (stays in layout while searching, so nothing reflows) */}
             <nav
-              className={`flamepost-faq__sidebar${
+              className={`openrootSystems-faq__sidebar${
                 query ? " is-hidden" : ""
               }`}
               aria-label="FAQ sections"
               aria-hidden={query ? true : undefined}
             >
-              <div className="flamepost-faq__tabs">
+              <div className="openrootSystems-faq__tabs">
                 {faqs.map((sec, idx) => (
                   <button
                     key={sec.section}
                     type="button"
-                    className={`flamepost-faq__tab${
+                    className={`openrootSystems-faq__tab${
                       activeSectionIdx === idx ? " is-active" : ""
                     }`}
                     onClick={() => handleSectionSwitch(idx)}
@@ -376,24 +376,24 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
                     tabIndex={query ? -1 : 0}
                   >
                     <span
-                      className={`flamepost-faq__marker flamepost-faq__marker--${sec.accent}`}
+                      className={`openrootSystems-faq__marker openrootSystems-faq__marker--${sec.accent}`}
                     >
                       {sec.icon}
                     </span>
-                    <span className="flamepost-faq__tab-label">
+                    <span className="openrootSystems-faq__tab-label">
                       {sec.section}
                     </span>
-                    <span className="flamepost-faq__tab-count">
+                    <span className="openrootSystems-faq__tab-count">
                       {sec.items.length}
                     </span>
                   </button>
                 ))}
               </div>
 
-              <div className="flamepost-faq__help">
+              <div className="openrootSystems-faq__help">
                 <p>Can't find your answer?</p>
                 <a
-                  className="flamepost-faq__help-link"
+                  className="openrootSystems-faq__help-link"
                   href="mailto:connect.openroot@gmail.com"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -406,28 +406,28 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
             </nav>
 
             {/* CONTENT */}
-            <div className="flamepost-faq__content">
+            <div className="openrootSystems-faq__content">
               {searchResults !== null ? (
                 searchResults.length === 0 ? (
-                  <div className="flamepost-faq__empty">
-                    <span className="flamepost-faq__empty-icon">
+                  <div className="openrootSystems-faq__empty">
+                    <span className="openrootSystems-faq__empty-icon">
                       <IconNoResults />
                     </span>
-                    <p className="flamepost-faq__empty-title">
+                    <p className="openrootSystems-faq__empty-title">
                       No results for "{query}"
                     </p>
-                    <p className="flamepost-faq__empty-sub">
+                    <p className="openrootSystems-faq__empty-sub">
                       Try another keyword.
                     </p>
                   </div>
                 ) : (
-                  <div className="flamepost-faq__view">
-                    <p className="flamepost-faq__label">
+                  <div className="openrootSystems-faq__view">
+                    <p className="openrootSystems-faq__label">
                       {searchResults.length}{" "}
                       {searchResults.length === 1 ? "result" : "results"}
                     </p>
 
-                    <div className="flamepost-faq__list">
+                    <div className="openrootSystems-faq__list">
                       {searchResults.map(({ sectionName, accent, item, id }) => (
                         <FaqItem
                           key={id}
@@ -443,17 +443,17 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
                   </div>
                 )
               ) : (
-                <div className="flamepost-faq__view">
-                  <div className="flamepost-faq__heading">
-                    <span className="flamepost-faq__label">
+                <div className="openrootSystems-faq__view">
+                  <div className="openrootSystems-faq__heading">
+                    <span className="openrootSystems-faq__label">
                       {activeSection.items.length} questions
                     </span>
-                    <h2 className="flamepost-faq__h2">
+                    <h2 className="openrootSystems-faq__h2">
                       {activeSection.section}
                     </h2>
                   </div>
 
-                  <div className="flamepost-faq__list">
+                  <div className="openrootSystems-faq__list">
                     {activeSection.items.map((faq, iIdx) => {
                       const id = `${activeSectionIdx}-${iIdx}`;
 
@@ -497,24 +497,24 @@ function FaqItem({ id, faq, tag, accent, isOpen, onToggle }: FaqItemProps) {
   const panelId = `faq-answer-${id}`;
 
   return (
-    <div className={`flamepost-faq__item${isOpen ? " is-open" : ""}`}>
+    <div className={`openrootSystems-faq__item${isOpen ? " is-open" : ""}`}>
       <button
         type="button"
-        className="flamepost-faq__trigger"
+        className="openrootSystems-faq__trigger"
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={panelId}
       >
-        <span className="flamepost-faq__trigger-copy">
+        <span className="openrootSystems-faq__trigger-copy">
           {tag && (
-            <span className={`flamepost-faq__tag flamepost-faq__tag--${accent}`}>
+            <span className={`openrootSystems-faq__tag openrootSystems-faq__tag--${accent}`}>
               {tag}
             </span>
           )}
-          <span className="flamepost-faq__question">{faq.question}</span>
+          <span className="openrootSystems-faq__question">{faq.question}</span>
         </span>
 
-        <span className="flamepost-faq__toggle" aria-hidden="true">
+        <span className="openrootSystems-faq__toggle" aria-hidden="true">
           {isOpen ? "−" : "+"}
         </span>
       </button>
@@ -530,10 +530,10 @@ function FaqItem({ id, faq, tag, accent, isOpen, onToggle }: FaqItemProps) {
             style={{ overflow: "hidden" }}
           >
             <div
-              className={`flamepost-faq__answer flamepost-faq__answer--${accent}`}
+              className={`openrootSystems-faq__answer openrootSystems-faq__answer--${accent}`}
             >
               {faq.answer.split("\n\n").map((para, pIdx) => (
-                <p key={pIdx} className="flamepost-faq__para">
+                <p key={pIdx} className="openrootSystems-faq__para">
                   {para}
                 </p>
               ))}

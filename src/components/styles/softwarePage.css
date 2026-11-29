@@ -96,11 +96,7 @@
 .sp-hero-grid {
   position: absolute !important;
   inset: 0;
-  background-image:
-    linear-gradient(var(--ot-border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--ot-border) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.18;
+  display: none;
   pointer-events: none;
   z-index: 0;
   /* The grid is kept as decoration on the right-hand side only (around the
@@ -1002,11 +998,7 @@
   border-radius: 0;
   filter: none;
 
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--ot-text) 55%, transparent) 1.6px,
-    transparent 1.8px
-  );
-  background-size: 16px 16px;
+  display: none !important;
 }
 
 /* ── GRAPHIC 3: hatched strips on the left and right edges ─ */
@@ -1021,13 +1013,7 @@
   z-index: 0;
   pointer-events: none;
 
-  background-image: repeating-linear-gradient(
-    135deg,
-    var(--hero-line) 0,
-    var(--hero-line) 1px,
-    transparent 1px,
-    transparent 8px
-  );
+  display: none;
 }
 
 .sp-hero::before {

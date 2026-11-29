@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FLAMEPOST — GLOBAL APP STYLES
+   OPENROOT SYSTEMS — GLOBAL APP STYLES
    B&W + Brand Token Architecture — Production Edition
    VERSION: 2026.8
    Color Theory: Strict black/white foundation · Royal Blue (#4169E1) reserved for buttons
@@ -428,6 +428,35 @@ a {
   position: relative;
   min-height: 100vh;
   width: 100%;
+}
+
+/* The app canvas is deliberately flat: page backgrounds are pure white in
+   light mode and pure black in dark mode.  These selectors only remove the
+   former decorative graph-paper overlays; component surfaces and borders keep
+   their own styling. */
+.openrootSystems-about::before,
+.openrootSystems-admin__card::before,
+.openrootSystems-faq__panel::before,
+.cert-page::before,
+.openrootSystems-choice__card::before,
+.openroot-gdrive::before,
+.or-footer-root::before,
+.os-page::before,
+.tem-root::before,
+.openrootSystems-news::before,
+.sh-root::before,
+.navbar::before,
+.ss-page::before,
+.makaut::before,
+.openrootSystems-auth__shell::before,
+#free-content.free-content-container::before,
+.pe::before,
+.pe__hero::before,
+.home-banner .hero-bg,
+.study-material::before,
+#available-courses.courses-container::before,
+.trc::before {
+  display: none;
 }
 
 /* ============================================================
@@ -2565,7 +2594,7 @@ html[data-theme="dark"] .ac-visual-frame::after {
 }
 
 /* ==========================================================================
-   FLAMEPOST — STRICT PALETTE ENFORCEMENT
+   OPENROOT SYSTEMS — STRICT PALETTE ENFORCEMENT
    B&W everywhere · Royal Blue only for buttons / CTAs
    ========================================================================== */
 

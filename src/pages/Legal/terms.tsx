@@ -62,7 +62,7 @@ const SECTIONS: Section[] = [
     subtitle: "Copyright & trademarks",
 
     content:
-      "All content, trademarks, software, assets, and branding elements are protected under applicable copyright and intellectual property laws. Flamepost is a product brand owned and operated by Openroot Systems; intellectual property belongs to Openroot Systems or the applicable licensors.",
+      "All content, trademarks, software, assets, and branding elements are protected under applicable copyright and intellectual property laws. Openroot Systems is a product brand owned and operated by Openroot Systems; intellectual property belongs to Openroot Systems or the applicable licensors.",
   },
 
   {
@@ -73,7 +73,7 @@ const SECTIONS: Section[] = [
     subtitle: "Restricted usage policies",
 
     content:
-      "Users must not upload malicious content, attempt unauthorized access, reverse engineer systems, scrape platform data, or engage in activities harmful to Flamepost or other users.",
+      "Users must not upload malicious content, attempt unauthorized access, reverse engineer systems, scrape platform data, or engage in activities harmful to Openroot Systems or other users.",
   },
 
   {
@@ -84,7 +84,7 @@ const SECTIONS: Section[] = [
     subtitle: "Legal limitations & disclaimers",
 
     content:
-      "Openroot Systems, operating this service under the Flamepost brand, shall not be liable for indirect, incidental, consequential, or business interruption damages arising from platform usage or inability to access services.",
+      "Openroot Systems, operating this service under the Openroot Systems brand, shall not be liable for indirect, incidental, consequential, or business interruption damages arising from platform usage or inability to access services.",
   },
 
   {
@@ -107,7 +107,7 @@ function LegalNote() {
   return (
     <div className={styles.note}>
       <strong>Legal Notice:</strong>{" "}
-      Openroot Systems operates Flamepost and reserves the right to update
+      Openroot Systems operates Openroot Systems and reserves the right to update
       these terms at any time. Continued use
       of the platform constitutes acceptance
       of revised policies.
@@ -314,7 +314,7 @@ export default function Terms() {
                 <div className={styles.brand}>
                   <img
                     src="/logo.png"
-                    alt="Flamepost"
+                    alt="Openroot Systems"
                     className={
                       styles.logoImg
                     }
@@ -326,7 +326,7 @@ export default function Terms() {
                         styles.brandName
                       }
                     >
-                      Flamepost
+                      Openroot Systems
                     </div>
 
                     <div
@@ -355,15 +355,15 @@ export default function Terms() {
                   We believe in transparency.
                   Here’s everything you need
                   to know about using
-                  Flamepost — written clearly
+                  Openroot Systems — written clearly
                   for individuals, teams,
                   institutions, and
                   organizations.
                 </p>
                 <p className={styles.heroDesc}>
-                  Flamepost is operated by Openroot Systems. References to
+                  Openroot Systems is operated by Openroot Systems. References to
                   “we” and “us” in these terms mean Openroot Systems acting
-                  through its Flamepost product platform.
+                  through its Openroot Systems product platform.
                 </p>
 
                 <div

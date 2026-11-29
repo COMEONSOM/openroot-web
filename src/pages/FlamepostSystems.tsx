@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import "../components/styles/FlamepostSystems.css";
+import "../components/styles/Openroot SystemsSystems.css";
 import {
   BUSINESS_LEGAL_NAME,
   PRODUCT_BRAND_ID,
@@ -30,9 +30,9 @@ const PRODUCTS: Product[] = [
     category: "AI Chatbot",
   },
   {
-    name: "Flamepost Classes",
+    name: "Openroot Training",
     desc: "Online learning platform for prompt engineering, finance literacy and career development.",
-    url: "/softwares/flamepost-classes",
+    url: "/softwares/openroot-training",
     external: false,
     category: "Training Platform",
   },
@@ -78,7 +78,7 @@ const SOCIAL_LINKS = [
   { label: "LinkedIn", url: "https://www.linkedin.com/in/comeonsom/" },
   { label: "X", url: "https://x.com/comeonsomx" },
   { label: "Facebook", url: "https://www.facebook.com/OpenrootSystems" },
-  { label: "YouTube", url: "https://www.youtube.com/@flamepostsystems" },
+  { label: "YouTube", url: "https://www.youtube.com/@openrootSystemssystems" },
 ];
 
 const SERVICES = [
@@ -93,11 +93,11 @@ const SERVICES = [
 const SCHEMA = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": `${SITE_URL}/flamepost-systems#aboutpage`,
-  url: `${SITE_URL}/flamepost-systems`,
-  name: "Flamepost by Openroot Systems — Business Information",
+  "@id": `${SITE_URL}/openroot-systems#aboutpage`,
+  url: `${SITE_URL}/openroot-systems`,
+  name: "Openroot Systems by Openroot Systems — Business Information",
   description:
-    "Flamepost is an independent digital product brand owned and operated by Openroot Systems, an MSME-registered business.",
+    "Openroot Systems is an independent digital product brand owned and operated by Openroot Systems, an MSME-registered business.",
   mainEntity: { "@id": PARENT_BUSINESS_ID },
   about: [{ "@id": PRODUCT_BRAND_ID }, { "@id": PRODUCT_ID }],
   breadcrumb: {
@@ -107,8 +107,8 @@ const SCHEMA = {
       {
         "@type": "ListItem",
         position: 2,
-        name: "Flamepost – Official Information",
-        item: `${SITE_URL}/flamepost-systems`,
+        name: "Openroot Systems – Official Information",
+        item: `${SITE_URL}/openroot-systems`,
       },
     ],
   },
@@ -117,14 +117,14 @@ const SCHEMA = {
 const heroChips = [
   "Openroot Systems — MSME Registered",
   UDYAM_REGISTRATION_NUMBER,
-  "Official Domain: flamepost.in",
+  "Official Domain: openrootsystems.in",
   "West Bengal, India",
 ];
 
 const heroFacts: Array<[string, string]> = [
   ["Registered Business", BUSINESS_LEGAL_NAME],
   ["Product Brand", PRODUCT_BRAND_NAME],
-  ["Official Domain", "flamepost.in"],
+  ["Official Domain", "openrootsystems.in"],
   ["Founder", "Somnath Banerjee"],
   ["Region", "West Bengal, India"],
 ];
@@ -132,13 +132,13 @@ const heroFacts: Array<[string, string]> = [
 const registrationRows = [
   ["Registered Entity", BUSINESS_LEGAL_NAME],
   ["Product Brand", PRODUCT_BRAND_NAME],
-  ["Ownership", "Flamepost is owned and operated by Openroot Systems"],
+  ["Ownership", "Openroot Systems is owned and operated by Openroot Systems"],
   ["UDYAM Registration Number", UDYAM_REGISTRATION_NUMBER],
   ["Registration Type", "MSME – Micro, Small and Medium Enterprise"],
   ["Registered Under", "Government of India"],
   ["State", "West Bengal, India"],
   ["Founder", "Somnath Banerjee"],
-  ["Official Website", "https://flamepost.in"],
+  ["Official Website", "https://openrootsystems.in"],
   ["Contact Email", "connect.openroot@gmail.com"],
 ] as const;
 
@@ -184,28 +184,28 @@ function ProductCell({ product }: { product: Product }) {
   );
 }
 
-export default function FlamepostSystems() {
+export default function Openroot SystemsSystems() {
   return (
     <>
       <Helmet>
-        <title>Flamepost by Openroot Systems | Business Information</title>
+        <title>Openroot Systems by Openroot Systems | Business Information</title>
         <meta
           name="description"
-          content="Flamepost is an independent digital product brand owned and operated by Openroot Systems, an MSME-registered business in West Bengal. Official product website: flamepost.in."
+          content="Openroot Systems is an independent digital product brand owned and operated by Openroot Systems, an MSME-registered business in West Bengal. Official product website: openrootsystems.in."
         />
-        <link rel="canonical" href={`${SITE_URL}/flamepost-systems`} />
+        <link rel="canonical" href={`${SITE_URL}/openroot-systems`} />
         <meta name="robots" content="index, follow" />
         <meta
           property="og:title"
-          content="Flamepost by Openroot Systems — Business Information"
+          content="Openroot Systems by Openroot Systems — Business Information"
         />
         <meta
           property="og:description"
-          content="Flamepost is an independent product brand of Openroot Systems, an MSME-registered business providing digital products and services."
+          content="Openroot Systems is an independent product brand of Openroot Systems, an MSME-registered business providing digital products and services."
         />
-        <meta property="og:url" content={`${SITE_URL}/flamepost-systems`} />
+        <meta property="og:url" content={`${SITE_URL}/openroot-systems`} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Flamepost" />
+        <meta property="og:site_name" content="Openroot Systems" />
         <meta property="og:locale" content="en_IN" />
         <script type="application/ld+json">{JSON.stringify(SCHEMA)}</script>
       </Helmet>
@@ -216,12 +216,12 @@ export default function FlamepostSystems() {
           <div className="os-top">
             <section className="os-card os-card--top" aria-labelledby="os-title">
               <h1 id="os-title" className="os-h1">
-                Flamepost
+                Openroot Systems
               </h1>
 
               <p className="os-lead">
                 Openroot Systems is the MSME-registered business behind
-                Flamepost. Flamepost is its independent digital product brand,
+                Openroot Systems. Openroot Systems is its independent digital product brand,
                 built for software, learning, automation, and productivity.
               </p>
 
@@ -250,7 +250,7 @@ export default function FlamepostSystems() {
               <dl className="os-rows">
                 <div className="os-row">
                   <dt>Product Brand</dt>
-                  <dd>Flamepost</dd>
+                  <dd>Openroot Systems</dd>
                 </div>
                 <div className="os-row">
                   <dt>Founder</dt>
@@ -263,8 +263,8 @@ export default function FlamepostSystems() {
                 <div className="os-row">
                   <dt>Website</dt>
                   <dd>
-                    <a href="https://flamepost.in" className="os-link">
-                      flamepost.in
+                    <a href="https://openrootsystems.in" className="os-link">
+                      openrootsystems.in
                     </a>
                   </dd>
                 </div>
@@ -279,8 +279,8 @@ export default function FlamepostSystems() {
               </dl>
 
               <p className="os-note">
-                Flamepost is the product brand of Openroot Systems. Its
-                official product website is flamepost.in.
+                Openroot Systems is the product brand of Openroot Systems. Its
+                official product website is openrootsystems.in.
               </p>
             </aside>
           </div>
@@ -293,7 +293,7 @@ export default function FlamepostSystems() {
 
             <p className="os-text">
               These details identify Openroot Systems as the registered
-              business and Flamepost as its product brand.
+              business and Openroot Systems as its product brand.
             </p>
 
             <table className="os-table">
@@ -304,12 +304,12 @@ export default function FlamepostSystems() {
                     <td>
                       {label === "Official Website" ? (
                         <a
-                          href="https://flamepost.in"
+                          href="https://openrootsystems.in"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="os-link"
                         >
-                          https://flamepost.in
+                          https://openrootsystems.in
                         </a>
                       ) : label === "Founder" ? (
                         <Link to="/founder" className="os-link">
@@ -328,14 +328,14 @@ export default function FlamepostSystems() {
           {/* ABOUT */}
           <section className="os-card" aria-labelledby="about-heading">
             <h2 id="about-heading" className="os-h2">
-              About Flamepost
+              About Openroot Systems
             </h2>
 
             <div className="os-prose">
               <p>
-                Flamepost is an independent digital product brand owned and
+                Openroot Systems is an independent digital product brand owned and
                 operated by Openroot Systems, an MSME-registered business.
-                Openroot Systems develops and operates Flamepost for software,
+                Openroot Systems develops and operates Openroot Systems for software,
                 learning, and productivity services.
               </p>
               <p>
@@ -346,8 +346,8 @@ export default function FlamepostSystems() {
               </p>
               <p>
                 Everything is delivered through the official website{" "}
-                <a href="https://flamepost.in" className="os-link">
-                  flamepost.in
+                <a href="https://openrootsystems.in" className="os-link">
+                  openrootsystems.in
                 </a>
                 .
               </p>
@@ -362,7 +362,7 @@ export default function FlamepostSystems() {
 
             <p className="os-text">
               A curated set of software products, learning platforms, and free
-              utilities published by Flamepost.
+              utilities published by Openroot Systems.
             </p>
 
             <div className="os-cells os-cells--products">
@@ -374,7 +374,7 @@ export default function FlamepostSystems() {
             <p className="os-more">
               All products are organized under the official software hub:{" "}
               <Link to="/softwares" className="os-link">
-                flamepost.in/softwares
+                openrootsystems.in/softwares
               </Link>
             </p>
           </section>
@@ -386,7 +386,7 @@ export default function FlamepostSystems() {
             </h2>
 
             <p className="os-text">
-              For businesses and organizations, Flamepost offers
+              For businesses and organizations, Openroot Systems offers
               practical software services designed for real-world use.
             </p>
 
@@ -414,18 +414,18 @@ export default function FlamepostSystems() {
 
             <div className="os-prose">
               <p>
-                The only official website of Flamepost is{" "}
-                <a href="https://flamepost.in" className="os-link">
-                  https://flamepost.in
+                The only official website of Openroot Systems is{" "}
+                <a href="https://openrootsystems.in" className="os-link">
+                  https://openrootsystems.in
                 </a>
                 . Other websites, apps, or social accounts are not affiliated
-                with Flamepost unless linked from this domain.
+                with Openroot Systems unless linked from this domain.
               </p>
               <p>
                 Verify the URL before sharing information. Openroot Systems' UDYAM
                 Registration Number <strong>{UDYAM_REGISTRATION_NUMBER}</strong>{" "}
                 is the registration reference for the parent business, not a
-                separate MSME registration for Flamepost.
+                separate MSME registration for Openroot Systems.
               </p>
             </div>
           </section>
@@ -438,7 +438,7 @@ export default function FlamepostSystems() {
 
             <p className="os-text">
               These are the official external profiles associated with the
-              Flamepost brand.
+              Openroot Systems brand.
             </p>
 
             <div className="os-cells os-cells--social">
@@ -461,9 +461,9 @@ export default function FlamepostSystems() {
 
           {/* EXPLORE */}
           <footer className="os-card">
-            <p className="os-strong">Explore Flamepost</p>
+            <p className="os-strong">Explore Openroot Systems</p>
 
-            <nav className="os-nav" aria-label="Explore Flamepost">
+            <nav className="os-nav" aria-label="Explore Openroot Systems">
               {EXPLORE_LINKS.map((link) => (
                 <Link key={link.to} to={link.to} className="os-btn">
                   {link.label}

@@ -36,7 +36,7 @@ import About from "./components/About";
 import Footer from "./components/Footer";
 
 import "./App.css";
-import FlamepostSystems from "./pages/FlamepostSystems";
+import OpenrootSystems from "./pages/OpenrootSystems";
 
 // ── Lazy pages ────────────────────────────────────────────────
 const UserLoginModal = lazy(() => import("./components/LoginModal"));
@@ -55,13 +55,13 @@ const CoeasTerminal = lazy(() => import("./pages/coevas"));
 const CoevasTerms = lazy(() => import("./pages/Legal/coevas-legal-terms"));
 const Makaut = lazy(() => import("./pages/makaut"));
 const TravelExpenseManager = lazy(() => import("./pages/TravelExpenseManager"));
-const OCLayout = lazy(() => import("./pages/flamepostClasses/OCLayout"));
-const OCHome = lazy(() => import("./pages/flamepostClasses/OCHome"));
-const CourseDetailsPage = lazy(() => import("./pages/flamepostClasses/courses/CourseDetailsPage"));
-const CourseEnrollPage = lazy(() => import("./pages/flamepostClasses/courses/CourseEnrollPage"));
-const CoursePaymentSuccessPage = lazy(() => import("./pages/flamepostClasses/courses/CoursePaymentSuccessPage"));
+const OCLayout = lazy(() => import("./pages/openrootTraining/OCLayout"));
+const OCHome = lazy(() => import("./pages/openrootTraining/OCHome"));
+const CourseDetailsPage = lazy(() => import("./pages/openrootTraining/courses/CourseDetailsPage"));
+const CourseEnrollPage = lazy(() => import("./pages/openrootTraining/courses/CourseEnrollPage"));
+const CoursePaymentSuccessPage = lazy(() => import("./pages/openrootTraining/courses/CoursePaymentSuccessPage"));
 // Opens the dedicated page of a banner (prompt-engineering, the-right-choice, ...)
-const BannerPageRouter = lazy(() => import("./pages/flamepostClasses/Bannerpagerouter"));
+const BannerPageRouter = lazy(() => import("./pages/openrootTraining/Bannerpagerouter"));
 const GDrive = lazy(() => import("./pages/GDrive"));
 
 // ── SEO constants ──────────────────────────────────────────────
@@ -70,7 +70,7 @@ const SITE_NAME = PRODUCT_BRAND_NAME;
 const ORG_ID = PARENT_BUSINESS_ID;
 
 // ── Admin session ──────────────────────────────────────────────
-const ADMIN_SESSION_KEY = "flamepostAdmin";
+const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
 
 interface AdminData {
   email: string;
@@ -139,9 +139,9 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = memo(({ children })
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       if (nextUser) {
-        sessionStorage.setItem("flamepostUserUID", nextUser.uid);
+        sessionStorage.setItem("openrootSystemsUserUID", nextUser.uid);
       } else {
-        sessionStorage.removeItem("flamepostUserUID");
+        sessionStorage.removeItem("openrootSystemsUserUID");
       }
       setUser(nextUser);
     });
@@ -230,9 +230,11 @@ function AppContent() {
           {/* Legacy redirects */}
           <Route path="/user-login" element={<Navigate to="/userlogin" replace />} />
           <Route path="/admin-login" element={<Navigate to="/adminlogin" replace />} />
-          <Route path="/openroot-classes/*" element={<LegacyPathRedirect from="/openroot-classes" to="/flamepost-classes" />} />
-          <Route path="/softwares/openroot-classes" element={<Navigate to="/softwares/flamepost-classes" replace />} />
-          <Route path="/openroot-systems" element={<Navigate to="/flamepost-systems" replace />} />
+          <Route path="/openroot-training/*" element={<LegacyPathRedirect from="/openroot-training" to="/openroot-training" />} />
+          <Route path="/openroot-classes/*" element={<LegacyPathRedirect from="/openroot-classes" to="/openroot-training" />} />
+          <Route path="/softwares/openroot-training" element={<Navigate to="/openroot-training" replace />} />
+          <Route path="/softwares/openroot-classes" element={<Navigate to="/openroot-training" replace />} />
+          <Route path="/openroot-systems" element={<Navigate to="/openroot-systems" replace />} />
 
           {/* Auth */}
           <Route path="/userlogin" element={<UserLoginRoute />} />
@@ -255,10 +257,10 @@ function AppContent() {
               <HeaderShell>
                 <Helmet>
                   <title>{SITE_NAME} Certificate Verification — Issued by {CERTIFICATE_ISSUER_NAME}</title>
-                  <meta name="description" content={`Check certificate records on the Flamepost platform. Official course certificates are issued by ${CERTIFICATE_ISSUER_NAME}, the registered business behind Flamepost.`} />
+                  <meta name="description" content={`Check certificate records on the Openroot Systems platform. Official course certificates are issued by ${CERTIFICATE_ISSUER_NAME}.`} />
                   <link rel="canonical" href={`${SITE_URL}/certificate-verification`} />
                   <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Flamepost Certificate Verification — Issued by Openroot Systems" />
+                  <meta property="og:title" content="Openroot Systems Certificate Verification" />
                   <meta property="og:url" content={`${SITE_URL}/certificate-verification`} />
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
@@ -281,10 +283,10 @@ function AppContent() {
               <HeaderShell>
                 <Helmet>
                   <title>All Products & Free Tools – {SITE_NAME} Software Hub</title>
-                  <meta name="description" content="Browse Flamepost products alongside independent Openroot Systems products including Nior AI and the Openroot G Drive Automation System." />
+                  <meta name="description" content="Browse Openroot Systems products, including Nior AI and the Openroot G Drive Automation System." />
                   <link rel="canonical" href={`${SITE_URL}/softwares`} />
                   <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Flamepost Software Hub – All Products & Free Tools" />
+                  <meta property="og:title" content="Openroot Systems Software Hub – All Products & Free Tools" />
                   <meta property="og:url" content={`${SITE_URL}/softwares`} />
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
@@ -297,9 +299,9 @@ function AppContent() {
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
                     "@type": "CollectionPage",
-                    "name": "Flamepost – All Products & Free Tools",
+                    "name": "Openroot Systems – All Products & Free Tools",
                     "url": `${SITE_URL}/softwares`,
-                    "description": "Complete catalog of software products and free tools by Flamepost.",
+                    "description": "Complete catalog of software products and free tools by Openroot Systems.",
                     "publisher": { "@id": ORG_ID }
                   })}</script>
                 </Helmet>
@@ -325,10 +327,10 @@ function AppContent() {
               <>
                 <Helmet>
                   <title>Custom Software Development Services – {SITE_NAME}</title>
-                  <meta name="description" content="Flamepost offers professional custom software development, business automation, government software, MSME solutions and web application development services in India." />
+                  <meta name="description" content="Openroot Services offers professional custom software development, business automation, government software, MSME solutions and web application development services in India." />
                   <link rel="canonical" href={`${SITE_URL}/software-solutions`} />
                   <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Custom Software Development Services – Flamepost" />
+                  <meta property="og:title" content="Custom Software Development Services – Openroot Services" />
                   <meta property="og:url" content={`${SITE_URL}/software-solutions`} />
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
@@ -342,7 +344,7 @@ function AppContent() {
                     "@context": "https://schema.org",
                     "@type": "Service",
                     "serviceType": "Custom Software Development",
-                    "name": "Flamepost Software Development Services",
+                    "name": "Openroot Services by Openroot Systems",
                     "url": `${SITE_URL}/software-solutions`,
                     "provider": { "@id": ORG_ID },
                     "areaServed": { "@type": "Country", "name": "India" },
@@ -370,11 +372,11 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Somnath Banerjee – Founder of Flamepost</title>
+                  <title>Somnath Banerjee – Founder of Openroot Systems</title>
 
                   <meta
                     name="description"
-                    content="Learn about Somnath Banerjee, founder of Openroot Systems, the MSME-registered business that owns and operates the Flamepost product brand."
+                    content="Learn about Somnath Banerjee, founder of Openroot Systems, an MSME-registered business."
                   />
 
                   <link rel="canonical" href={`${SITE_URL}/founder`} />
@@ -383,7 +385,7 @@ function AppContent() {
                     {JSON.stringify({
                       "@context": "https://schema.org",
                       "@type": "ProfilePage",
-                      name: "Somnath Banerjee – Founder of Flamepost",
+                      name: "Somnath Banerjee – Founder of Openroot Systems",
                       url: `${SITE_URL}/founder`,
                       mainEntity: {
                         "@type": "Person",
@@ -412,7 +414,7 @@ function AppContent() {
               <>
                 <Helmet>
                   <title>Terms & Conditions – {SITE_NAME}</title>
-                  <meta name="description" content="Terms and conditions for using Flamepost products and services at flamepost.in." />
+                  <meta name="description" content="Terms and conditions for using Openroot Systems products and services." />
                   <link rel="canonical" href={`${SITE_URL}/terms`} />
                   <meta name="robots" content="index, follow" />
                 </Helmet>
@@ -427,7 +429,7 @@ function AppContent() {
               <>
                 <Helmet>
                   <title>Privacy Policy – {SITE_NAME}</title>
-                  <meta name="description" content="Privacy policy for Flamepost. Learn how we collect, use, and protect your information at flamepost.in." />
+                  <meta name="description" content="Privacy policy for Openroot Systems. Learn how we collect, use, and protect your information." />
                   <link rel="canonical" href={`${SITE_URL}/privacy-policy`} />
                   <meta name="robots" content="index, follow" />
                 </Helmet>
@@ -451,7 +453,7 @@ function AppContent() {
           />
 
           {/* ── ENTITY PAGE ──────────────────────────────────── */}
-          <Route path="/flamepost-systems" element={<FlamepostSystems />} />
+          <Route path="/openroot-systems" element={<OpenrootSystems />} />
 
           {/* ── PROTECTED TOOLS ──────────────────────────────── */}
           <Route
@@ -460,7 +462,7 @@ function AppContent() {
               <RequireAuth>
                 <Helmet>
                   <title>Government Job Updates & Resources Portal – {SITE_NAME}</title>
-                  <meta name="description" content="Access curated government job updates, PSU recruitment, state and central government jobs, competitive exam resources and student tools – by Flamepost." />
+                  <meta name="description" content="Access curated government job updates, PSU recruitment, state and central government jobs, competitive exam resources and student tools – by Openroot Systems." />
                   <link rel="canonical" href={`${SITE_URL}/newsletter`} />
                   <meta name="robots" content="noindex" />
                 </Helmet>
@@ -474,7 +476,7 @@ function AppContent() {
               <RequireAuth>
                 <Helmet>
                   <title>Coevas Terminal – Download Videos from YouTube, Instagram & More | {SITE_NAME}</title>
-                  <meta name="description" content="Download videos and audio from YouTube, Instagram, Facebook and Threads with Coevas Terminal by Flamepost." />
+                  <meta name="description" content="Download videos and audio from YouTube, Instagram, Facebook and Threads with Coevas Terminal by Openroot Systems." />
                   <link rel="canonical" href={`${SITE_URL}/coevas-terminal`} />
                   <meta name="robots" content="noindex" />
                 </Helmet>
@@ -502,7 +504,7 @@ function AppContent() {
               <RequireAuth>
                 <Helmet>
                   <title>Travel Expense Manager – Split Group Trip Costs Easily | {SITE_NAME}</title>
-                  <meta name="description" content="Free group travel expense splitter by Flamepost. Track spending, calculate who owes whom and simplify trip budgeting." />
+                  <meta name="description" content="Free group travel expense splitter by Openroot Systems. Track spending, calculate who owes whom and simplify trip budgeting." />
                   <link rel="canonical" href={`${SITE_URL}/travel-expense-manager`} />
                   <meta name="robots" content="noindex" />
                 </Helmet>
@@ -511,22 +513,22 @@ function AppContent() {
             }
           />
 
-          {/* ── FLAMEPOST CLASSES (nested) ────────────────────────
-              /flamepost-classes         -> OCHome (banner + sections)
-              /flamepost-classes/:slug   -> BannerPageRouter, which opens
+          {/* ── OPENROOT TRAINING (nested) ─────────────────────────
+              /openroot-training         -> OCHome (banner + sections)
+              /openroot-training/:slug   -> BannerPageRouter, which opens
                                            the dedicated page of that banner
                                            (see Bannerpagerouter.tsx)
               OCLayout renders no header, just an <Outlet />.
               RequireAuth + default SEO tags apply to both pages;
               each banner page overrides the title/description. */}
           <Route
-            path="/flamepost-classes"
+            path="/openroot-training"
             element={
               <RequireAuth>
                 <Helmet>
-                  <title>Flamepost Classes – Learn Prompt Engineering, Finance & Career Skills</title>
-                  <meta name="description" content="Join Flamepost Classes to learn prompt engineering, financial literacy and career development with practical, real-world training by Flamepost." />
-                  <link rel="canonical" href={`${SITE_URL}/flamepost-classes`} />
+                  <title>Openroot Training – Learn Prompt Engineering, Finance & Career Skills</title>
+                  <meta name="description" content="Join Openroot Training to learn prompt engineering, financial literacy and career development with practical, real-world training by Openroot Systems." />
+                  <link rel="canonical" href={`${SITE_URL}/openroot-training`} />
                   <meta name="robots" content="noindex" />
                 </Helmet>
                 <OCLayout />

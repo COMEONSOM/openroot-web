@@ -1,6 +1,6 @@
 /**
- * Copy legacy Openroot browser data into Flamepost namespaces without deleting
- * the source values. Keeping the originals makes the migration reversible and
+ * Copy former Flamepost browser data into Openroot Systems namespaces without
+ * deleting the source values. Keeping the originals makes the migration reversible and
  * protects data in browsers where storage writes are temporarily unavailable.
  */
 export function migrateStorageKey(
@@ -21,14 +21,14 @@ export function migrateBrandStorage(): void {
   if (typeof window === "undefined") return;
 
   const sessionKeys = [
-    ["openrootUser", "flamepostUser"],
-    ["openrootUserUID", "flamepostUserUID"],
-    ["openrootOpenProfileDetails", "flamepostOpenProfileDetails"],
-    ["openrootAdmin", "flamepostAdmin"],
+    ["flamepostUser", "openrootSystemsUser"],
+    ["flamepostUserUID", "openrootSystemsUserUID"],
+    ["flamepostOpenProfileDetails", "openrootSystemsOpenProfileDetails"],
+    ["flamepostAdmin", "openrootSystemsAdmin"],
   ] as const;
   const localKeys = [
-    ["openroot_travel_expense_users", "flamepost_travel_expense_users"],
-    ["openroot_travel_expense_expenses", "flamepost_travel_expense_expenses"],
+    ["flamepost_travel_expense_users", "openroot_systems_travel_expense_users"],
+    ["flamepost_travel_expense_expenses", "openroot_systems_travel_expense_expenses"],
   ] as const;
 
   try {
@@ -45,8 +45,8 @@ export function migrateBrandStorage(): void {
     // Course receipts are session scoped and use one key per course ID.
     for (let index = 0; index < window.sessionStorage.length; index += 1) {
       const key = window.sessionStorage.key(index);
-      if (!key?.startsWith("openroot:payment:")) continue;
-      const currentKey = key.replace(/^openroot:payment:/, "flamepost:payment:");
+      if (!key?.startsWith("flamepost:payment:")) continue;
+      const currentKey = key.replace(/^flamepost:payment:/, "openroot-training:payment:");
       migrateStorageKey(sessionStorage, key, currentKey);
     }
   } catch {

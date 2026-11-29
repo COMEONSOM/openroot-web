@@ -17,7 +17,8 @@ import {
   UDYAM_REGISTRATION_NUMBER,
 } from "../../../../config/brandConfig";
 
-const logo = "/assets/flamepost-black-nobg.png";
+// This receipt is rendered on white paper, independently of the browser theme.
+const logo = "/assets/company-wordmark-dark-nobg.png";
 
 // ============================================================
 // IMAGE HELPERS (unchanged)

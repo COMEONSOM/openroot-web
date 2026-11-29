@@ -1,0 +1,57 @@
+.brand-mark {
+  display: inline-grid;
+  flex: 0 0 auto;
+  align-items: center;
+  line-height: 0;
+}
+
+.brand-mark__image {
+  grid-area: 1 / 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 2.1rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-mark--wordmark .brand-mark__image--dark,
+.brand-mark--symbol .brand-mark__image--dark {
+  display: none;
+}
+
+html[data-theme="dark"] .brand-mark--wordmark .brand-mark__image--light,
+html[data-theme="dark"] .brand-mark--symbol .brand-mark__image--light {
+  display: none;
+}
+
+html[data-theme="dark"] .brand-mark--wordmark .brand-mark__image--dark,
+html[data-theme="dark"] .brand-mark--symbol .brand-mark__image--dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .brand-mark--wordmark .brand-mark__image--light,
+  html:not([data-theme]) .brand-mark--symbol .brand-mark__image--light {
+    display: none;
+  }
+
+  html:not([data-theme]) .brand-mark--wordmark .brand-mark__image--dark,
+  html:not([data-theme]) .brand-mark--symbol .brand-mark__image--dark {
+    display: block;
+  }
+}
+
+.brand-mark--symbol .brand-mark__image {
+  height: 1.8rem;
+}
+
+.brand-mark.brand-mark--surface-light .brand-mark__image--light,
+.brand-mark.brand-mark--surface-dark .brand-mark__image--dark {
+  display: block;
+}
+
+.brand-mark.brand-mark--surface-dark .brand-mark__image--light,
+.brand-mark.brand-mark--surface-light .brand-mark__image--dark {
+  display: none;
+}

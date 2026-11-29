@@ -1,5 +1,5 @@
 // ============================================================
-// FLAMEPOST WEB CLASSES — PRODUCTION SERVER (RENDER READY)
+// OPENROOT TRAINING — PRODUCTION SERVER (RENDER READY)
 // RAZORPAY PAYMENT BACKEND
 // ============================================================
 
@@ -19,8 +19,8 @@ const app = express();
 app.use(
   cors({
     origin: [
-      "https://flamepost.in",
-      "https://www.flamepost.in",
+      "https://openrootsystems.in",
+      "https://www.openrootsystems.in",
       "http://localhost:5173"
     ],
     methods: ["GET", "POST"],
@@ -34,7 +34,7 @@ app.use(bodyParser.json());
 // ============================================================
 
 app.get("/", (req, res) => {
-  res.status(200).send("✅ Flamepost Web Backend is Running");
+  res.status(200).send("✅ Openroot Systems Backend is Running");
 });
 
 app.get("/healthz", (req, res) => {
@@ -66,7 +66,7 @@ app.post("/create-order", async (req, res) => {
     const order = await razorpay.orders.create({
       amount: Number(amount) * 100, // INR ➜ PAISE
       currency: "INR",
-      receipt: "flamepost_" + Date.now(),
+      receipt: "openroot_training_" + Date.now(),
     });
 
     res.status(200).json(order);

@@ -4,15 +4,15 @@ import { useState, useCallback } from "react";
 import { softwareList } from "../data/softwareList";
 import "../components/styles/software-hub.css";
 
-const PAGE_URL = "https://flamepost.in/softwares";
+const PAGE_URL = "https://openrootsystems.in/softwares";
 
 // ── JSON-LD Schemas ──────────────────────────────────────────────────────────
 const itemListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Flamepost Software Hub – Free Tools",
+  "name": "Openroot Systems Software Hub – Free Tools",
   "url": PAGE_URL,
-  "description": "Flamepost products alongside independent Openroot Systems products.",
+  "description": "Openroot Systems products alongside independent Openroot Systems products.",
   "numberOfItems": softwareList.length,
   "itemListElement": softwareList.map((tool, i) => ({
     "@type": "ListItem",
@@ -20,7 +20,7 @@ const itemListSchema = {
     "name": tool.name,
     "url": tool.slug === "nior-ai"
       ? tool.url
-      : `https://flamepost.in/softwares/${tool.slug}`,
+      : `https://openrootsystems.in/softwares/${tool.slug}`,
     "description": tool.description,
   })),
 };
@@ -28,21 +28,21 @@ const itemListSchema = {
 const orgSchema = {
   "@context": "https://schema.org",
   "@type": "Brand",
-  "@id": "https://flamepost.in/#brand",
-  "name": "Flamepost",
-  "url": "https://flamepost.in",
-  "logo": "https://flamepost.in/assets/company-icon.png",
+  "@id": "https://openrootsystems.in/#brand",
+  "name": "Openroot Systems",
+  "url": "https://openrootsystems.in",
+  "logo": "https://openrootsystems.in/assets/company-icon.png",
   "sameAs": [],
-  "owner": { "@id": "https://flamepost.in/#organization" },
+  "owner": { "@id": "https://openrootsystems.in/#organization" },
   "description":
-    "Flamepost is the independent product brand behind its software and productivity tools.",
+    "Openroot Systems is the independent product brand behind its software and productivity tools.",
 };
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home",         "item": "https://flamepost.in" },
+    { "@type": "ListItem", "position": 1, "name": "Home",         "item": "https://openrootsystems.in" },
     { "@type": "ListItem", "position": 2, "name": "Software Hub", "item": PAGE_URL },
   ],
 };
@@ -55,14 +55,14 @@ export default function SoftwareHub() {
   return (
     <div className="sh-root">
       <Helmet>
-        <title>Flamepost Software Hub – Free to use innovative softwares, Job Updates & more</title>
+        <title>Openroot Systems Software Hub – Free to use innovative softwares, Job Updates & more</title>
         <meta
           name="description"
-          content="Explore Flamepost products alongside independent Openroot Systems products including Nior AI and the Openroot G Drive Automation System."
+          content="Explore Openroot Systems products alongside independent Openroot Systems products including Nior AI and the Openroot G Drive Automation System."
         />
         <meta
           name="keywords"
-          content="Flamepost software, Nior AI by Openroot Systems, Openroot G Drive Automation System, MAKAUT grade calculator, travel expense manager, free productivity tools"
+          content="Openroot Systems software, Nior AI by Openroot Systems, Openroot G Drive Automation System, MAKAUT grade calculator, travel expense manager, free productivity tools"
         />
         <link rel="canonical" href={PAGE_URL} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -70,17 +70,17 @@ export default function SoftwareHub() {
         {/* Open Graph */}
         <meta property="og:type"        content="website" />
         <meta property="og:url"         content={PAGE_URL} />
-        <meta property="og:site_name"   content="Flamepost" />
+        <meta property="og:site_name"   content="Openroot Systems" />
         <meta property="og:locale"      content="en_IN" />
-        <meta property="og:title"       content="Flamepost Software Hub – Free AI & Productivity Tools" />
-        <meta property="og:description" content="Browse Flamepost products alongside independent Openroot Systems products Nior AI and Openroot G Drive Automation System." />
-        <meta property="og:image"       content="https://flamepost.in/assets/company-icon.png" />
+        <meta property="og:title"       content="Openroot Systems Software Hub – Free AI & Productivity Tools" />
+        <meta property="og:description" content="Browse Openroot Systems products alongside independent Openroot Systems products Nior AI and Openroot G Drive Automation System." />
+        <meta property="og:image"       content="https://openrootsystems.in/assets/company-icon.png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card"        content="summary_large_image" />
-        <meta name="twitter:title"       content="Flamepost Software Hub – Free Tools" />
-        <meta name="twitter:description" content="Flamepost products and independent Openroot Systems products for productivity and learning." />
-        <meta name="twitter:image"       content="https://flamepost.in/assets/company-icon.png" />
+        <meta name="twitter:title"       content="Openroot Systems Software Hub – Free Tools" />
+        <meta name="twitter:description" content="Openroot Systems products and independent Openroot Systems products for productivity and learning." />
+        <meta name="twitter:image"       content="https://openrootsystems.in/assets/company-icon.png" />
 
         {/* Structured data */}
         <script type="application/ld+json">{JSON.stringify(itemListSchema)}</script>
@@ -110,9 +110,9 @@ export default function SoftwareHub() {
 
       {/* ── Header ──────────────────────────────────────────────────────────── */}
       <header className="sh-header">
-        <h1 className="sh-title">Flamepost<br className="sh-title-break" /> Software Hub</h1>
+        <h1 className="sh-title">Openroot Systems<br className="sh-title-break" /> Software Hub</h1>
         <p className="sh-subtitle">
-          Flamepost products alongside independent Openroot Systems products,
+          Openroot Systems products alongside independent Openroot Systems products,
           including Nior AI and Openroot G Drive Automation System.
         </p>
       </header>
@@ -148,11 +148,11 @@ export default function SoftwareHub() {
 
       {/* ── Services CTA ────────────────────────────────────────────────────── */}
       <section className="sh-section sh-section--cta" aria-labelledby="sh-services-heading">
-        <SectionHeader id="sh-services-heading" label="Flamepost Services" title="Important Services" />
+        <SectionHeader id="sh-services-heading" label="Openroot Systems Services" title="Important Services" />
         <Link
           to="/certificate-verification"
           className="sh-cta-btn ot-focus-brand ot-active-scale"
-          aria-label="Verify certificates online – Flamepost"
+          aria-label="Verify certificates online – Openroot Systems"
         >
           Verify Certificates Online
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -184,7 +184,7 @@ interface CardProps {
 function SoftwareCard({ tool, featured = false, index }: CardProps) {
   const [active, setActive] = useState(false);
   const isOpenrootProduct = tool.slug === "nior-ai" || tool.slug === "gdrive-web-extension";
-  const productAttribution = isOpenrootProduct ? "Openroot Systems" : "Flamepost";
+  const productAttribution = isOpenrootProduct ? "Openroot Systems" : "Openroot Systems";
 
   const handleEnter = useCallback(() => setActive(true), []);
   const handleLeave = useCallback(() => setActive(false), []);

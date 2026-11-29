@@ -1,6 +1,6 @@
   ═══════════════════════════════════════════════════════════════
-  Flamepost — product brand of Openroot Systems
-  Official Website: https://flamepost.in
+  Openroot Systems
+  Official Website: https://openrootsystems.in
   Registered business: Openroot Systems
   Udyam Registration: UDYAM-WB-14-0263034
   ═══════════════════════════════════════════════════════════════
@@ -16,4 +16,4 @@ Disallow: /userlogin
 Disallow: /api/
 
   Sitemap
-Sitemap: https://flamepost.in/sitemap.xml
+Sitemap: https://openrootsystems.in/sitemap.xml

@@ -12,7 +12,7 @@ import "../components/styles/softwarePage.css";
 // ── Admin session reader ───────────────────────────────────────
 // Mirrors the same helper in App.tsx — no shared module needed,
 // both read the same sessionStorage key.
-const ADMIN_SESSION_KEY = "flamepostAdmin";
+const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
 
 interface AdminSessionData {
   email:    string;
@@ -39,7 +39,7 @@ const INTERNAL_ROUTES: Record<string, string> = {
   "coevas-terminal":        "/coevas-terminal",
   "makaut-grade-pro":       "/makaut-grade-pro",
   "travel-expense-manager": "/travel-expense-manager",
-  "flamepost-classes":       "/flamepost-classes",
+  "openroot-training":       "/openroot-training",
   "gdrive-web-extension":   "/gdrive-web-extension",
 };
 
@@ -48,23 +48,23 @@ const TOOL_KEYWORDS: Record<string, string> = {
   "newsletter":
     "NewsLetter, job updates, career resources, student resources, MAKAUT resources",
   "coevas-terminal":
-    "Coevas terminal, online terminal, web terminal, browser terminal, Flamepost Coevas",
+    "Coevas terminal, online terminal, web terminal, browser terminal, Openroot Systems Coevas",
   "makaut-grade-pro":
     "MAKAUT grade calculator, MAKAUT percentage calculator, MAKAUT CGPA, West Bengal engineering grade, MAKAUT result calculator",
   "travel-expense-manager":
-    "travel expense manager, trip expense tracker, travel budget tool, free expense tracker, Flamepost travel",
+    "travel expense manager, trip expense tracker, travel budget tool, free expense tracker, Openroot Systems travel",
   "nior-ai":
     "Nior AI by Openroot Systems, financial AI assistant, investment insights, AI calculations",
   "gdrive-web-extension":
     "Openroot G Drive Automation System, Openroot Systems Chrome extension, Google Drive file organization",
-  "flamepost-classes":
-    "Flamepost classes, free online classes, e-learning India, free courses, Flamepost learning platform",
-  "flamepost-makaut_grade_and_percentage-calculator":
+  "openroot-training":
+    "Openroot Training, online training, e-learning India, practical courses, Openroot Systems learning platform",
+  "openrootSystems-makaut_grade_and_percentage-calculator":
     "MAKAUT grade calculator, MAKAUT percentage calculator, MAKAUT CGPA calculator, WBUT grade calculator, engineering grade India",
 };
 
 const DEFAULT_KEYWORDS = (name: string, description: string) =>
-  `${name}, free online tool, Flamepost, ${description.split(" ").slice(0, 6).join(" ")}, free software India`;
+  `${name}, free online tool, Openroot Systems, ${description.split(" ").slice(0, 6).join(" ")}, free software India`;
 
 // ── Media query hook ──────────────────────────────────────────
 function useMediaQuery(query: string): boolean {
@@ -163,9 +163,9 @@ export default function SoftwarePage() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       if (nextUser) {
-        sessionStorage.setItem("flamepostUserUID", nextUser.uid);
+        sessionStorage.setItem("openrootSystemsUserUID", nextUser.uid);
       } else {
-        sessionStorage.removeItem("flamepostUserUID");
+        sessionStorage.removeItem("openrootSystemsUserUID");
       }
       setUser(nextUser);
     });
@@ -193,12 +193,12 @@ export default function SoftwarePage() {
   const isNiorAi = tool.slug === "nior-ai";
   const isGDriveSystem = tool.slug === "gdrive-web-extension";
   const isIndependentOpenrootProduct = isNiorAi || isGDriveSystem;
-  const pageUrl  = isNiorAi ? tool.url : `https://flamepost.in/softwares/${tool.slug}`;
+  const pageUrl  = isNiorAi ? tool.url : `https://openrootsystems.in/softwares/${tool.slug}`;
   const pageBrand = isNiorAi
     ? "Nior AI by Openroot Systems"
     : isGDriveSystem
       ? "Openroot Systems"
-      : "Flamepost";
+      : "Openroot Systems";
   const videoSrc = tool.video;
   const hasVideo = Boolean(videoSrc);
   const keywords = TOOL_KEYWORDS[tool.slug] ?? DEFAULT_KEYWORDS(tool.name, tool.description);
@@ -221,9 +221,9 @@ export default function SoftwarePage() {
     { q: "Where can I get support?", a: "Open the support center for setup, authentication and usage guidance." },
   ] : [
     { q: `What is ${tool.name}?`,    a: tool.description },
-    { q: "How do I use it?",         a: "Click the Launch Tool button above. You will need to be logged in to your Flamepost account." },
-    { q: "Is it free to use?",       a: "Yes. All tools listed on Flamepost Software Hub are free to access with a registered account." },
-    { q: `Who can use ${tool.name}?`, a: "Anyone with a free Flamepost account can access this tool. It is designed for students, professionals, and everyday users." },
+    { q: "How do I use it?",         a: "Click the Launch Tool button above. You will need to be logged in to your Openroot Systems account." },
+    { q: "Is it free to use?",       a: "Yes. All tools listed on Openroot Systems Software Hub are free to access with a registered account." },
+    { q: `Who can use ${tool.name}?`, a: "Anyone with a free Openroot Systems account can access this tool. It is designed for students, professionals, and everyday users." },
   ];
 
   const softwareSchema = {
@@ -254,8 +254,8 @@ export default function SoftwarePage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home",         item: "https://flamepost.in" },
-      { "@type": "ListItem", position: 2, name: "Software Hub", item: "https://flamepost.in/softwares" },
+      { "@type": "ListItem", position: 1, name: "Home",         item: "https://openrootsystems.in" },
+      { "@type": "ListItem", position: 2, name: "Software Hub", item: "https://openrootsystems.in/softwares" },
       { "@type": "ListItem", position: 3, name: tool.name,      item: pageUrl },
     ],
   };
@@ -305,7 +305,7 @@ export default function SoftwarePage() {
   };
 
   const exploreLinks = [
-    { href: "/softwares/flamepost-classes",       label: "Flamepost Classes" },
+    { href: "/openroot-training",                 label: "Openroot Training" },
     { href: "/softwares/nior-ai",                label: "Nior AI by Openroot Systems" },
     { href: "/softwares/travel-expense-manager", label: "Travel Expense Manager" },
     { href: "/certificate-verification",        label: "Certificate Verification" },
@@ -327,13 +327,13 @@ export default function SoftwarePage() {
         <meta property="og:url"         content={pageUrl} />
         <meta property="og:title"       content={`${tool.name} | ${pageBrand}`} />
         <meta property="og:description" content={pageDesc} />
-        {!isIndependentOpenrootProduct && <meta property="og:image" content="https://flamepost.in/assets/company-icon.png" />}
-        <meta property="og:site_name" content={isNiorAi ? "Nior AI" : isGDriveSystem ? "Openroot Systems" : "Flamepost"} />
+        {!isIndependentOpenrootProduct && <meta property="og:image" content="https://openrootsystems.in/assets/company-icon.png" />}
+        <meta property="og:site_name" content={isNiorAi ? "Nior AI" : isGDriveSystem ? "Openroot Systems" : "Openroot Systems"} />
         <meta property="og:locale"      content="en_IN" />
         <meta name="twitter:card"        content="summary_large_image" />
         <meta name="twitter:title"       content={`${tool.name} | ${pageBrand}`} />
         <meta name="twitter:description" content={pageDesc} />
-        {!isIndependentOpenrootProduct && <meta name="twitter:image" content="https://flamepost.in/assets/company-icon.png" />}
+        {!isIndependentOpenrootProduct && <meta name="twitter:image" content="https://openrootsystems.in/assets/company-icon.png" />}
         <script type="application/ld+json">{JSON.stringify(softwareSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         {breadcrumbSchema && <script type="application/ld+json">{JSON.stringify(breadcrumbSchema)}</script>}
@@ -467,7 +467,7 @@ export default function SoftwarePage() {
 
         <hr className="divider" />
 
-        {!isIndependentOpenrootProduct && <section className="sp-explore" aria-label="Explore products by Flamepost and Openroot Systems">
+        {!isIndependentOpenrootProduct && <section className="sp-explore" aria-label="Explore products by Openroot Systems and Openroot Systems">
           <p className="sp-explore-title">Explore More Products</p>
           <div className="sp-explore-links">
             {exploreLinks.map((link) => (

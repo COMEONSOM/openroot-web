@@ -23,7 +23,7 @@ const sections: Section[] = [
     id: "2",
     title: "Permitted Use",
     content:
-      "You are granted a limited, non-exclusive, non-transferable, and revocable licence to use the Software solely for lawful purposes and strictly in accordance with these Terms and the applicable Licence Agreement executed between you and Flamepost. Your use of the Software must conform to the provisions of the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and all other applicable statutes. You agree not to use the Software in any manner that infringes the rights of any third party, restricts or inhibits any other person's use and enjoyment of the Software, or violates any law in force in India.",
+      "You are granted a limited, non-exclusive, non-transferable, and revocable licence to use the Software solely for lawful purposes and strictly in accordance with these Terms and the applicable Licence Agreement executed between you and Openroot Systems. Your use of the Software must conform to the provisions of the Information Technology Act, 2000, the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, and all other applicable statutes. You agree not to use the Software in any manner that infringes the rights of any third party, restricts or inhibits any other person's use and enjoyment of the Software, or violates any law in force in India.",
   },
 
   {
@@ -33,7 +33,7 @@ const sections: Section[] = [
       "Using the Software for any unlawful, harmful, obscene, fraudulent, or defamatory purpose in violation of the Indian Penal Code, 1860, the Information Technology Act, 2000 (including Sections 66, 66A–66F, 67, 67A, 67B), or any other applicable legislation.",
       "Attempting to gain, or gaining, unauthorised access to any computer system, network, database, or electronic record in contravention of Section 43 and Section 66 of the Information Technology Act, 2000, which prescribes penalties including imprisonment up to three years and/or a fine of up to ₹5,00,000.",
       "Reverse engineering, decompiling, disassembling, or otherwise attempting to derive the source code, algorithms, or structure of the Software, except and solely to the extent permitted by applicable law, including the Copyright Act, 1957.",
-      "Distributing, sublicensing, selling, renting, leasing, or otherwise commercially exploiting the Software without prior written permission from Flamepost, in contravention of the exclusive economic rights conferred under Chapter VI of the Copyright Act, 1957.",
+      "Distributing, sublicensing, selling, renting, leasing, or otherwise commercially exploiting the Software without prior written permission from Openroot Systems, in contravention of the exclusive economic rights conferred under Chapter VI of the Copyright Act, 1957.",
       "Removing, altering, obscuring, or tampering with any proprietary notices, copyright legends, trademarks, or licence labels on or within the Software, which may constitute an offence under Section 65 of the Information Technology Act, 2000.",
       "Transmitting data that contains viruses, worms, Trojan horses, ransomware, or any other malicious or technologically harmful code that may damage the Software, networks, or any computer system, as prohibited under Section 43(c) and Section 66 of the Information Technology Act, 2000.",
       "Using the Software to collect, store, process, or transfer any Sensitive Personal Data or Information (SPDI) of third parties without appropriate consent, in violation of the Information Technology (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011.",
@@ -43,21 +43,21 @@ const sections: Section[] = [
   {
     id: "4",
     title: "Intellectual Property Rights",
-    content: `The Software, its source code, object code, architecture, visual interface, documentation, and all other components thereof constitute original literary works protected under Section 2(o) and Chapter VI of the Copyright Act, 1957, which expressly recognises computer programmes, tables, compilations, and computer databases as literary works. All intellectual property rights in and to the Software, including copyrights, trademarks, trade secrets, patents, and moral rights, are owned by ${BUSINESS_LEGAL_NAME} or its applicable licensors. The Software is offered under the Flamepost product brand. You acknowledge that no title or ownership in any intellectual property is transferred to you under these Terms or any Licence Agreement, and that any unauthorised reproduction, distribution, or adaptation of the Software constitutes infringement attracting civil and criminal liability under Chapter XII of the Copyright Act, 1957.`,
+    content: `The Software, its source code, object code, architecture, visual interface, documentation, and all other components thereof constitute original literary works protected under Section 2(o) and Chapter VI of the Copyright Act, 1957, which expressly recognises computer programmes, tables, compilations, and computer databases as literary works. All intellectual property rights in and to the Software, including copyrights, trademarks, trade secrets, patents, and moral rights, are owned by ${BUSINESS_LEGAL_NAME} or its applicable licensors. The Software is offered under the Openroot Systems product brand. You acknowledge that no title or ownership in any intellectual property is transferred to you under these Terms or any Licence Agreement, and that any unauthorised reproduction, distribution, or adaptation of the Software constitutes infringement attracting civil and criminal liability under Chapter XII of the Copyright Act, 1957.`,
   },
 
   {
     id: "5",
     title: "Updates and Availability",
     content:
-      "Openroot Systems, operating under the Flamepost brand, may, at its sole discretion and from time to time, release updates, patches, enhancements, bug fixes, or new versions of the Software. Such updates may be made available automatically or may require manual installation. Openroot Systems does not guarantee continuous, uninterrupted, or error-free availability of the Software and shall not be liable for any temporary suspension, downtime, or technical failure. Any new features or modifications released as part of an update shall be subject to these Terms unless a separate agreement is provided in writing. Openroot Systems reserves the right to modify, suspend, or discontinue any part of the Software at any time without prior notice, subject to applicable obligations under the Consumer Protection Act, 2019 and the Information Technology Act, 2000.",
+      "Openroot Systems, operating under the Openroot Systems brand, may, at its sole discretion and from time to time, release updates, patches, enhancements, bug fixes, or new versions of the Software. Such updates may be made available automatically or may require manual installation. Openroot Systems does not guarantee continuous, uninterrupted, or error-free availability of the Software and shall not be liable for any temporary suspension, downtime, or technical failure. Any new features or modifications released as part of an update shall be subject to these Terms unless a separate agreement is provided in writing. Openroot Systems reserves the right to modify, suspend, or discontinue any part of the Software at any time without prior notice, subject to applicable obligations under the Consumer Protection Act, 2019 and the Information Technology Act, 2000.",
   },
 
   {
     id: "6",
     title: "Disclaimer of Warranties",
     content:
-      'The Software is provided on an "AS IS" and "AS AVAILABLE" basis, without warranties of any kind, whether express, implied, statutory, or otherwise. To the maximum extent permitted under applicable Indian law, Openroot Systems, operating under the Flamepost brand, expressly disclaims all warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. While Flamepost endeavours to maintain the security and integrity of the Software, it does not warrant that the Software will be free from viruses, malware, or other harmful components. Nothing in this disclaimer shall exclude liability that cannot be excluded or limited under the Consumer Protection Act, 2019 or any other mandatory provision of Indian law.',
+      'The Software is provided on an "AS IS" and "AS AVAILABLE" basis, without warranties of any kind, whether express, implied, statutory, or otherwise. To the maximum extent permitted under applicable Indian law, Openroot Systems, operating under the Openroot Systems brand, expressly disclaims all warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. While Openroot Systems endeavours to maintain the security and integrity of the Software, it does not warrant that the Software will be free from viruses, malware, or other harmful components. Nothing in this disclaimer shall exclude liability that cannot be excluded or limited under the Consumer Protection Act, 2019 or any other mandatory provision of Indian law.',
   },
 
   {
@@ -71,7 +71,7 @@ const sections: Section[] = [
     id: "8",
     title: "Termination",
     content:
-      "Openroot Systems reserves the right, at its sole discretion and without prior notice, to suspend, restrict, or permanently terminate your access to the Software if you breach any provision of these Terms, violate any applicable law including the Information Technology Act, 2000 or the Copyright Act, 1957, engage in any activity that is harmful to the Software, other users, or Flamepost, or upon receipt of a lawful direction from a competent government authority under Sections 69, 69A, or 69B of the Information Technology Act, 2000. Upon termination, all licences granted hereunder shall immediately cease, and you must destroy all copies of the Software in your possession. Termination shall not affect any accrued rights or remedies of Openroot Systems.",
+      "Openroot Systems reserves the right, at its sole discretion and without prior notice, to suspend, restrict, or permanently terminate your access to the Software if you breach any provision of these Terms, violate any applicable law including the Information Technology Act, 2000 or the Copyright Act, 1957, engage in any activity that is harmful to the Software, other users, or Openroot Systems, or upon receipt of a lawful direction from a competent government authority under Sections 69, 69A, or 69B of the Information Technology Act, 2000. Upon termination, all licences granted hereunder shall immediately cease, and you must destroy all copies of the Software in your possession. Termination shall not affect any accrued rights or remedies of Openroot Systems.",
   },
 
   {
@@ -210,7 +210,7 @@ export default function CoevasTerms() {
                 <div className={styles.brand}>
                   <img
                     src="/logo.png"
-                    alt="Flamepost"
+                    alt="Openroot Systems"
                     className={
                       styles.logoImg
                     }
@@ -221,7 +221,7 @@ export default function CoevasTerms() {
                       styles.brandName
                     }
                   >
-                    Flamepost
+                    Openroot Systems
                   </div>
                 </div>
 
@@ -234,7 +234,7 @@ export default function CoevasTerms() {
                   access to and use of the
                   Coevas Panel software
                   platform provided by
-                  Flamepost. By
+                  Openroot Systems. By
                   accessing or using the
                   Software, you agree to be
                   bound by these Terms in
@@ -508,7 +508,7 @@ export default function CoevasTerms() {
               Terms?
 
               <a
-                href="https://flamepost.in"
+                href="https://openrootsystems.in"
                 target="_blank"
                 rel="noreferrer"
                 className={
@@ -516,12 +516,12 @@ export default function CoevasTerms() {
                 }
               >
                 {" "}
-                flamepost.in
+                openrootsystems.in
               </a>
             </div>
 
             <div className={styles.footerSub}>
-              © 2026 Openroot Systems. Flamepost is its product brand. Governed by
+              © 2026 Openroot Systems. Openroot Systems is its product brand. Governed by
               the laws of the Republic of
               India.
             </div>

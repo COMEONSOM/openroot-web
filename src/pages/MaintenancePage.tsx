@@ -19,7 +19,7 @@ const MaintenancePage = () => {
         </p>
 
         <span className="status-text">
-          Updating Flamepost...
+          Updating Openroot Systems...
         </span>
       </div>
     </div>

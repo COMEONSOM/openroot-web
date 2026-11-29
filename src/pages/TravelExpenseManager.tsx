@@ -89,7 +89,7 @@ const translations: Record<Lang, Record<string, string>> = {
     summary_title: "📍 Summary & Balance",
     refresh_btn: "🔄 Refresh Summary",
     delete_btn: "🗑️ Delete History",
-    footer_line1: "© 2026 Openroot Systems. Flamepost is its product brand.",
+    footer_line1: "© 2026 Openroot Systems. Openroot Systems is its product brand.",
     footer_line2: "Smart Travel Expense Manager for everyone 🌍",
     distribute_auto: "Distribute Automatically",
     distribute_manual: "Distribute Manually",
@@ -122,7 +122,7 @@ const translations: Record<Lang, Record<string, string>> = {
     summary_title: "📍 खर्च का सारांश",
     refresh_btn: "🔄 सारांश रीफ्रेश करें",
     delete_btn: "🗑️ इतिहास हटाएँ",
-    footer_line1: "© 2026 Openroot Systems. Flamepost is its product brand.",
+    footer_line1: "© 2026 Openroot Systems. Openroot Systems is its product brand.",
     footer_line2: "यात्रियों के लिए स्मार्ट खर्च प्रबंधन 🌍",
     distribute_auto: "अपने आप बांटें",
     distribute_manual: "मैन्युअल रूप से बांटें",
@@ -155,7 +155,7 @@ const translations: Record<Lang, Record<string, string>> = {
     summary_title: "📍 সারসংক্ষেপ",
     refresh_btn: "🔄 রিফ্রেশ",
     delete_btn: "🗑️ ইতিহাস মুছুন",
-    footer_line1: "© 2026 Openroot Systems. Flamepost is its product brand.",
+    footer_line1: "© 2026 Openroot Systems. Openroot Systems is its product brand.",
     footer_line2: "ভ্রমণকারীদের জন্য স্মার্ট খরচ ম্যানেজার 🌍",
     distribute_auto: "স্বয়ংক্রিয়ভাবে ভাগ করুন",
     distribute_manual: "ম্যানুয়ালি ভাগ করুন",
@@ -861,9 +861,9 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
 // ─────────────────────────────────────────────────────────────────────────────
 
 const TravelExpenseManager: React.FC = () => {
-  const USERS_KEY = "flamepost_travel_expense_users";
-  const EXPENSES_KEY = "flamepost_travel_expense_expenses";
-  const TRIP_KEY = "flamepost_travel_expense_trip";
+  const USERS_KEY = "openrootSystems_travel_expense_users";
+  const EXPENSES_KEY = "openrootSystems_travel_expense_expenses";
+  const TRIP_KEY = "openrootSystems_travel_expense_trip";
   const MAX_EXPENSES = 500;
   const MAX_MEMBERS = 75;
   const ACTION_LOCK_MS = 250;
@@ -1395,8 +1395,8 @@ const TravelExpenseManager: React.FC = () => {
       <header className="tem-header">
         <div className="tem-header-left">
           <img
-            src="/assets/flamepost-white-nobg.png"
-            alt="Flamepost"
+            src="/assets/company-wordmark-white-nobg.png"
+            alt="Openroot Systems"
             className="tem-logo"
             width={130}
             height={30}
@@ -1418,7 +1418,7 @@ const TravelExpenseManager: React.FC = () => {
         <button
           className="tem-btn tem-btn-outline tem-btn-sm"
           onClick={() =>
-            window.open("https://flamepost.in/how-to-use-expense-app", "_blank")
+            window.open("https://openrootsystems.in/how-to-use-expense-app", "_blank")
           }
         >
           {t.how_to_use}

@@ -1,34 +1,34 @@
-# Flamepost
+# Openroot Systems
 
-> Flamepost is a digital product by Openroot Systems, an MSME-registered business in West Bengal, India.
+> Openroot Systems is a digital product by Openroot Systems, an MSME-registered business in West Bengal, India.
 
-Flamepost provides custom software services, learning programs, and digital productivity products. Its public site describes software development for businesses, practical technology and AI education, and tools for students and professionals. Openroot Systems is the registered parent business; Flamepost is its product brand.
+Openroot Systems provides custom software services, learning programs, and digital productivity products. Its public site describes software development for businesses, practical technology and AI education, and tools for students and professionals. Openroot Systems is the registered parent business; Openroot Systems is its product brand.
 
-## About Flamepost
+## About Openroot Systems
 
-Flamepost builds custom applications, portals, and workflow automation for businesses and public organizations. Its learning programs cover practical technology, AI skills, and financial literacy. The site also offers public software tools, including a MAKAUT grade calculator, a travel expense manager, certificate verification, and Coevas Terminal.
+Openroot Systems builds custom applications, portals, and workflow automation for businesses and public organizations. Its learning programs cover practical technology, AI skills, and financial literacy. The site also offers public software tools, including a MAKAUT grade calculator, a travel expense manager, certificate verification, and Coevas Terminal.
 
-Flamepost is a product brand, not a separately registered business entity. Public information about the parent business and its relationship to Flamepost is available on the business profile page.
+Openroot Systems is a product brand, not a separately registered business entity. Public information about the parent business and its relationship to Openroot Systems is available on the business profile page.
 
 ## Important Pages
 
-- [Home](https://flamepost.in/): Overview of Flamepost and its public offerings.
-- [Openroot Systems](https://flamepost.in/flamepost-systems): Registered parent business and business information.
-- [Software hub](https://flamepost.in/softwares): Public software listings.
-- [Software solutions](https://flamepost.in/software-solutions): Custom software services for organizations.
-- [MAKAUT Grade Pro](https://flamepost.in/makaut-grade-pro): Grade and percentage calculator for MAKAUT students.
-- [Travel Expense Manager](https://flamepost.in/travel-expense-manager): Group trip expense tracking tool.
-- [Coevas Terminal](https://flamepost.in/coevas-terminal): Public media utility page.
-- [Flamepost Classes](https://flamepost.in/flamepost-classes): Public learning platform and course information.
-- [Certificate verification](https://flamepost.in/certificate-verification): Public certificate lookup page.
-- [Founder profile](https://flamepost.in/founder): Public profile of the founder.
-- [Privacy policy](https://flamepost.in/privacy-policy): Privacy information for the website.
-- [Terms](https://flamepost.in/terms): Website terms and conditions.
+- [Home](https://openrootsystems.in/): Overview of Openroot Systems and its public offerings.
+- [Openroot Systems](https://openrootsystems.in/openroot-systems): Registered parent business and business information.
+- [Software hub](https://openrootsystems.in/softwares): Public software listings.
+- [Software solutions](https://openrootsystems.in/software-solutions): Custom software services for organizations.
+- [MAKAUT Grade Pro](https://openrootsystems.in/makaut-grade-pro): Grade and percentage calculator for MAKAUT students.
+- [Travel Expense Manager](https://openrootsystems.in/travel-expense-manager): Group trip expense tracking tool.
+- [Coevas Terminal](https://openrootsystems.in/coevas-terminal): Public media utility page.
+- [Openroot Training](https://openrootsystems.in/openroot-training): Public learning platform and course information.
+- [Certificate verification](https://openrootsystems.in/certificate-verification): Public certificate lookup page.
+- [Founder profile](https://openrootsystems.in/founder): Public profile of the founder.
+- [Privacy policy](https://openrootsystems.in/privacy-policy): Privacy information for the website.
+- [Terms](https://openrootsystems.in/terms): Website terms and conditions.
 
 ## Brand and Business Identity
 
-Flamepost is a product of Openroot Systems. Openroot Systems is the parent business, and Flamepost is the product brand presented at this domain. Use the linked business profile and legal pages for current official details.
+Openroot Systems is a product of Openroot Systems. Openroot Systems is the parent business, and Openroot Systems is the product brand presented at this domain. Use the linked business profile and legal pages for current official details.
 
 ## Discovery
 
-Flamepost does not currently publish an MCP server, A2A agent, callable AI API, or other agentic resource in the Agentic Resource Discovery catalog. The site's discovery manifest is available at [ARD manifest](https://flamepost.in/.well-known/ard.json).
+Openroot Systems does not currently publish an MCP server, A2A agent, callable AI API, or other agentic resource in the Agentic Resource Discovery catalog. The site's discovery manifest is available at [ARD manifest](https://openrootsystems.in/.well-known/ard.json).
