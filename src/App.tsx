@@ -234,7 +234,6 @@ function AppContent() {
           <Route path="/openroot-classes/*" element={<LegacyPathRedirect from="/openroot-classes" to="/openroot-training" />} />
           <Route path="/softwares/openroot-training" element={<Navigate to="/openroot-training" replace />} />
           <Route path="/softwares/openroot-classes" element={<Navigate to="/openroot-training" replace />} />
-          <Route path="/openroot-systems" element={<Navigate to="/openroot-systems" replace />} />
 
           {/* Auth */}
           <Route path="/userlogin" element={<UserLoginRoute />} />

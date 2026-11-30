@@ -337,7 +337,7 @@ export default function Navbar() {
   const isCompactMode =
     viewportWidth > 0 && viewportWidth < 1400;
 
-  // SaaS is a special navigation entry, not a softwareList record.
+  // Openroot Services is a special navigation entry, not a softwareList record.
   // Filtering it here also prevents duplicates if it was accidentally added
   // to softwareList while maintaining the requested visual position below.
   const visibleSoftwares = softwareList.filter(
@@ -462,7 +462,7 @@ export default function Navbar() {
                 {app.slug === "openroot-training" && (
                   <SoftwareButton
                     slug={SOFTWARE_AS_A_SERVICE_SLUG}
-                    name="Software as a Service"
+                    name="Openroot Services"
                     onClick={goToSoftwareAsAService}
                     onMouseMove={handleMouseMove}
                   />

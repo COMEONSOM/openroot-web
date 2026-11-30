@@ -122,7 +122,6 @@ const heroChips = [
 
 const heroFacts: Array<[string, string]> = [
   ["Registered Business", BUSINESS_LEGAL_NAME],
-  ["Primary Brand", PRODUCT_BRAND_NAME],
   ["Official Domain", "openrootsystems.in"],
   ["Founder", "Somnath Banerjee"],
   ["Region", "West Bengal, India"],
@@ -130,7 +129,6 @@ const heroFacts: Array<[string, string]> = [
 
 const registrationRows = [
   ["Registered Entity", BUSINESS_LEGAL_NAME],
-  ["Primary Brand", PRODUCT_BRAND_NAME],
   ["Divisions", "Openroot Training and Openroot Services"],
   ["UDYAM Registration Number", UDYAM_REGISTRATION_NUMBER],
   ["Registration Type", "MSME – Micro, Small and Medium Enterprise"],
@@ -187,7 +185,7 @@ export default function OpenrootSystems() {
   return (
     <>
       <Helmet>
-        <title>Openroot Systems | Official Website</title>
+        <title>Openroot Systems</title>
         <meta
           name="description"
           content="Openroot Systems is an MSME-registered business in West Bengal, operating Openroot Training, Openroot Services and independent products."
@@ -248,10 +246,6 @@ export default function OpenrootSystems() {
 
               <dl className="os-rows">
                 <div className="os-row">
-                  <dt>Primary Brand</dt>
-                  <dd>Openroot Systems</dd>
-                </div>
-                <div className="os-row">
                   <dt>Founder</dt>
                   <dd>
                     <Link to="/founder" className="os-link">
@@ -292,7 +286,7 @@ export default function OpenrootSystems() {
 
             <p className="os-text">
               These details identify Openroot Systems as the registered
-              business and primary corporate brand.
+              entity under Government of India.
             </p>
 
             <table className="os-table">

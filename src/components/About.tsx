@@ -149,7 +149,7 @@ export default function About(): React.JSX.Element {
         </div>
       </section>
 
-      {/* SOFTWARE AS A SERVICE */}
+      {/* OPENROOT SERVICES */}
       <section
         id="software-solutions"
         className="openrootSystems-about__section"
@@ -164,7 +164,7 @@ export default function About(): React.JSX.Element {
 
           <div className="openrootSystems-about__feature">
             <span className="openrootSystems-about__label openrootSystems-about__label--on-color">
-              Why software as a service
+              Openroot Services
             </span>
             <h3 className="openrootSystems-about__h3">
               Practical systems with long-term value.
