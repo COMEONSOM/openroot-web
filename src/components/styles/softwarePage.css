@@ -1282,3 +1282,32 @@
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* Direct-install actions precede their account-gated launch actions. */
+.sp-launch-access {
+  display: contents;
+}
+
+.sp-hero-actions--with-direct-download {
+  align-items: center;
+  gap: 1rem;
+}
+
+.sp-hero-actions--with-direct-download .sp-launch-access {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sp-download-btn {
+  /* Reuse the Travel Expense Manager mint accent. */
+  background-color: var(--tem-mint, #35d3a1);
+  border-color: var(--tem-mint, #35d3a1);
+  color: var(--tem-ink, #101319);
+}
+
+.sp-download-btn .sp-launch-btn-icon {
+  background-color: var(--tem-ink, #101319);
+  color: var(--tem-white, #ffffff);
+}

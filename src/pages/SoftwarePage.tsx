@@ -43,6 +43,11 @@ const INTERNAL_ROUTES: Record<string, string> = {
   "gdrive-web-extension":   "/gdrive-web-extension",
 };
 
+const TRAVEL_EXPENSE_MANAGER_ANDROID_APK_URL =
+  "https://github.com/COMEONSOM/secret-by-openroot-systems/releases/download/v1.0.0/Secret-v1.0.0.apk";
+const GDRIVE_EXTENSION_URL =
+  "https://chromewebstore.google.com/detail/openroot-gdrive-automatio/pndbnlfhpjinfneglecnpgijhcaffdng";
+
 // ── SEO keyword map ───────────────────────────────────────────
 const TOOL_KEYWORDS: Record<string, string> = {
   "newsletter":
@@ -192,6 +197,8 @@ export default function SoftwarePage() {
 
   const isNiorAi = tool.slug === "nior-ai";
   const isGDriveSystem = tool.slug === "gdrive-web-extension";
+  const isTravelExpenseManager = tool.slug === "travel-expense-manager";
+  const hasDirectDownload = isTravelExpenseManager || isGDriveSystem;
   const isIndependentOpenrootProduct = isNiorAi || isGDriveSystem;
   const pageUrl  = isNiorAi ? tool.url : `https://openrootsystems.in/softwares/${tool.slug}`;
   const pageBrand = isNiorAi
@@ -371,20 +378,59 @@ export default function SoftwarePage() {
           <p className="sp-hero-desc">
             <mark className="sp-hero-mark">{tool.description}</mark>
           </p>
-          <div className="sp-hero-actions">
-            <button
-              className="sp-launch-btn ot-active-scale ot-focus-brand"
-              onClick={launch}
-              type="button"
-            >
-              <span className="sp-launch-btn-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3" />
-                </svg>
-              </span>
-              Launch Software
-            </button>
-            <p className="sp-launch-note">Login required · Secure access</p>
+          <div
+            className={`sp-hero-actions${hasDirectDownload ? " sp-hero-actions--with-direct-download" : ""}`}
+          >
+            {isTravelExpenseManager && (
+              <a
+                className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
+                href={TRAVEL_EXPENSE_MANAGER_ANDROID_APK_URL}
+                download
+                aria-label="Download Travel Expense Manager for Android"
+              >
+                <span className="sp-launch-btn-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                </span>
+                Download for Android
+              </a>
+            )}
+            {isGDriveSystem && (
+              <a
+                className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
+                href={GDRIVE_EXTENSION_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the Openroot G Drive Automation System in the Chrome Web Store"
+              >
+                <span className="sp-launch-btn-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 21h14" />
+                  </svg>
+                </span>
+                Direct Download
+              </a>
+            )}
+            <div className="sp-launch-access">
+              <button
+                className="sp-launch-btn ot-active-scale ot-focus-brand"
+                onClick={launch}
+                type="button"
+              >
+                <span className="sp-launch-btn-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                  </svg>
+                </span>
+                Launch Software
+              </button>
+              <p className="sp-launch-note">Login required · Secure access</p>
+            </div>
           </div>
         </div>
         {hasVideo && videoSrc && showDesktopVideo && (
