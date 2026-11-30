@@ -274,7 +274,7 @@ export default function SoftwarePage() {
   //
   // Admin login does not write to Firebase auth, so checking only
   // `user` would always block admins (the original bug).
-  const launch = () => {
+  const hasToolAccess = (): boolean => {
     try {
       // Read admin session synchronously — no async needed
       const adminData = readAdminSession();
@@ -283,25 +283,34 @@ export default function SoftwarePage() {
       // Firebase still resolving AND no admin present → wait
       if (user === undefined && !isAdmin) {
         alert("Please wait a moment while we finish checking your login status.");
-        return;
+        return false;
       }
 
       // Neither Firebase user nor admin → prompt login
       if (!user && !isAdmin) {
         alert("Please log in first to access this tool.");
-        return;
+        return false;
       }
 
       // Internal React Router navigation (most tools)
+      return true;
+    } catch (err) {
+      console.error("Tool access check failed:", err);
+      return false;
+    }
+  };
+
+  const launch = () => {
+    try {
+      if (!hasToolAccess()) return;
+
       if (INTERNAL_ROUTES[tool.slug]) {
         navigate(INTERNAL_ROUTES[tool.slug]);
         return;
       }
 
-      // External URL fallback (e.g. nior-ai or future external tools)
-      // Use admin UID placeholder if no Firebase user
-      const uid       = user?.uid ?? "admin";
-      const finalURL  = new URL(tool.url);
+      const uid = user?.uid ?? "admin";
+      const finalURL = new URL(tool.url);
       if (!finalURL.searchParams.has("uid")) {
         finalURL.searchParams.set("uid", uid);
       }
@@ -309,6 +318,17 @@ export default function SoftwarePage() {
     } catch (err) {
       console.error("Tool launch failed:", err);
     }
+  };
+
+  const openDirectDownload = (url: string, openInNewTab = false) => {
+    if (!hasToolAccess()) return;
+
+    if (openInNewTab) {
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    window.location.assign(url);
   };
 
   const exploreLinks = [
@@ -382,10 +402,10 @@ export default function SoftwarePage() {
             className={`sp-hero-actions${hasDirectDownload ? " sp-hero-actions--with-direct-download" : ""}`}
           >
             {isTravelExpenseManager && (
-              <a
+              <button
                 className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
-                href={TRAVEL_EXPENSE_MANAGER_ANDROID_APK_URL}
-                download
+                onClick={() => openDirectDownload(TRAVEL_EXPENSE_MANAGER_ANDROID_APK_URL)}
+                type="button"
                 aria-label="Download Travel Expense Manager for Android"
               >
                 <span className="sp-launch-btn-icon" aria-hidden="true">
@@ -396,14 +416,13 @@ export default function SoftwarePage() {
                   </svg>
                 </span>
                 Download for Android
-              </a>
+              </button>
             )}
             {isGDriveSystem && (
-              <a
+              <button
                 className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
-                href={GDRIVE_EXTENSION_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={() => openDirectDownload(GDRIVE_EXTENSION_URL, true)}
+                type="button"
                 aria-label="Open the Openroot G Drive Automation System in the Chrome Web Store"
               >
                 <span className="sp-launch-btn-icon" aria-hidden="true">
@@ -414,7 +433,7 @@ export default function SoftwarePage() {
                   </svg>
                 </span>
                 Direct Download
-              </a>
+              </button>
             )}
             <div className="sp-launch-access">
               <button
