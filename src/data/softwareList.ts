@@ -57,7 +57,7 @@ export const softwareList: Software[] = [
   },
 
   {
-    name: "YT Video Downloader",
+    name: "Media Downloader",
     shortName: "Coevas",
     slug: "coevas-terminal",
     url: "/coevas-terminal",
@@ -69,7 +69,7 @@ export const softwareList: Software[] = [
   },
 
   {
-    name: "Makaut GradeCalculator",
+    name: "Makaut Grade Pro",
     shortName: "makaut",
     slug: "makaut-grade-pro",
     url: "/makaut-grade-pro",
@@ -81,8 +81,8 @@ export const softwareList: Software[] = [
   },
 
   {
-  name: "Openroot G Drive Automation System",
-  shortName: "Openroot G Drive Automation",
+  name: "Google Drive Automation",
+  shortName: "Google Drive Automation",
   slug: "gdrive-web-extension",
   url: "/gdrive-web-extension",
   video: `${CLOUD}/compressed_gdriveautomation_cbsmjs.mp4`,

@@ -712,7 +712,7 @@ const NewsLetter: React.FC = () => {
       </main>
 
       <footer className="openrootSystems-news__footer" role="contentinfo">
-        <p>&copy; 2026 Openroot Systems. Openroot Systems is its product brand.</p>
+        <p>&copy; 2026 Openroot Systems. All rights reserved.</p>
         <p>Made for students and job seekers.</p>
         <p className="openrootSystems-news__version" aria-hidden="true">Version 2026.2</p>
       </footer>

@@ -1213,7 +1213,7 @@ const Makaut: React.FC = () => {
 
       {/* ════════════════════ FOOTER ════════════════════ */}
       <footer className="site-footer">
-        <p>© 2026 Openroot Systems. Openroot Systems is its product brand.</p>
+        <p>© 2026 Openroot Systems. All rights reserved.</p>
         <p>Built for MAKAUT students.</p>
       </footer>
     </div>

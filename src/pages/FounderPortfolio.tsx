@@ -24,7 +24,7 @@ const PROFILE = {
   location: "Kolkata, West Bengal, India",
   linkedin: "https://www.linkedin.com/in/comeonsom",
   website: "https://openrootsystems.in",
-  portrait: "/assets/founder-openrootSystems.avif",
+  portrait: "/assets/founder-openroot-systems.avif",
 };
 
 const NAV_LINKS: Array<{ id: string; label: string }> = [
@@ -46,7 +46,7 @@ const EDUCATION: Entry[] = [
     year: "2026",
     span: "Jul to 2028",
     tone: "blue",
-    title: "MBA, Finance & Operations",
+    title: "MBA, Finance & Systems",
     org: "University of Calcutta",
     text: "Pursuing postgraduate management education with a focus on finance, operations and business strategy.",
     tag: "In progress",
@@ -744,7 +744,7 @@ function FounderPortfolioContent(): React.JSX.Element {
               <div className="photo-stack" data-zoom>
                 <div className="photo">
                   {imgFailed ? (
-                    <span aria-hidden="true">SB</span>
+                    <span aria-hidden="true">#comeonsom</span>
                   ) : (
                     <img
                       src={PROFILE.portrait}
@@ -768,7 +768,7 @@ function FounderPortfolioContent(): React.JSX.Element {
               <div className="now-card c-blue" data-zoom>
                 <div>
                   <small>From July 2026</small>
-                  <h2>MBA, Finance &amp; Operations</h2>
+                  <h2>MBA, Finance &amp; Systems</h2>
                   <p>University of Calcutta, Batch (2026-2028).</p>
                 </div>
               </div>

@@ -408,7 +408,7 @@ const CoevasTerminal: React.FC = () => {
 
         <footer className={styles.footer}>
           <p className={styles.footerText}>
-            © 2026 Openroot Systems. Openroot Systems is its product brand.
+            © 2026 Openroot Systems. All rights reserved.
             &nbsp;·&nbsp;
             <Link to="/License" className={styles.footerLink}>
               License

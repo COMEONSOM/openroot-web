@@ -50,9 +50,8 @@ const HeaderNavbar = (): React.JSX.Element => {
       <div className="topbar">
         <div className="company-info">
           <BrandMark kind="symbol" surface="dark" className="training-brand-symbol" />
-          <span className="company-wordmark">Openroot Training</span>
-          <span id="classes" className="brand-tag">
-            #classes
+          <span id="training" className="brand-tag">
+            #Training
           </span>
         </div>
 

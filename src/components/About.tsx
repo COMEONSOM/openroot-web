@@ -113,10 +113,6 @@ export default function About(): React.JSX.Element {
               students, working professionals and business owners become
               confident in using <strong>technology, AI and finance</strong>.
             </p>
-            <p className="openrootSystems-about__text">
-              Openroot Systems is an independent digital product brand owned and
-              operated by Openroot Systems, an MSME-registered business.
-            </p>
 
             <ul className="openrootSystems-about__chips" aria-label="Openroot Systems focus areas">
               {FOCUS_AREAS.map((item) => (
@@ -237,8 +233,8 @@ export default function About(): React.JSX.Element {
 
               <ul className="openrootSystems-about__chips">
                 <Chip accent="yellow">Students</Chip>
-                <Chip accent="mint">Beginners</Chip>
-                <Chip accent="coral">MSMEs</Chip>
+                <Chip accent="mint">Working Professionals</Chip>
+                <Chip accent="coral">Small Business Owners</Chip>
               </ul>
             </div>
 
@@ -309,11 +305,9 @@ export default function About(): React.JSX.Element {
               <p>
                 Our goal is simple: make technology approachable, affordable and
                 genuinely helpful for people and small businesses.
-              </p>
-              <p>
-                Our mission is to{" "}
+                Our aim is to{" "}
                 <strong>
-                  open new roots of innovation, opportunity and digital
+                  channelize new roots of innovation, opportunity and digital
                   independence
                 </strong>{" "}
                 for people and small businesses.
