@@ -11,7 +11,6 @@ import {
   PARENT_BUSINESS_NAME,
   PRODUCT_BRAND_NAME,
 } from "../config/brandConfig";
-import { BRAND_ASSETS } from "../config/brandAssets";
 
 /* ------------------------------------------------------------------ */
 /* 1. Public data contracts (unchanged)                                */
@@ -87,6 +86,7 @@ const CELL_PAD = { top: 2.6, right: 2.2, bottom: 2.6, left: 2.2 };
 const FONT_FILE_REGULAR = "/fonts/Inter-Regular.ttf";
 const FONT_FILE_BOLD = "/fonts/Inter-Bold.ttf";
 const CUSTOM_FONT = "Inter";
+const COMPANY_ICON_PATH = "/assets/company-icon.png";
 
 /* ------------------------------------------------------------------ */
 /* 3. Resources (fonts, logo, optional canvas for non-Latin text)      */
@@ -161,9 +161,8 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 
 async function fetchLogo(): Promise<LogoResource | null> {
   try {
-    // Expense exports have a fixed white page background, so never inherit
-    // the browser theme's white-on-dark logo.
-    const res = await fetch(`${window.location.origin}${BRAND_ASSETS.wordmark.dark}`);
+    // The receipt always uses the official company icon on its white background.
+    const res = await fetch(`${window.location.origin}${COMPANY_ICON_PATH}`);
     if (!res.ok) return null;
     const blob = await res.blob();
     const format =
@@ -713,8 +712,9 @@ function drawFirstPageHeader(c: Ctx, receiptNo: string, dateStr: string): number
   const top = FIRST_PAGE_TOP;
   drawLogo(c, MARGIN_X, top, 13);
   const textX = c.resources.logo ? MARGIN_X + 16.5 : MARGIN_X;
-  drawLine(c, PRODUCT_BRAND_NAME, textX, top + 0.4, 17, true, INK, "left");
-  drawLine(c, "Travel Expense Manager", textX, top + 8.4, 8.2, false, MUTED, "left");
+  // The 13 mm icon is centred against the complete two-line text block.
+  drawLine(c, PRODUCT_BRAND_NAME, textX, top + 1.25, 17, true, INK, "left");
+  drawLine(c, "Travel Expense Manager", textX, top + 9.25, 8.2, false, MUTED, "left");
   drawCaps(c, "EXPENSE RECEIPT", MARGIN_X + CONTENT_W, top + 2.2, 11, INK, 1.1, "right");
 
   const ruleY = top + 17;
@@ -757,7 +757,7 @@ function drawInfoColumns(c: Ctx, y: number, members: string[], tripName: string)
   const bodyY = y + 7;
 
   const e1 = drawStack(c, colX(0), bodyY, colW, [
-    { text: `${PRODUCT_BRAND_NAME} by ${PARENT_BUSINESS_NAME}`, bold: true, size: 8.8, color: INK, gapAfter: 0.8 },
+    { text: PRODUCT_BRAND_NAME, bold: true, size: 8.8, color: INK, gapAfter: 0.8 },
     { text: "Travel Expense Manager", size: 8.2 },
     { text: "Kolkata, India", size: 8.2 },
   ]);
@@ -815,7 +815,7 @@ function drawRunningHeaders(c: Ctx, tripName: string, receiptNo: string): void {
     c.doc.line(MARGIN_X, fy, MARGIN_X + CONTENT_W, fy);
     drawLine(
       c,
-      `${PRODUCT_BRAND_NAME} Travel Expense Manager  ·  ${PARENT_BUSINESS_NAME}  ·  Computer-generated, no signature required`,
+      `Travel Expense Manager  ·  ${PARENT_BUSINESS_NAME}  ·  Computer-generated, no signature required`,
       MARGIN_X,
       fy + 3,
       6.8,
@@ -890,7 +890,7 @@ export async function buildExpensePdf(
     title: "Expense Receipt",
     subject: "Travel expense settlement",
     author: PARENT_BUSINESS_NAME,
-    creator: `${PRODUCT_BRAND_NAME} Travel Expense Manager`,
+    creator: `Travel Expense Manager`,
   });
 
   const now = options.now ?? new Date();

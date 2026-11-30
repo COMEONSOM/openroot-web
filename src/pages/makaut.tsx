@@ -779,7 +779,7 @@ const Makaut: React.FC = () => {
       <header className="site-header" role="banner">
         <div className="brand-block">
           <img
-            src="./assets-makaut/openrootSystems-white-nobg.png"
+            src="./assets-makaut/company-wordmark-white-nobg.png"
             alt="Openroot Systems logo"
             className="brand-logo"
             height={36}

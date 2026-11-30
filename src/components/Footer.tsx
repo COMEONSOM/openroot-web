@@ -11,7 +11,7 @@ const ADMIN_SESSION_SYNC_EVENT = "openroot-systems-admin-session-sync";
 // ─── Student database URL ─────────────────────────────────────
 const STUDENT_DATABASE_URL =
   import.meta.env.VITE_STUDENT_DATABASE_URL ??
-  "https://comeonsom.github.io/openrootSystems-student-database/";
+  "https://comeonsom.github.io/openroot-student-database/";
 
 // ─── Types ────────────────────────────────────────────────────
 
