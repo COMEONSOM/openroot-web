@@ -77,3 +77,6 @@ desktop.ini
 .stylelintcache
 *.zip
 *.tar.gz
+
+# ── Private Local Technical Manual ───────────────────────
+document.md
