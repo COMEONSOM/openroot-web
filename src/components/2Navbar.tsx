@@ -22,7 +22,7 @@ import React from "react";
 
 const ALLOWED_SLUGS = new Set([
   "travel-expense-manager",
-  "nior-ai",
+  "oblique-ai",
   "newsletter",
   "openroot-training",
   "coevas-terminal",
@@ -47,7 +47,7 @@ function safeJsonLd(obj: unknown): string {
 // ─────────────────────────────────────────────────────────────
 
 const Icons = {
-  NiorAI: (
+  ObliqueAI: (
     <svg
       width="22"
       height="22"
@@ -71,7 +71,7 @@ const Icons = {
     </svg>
   ),
 
-  Classes: (
+  Training: (
     <svg
       width="20"
       height="20"
@@ -204,9 +204,9 @@ const Icons = {
 
 const iconMap: Record<string, React.ReactNode> = {
   "travel-expense-manager": Icons.travelExpense,
-  "nior-ai": Icons.NiorAI,
+  "oblique-ai": Icons.ObliqueAI,
   "newsletter": Icons.NewsLetter,
-  "openroot-training": Icons.Classes,
+  "openroot-training": Icons.Training,
   "coevas-terminal": Icons.Coevas,
   "makaut-grade-pro": Icons.makaut,
   "gdrive-web-extension": Icons.gdrive,
@@ -218,7 +218,7 @@ const iconMap: Record<string, React.ReactNode> = {
 // ─────────────────────────────────────────────────────────────
 
 const SITELINK_PAGES = [
-  { name: "Nior AI by Openroot Systems", url: "https://openrootsystems.in/softwares/nior-ai" },
+  { name: "Oblique AI by Openroot Systems", url: "https://openrootsystems.in/softwares/oblique-ai" },
   { name: "Newsletter", url: "https://openrootsystems.in/softwares/newsletter" },
   { name: "MAKAUT Grade Calculator", url: "https://openrootsystems.in/softwares/makaut-grade-pro" },
   { name: "Travel Expense Manager", url: "https://openrootsystems.in/softwares/travel-expense-manager" },

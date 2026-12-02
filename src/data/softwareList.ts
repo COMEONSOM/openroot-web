@@ -33,14 +33,14 @@ export const softwareList: Software[] = [
   },
 
   {
-    name: "Nior AI",
-    shortName: "Nior AI",
-    slug: "nior-ai",
+    name: "Oblique AI",
+    shortName: "Oblique AI",
+    slug: "oblique-ai",
     url: "https://openroot-time-ai-module.web.app/",
-    video: `${CLOUD}/nior-ai-demo_higyoa.mp4`,
-    description: "Nior AI is an independent financial assistant product by Openroot Systems for calculations, investment insights and decision support.",
-    seoTitle: "Nior AI by Openroot Systems – Financial AI Assistant",
-    seoDescription: "Nior AI by Openroot Systems supports financial calculations, investment insights and AI-guided decision-making.",
+    video: `${CLOUD}/oblique-ai-demo_higyoa.mp4`,
+    description: "Oblique AI is an independent financial assistant product by Openroot Systems for calculations, investment insights and decision support.",
+    seoTitle: "Oblique AI by Openroot Systems – Financial AI Assistant",
+    seoDescription: "Oblique AI by Openroot Systems supports financial calculations, investment insights and AI-guided decision-making.",
     category: "AI Tool",
   },
 

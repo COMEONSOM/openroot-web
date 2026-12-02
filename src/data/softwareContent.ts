@@ -57,17 +57,17 @@ Our approach is simple, practical, and result-oriented. Whether you are a studen
 Your growth is our mission.`
   },
 
-  "nior-ai": {
+  "oblique-ai": {
     features: [
       "Midas Engine for gold jewellery price calculations",
-      "InvestIQ Engine for stock average price analysis",
-      "MoneyGrow Engine for investment growth projections",
+      "Trade Engine for stock average price analysis",
+      "Wealth Engine for investment growth projections",
       "Debt Decoder Engine for EMI and loan analysis",
       "Conversational AI interface for guided calculations",
       "Lightweight AI optimized for financial tasks"
     ],
 
-    purpose: `Nior AI by Openroot Systems focuses on solving practical financial problems through specialized analytical engines rather than generic artificial intelligence models.
+    purpose: `Oblique AI by Openroot Systems focuses on solving practical financial problems through specialized analytical engines rather than generic artificial intelligence models.
 
 By combining financial calculators with an AI-guided workflow, the system helps users understand investments, pricing, loans, and financial planning in a clear and structured way.`
   },
