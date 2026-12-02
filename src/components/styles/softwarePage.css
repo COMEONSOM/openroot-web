@@ -1311,3 +1311,14 @@
   background-color: var(--tem-ink, #101319);
   color: var(--tem-white, #ffffff);
 }
+
+.sp-direct-download {
+  display: contents;
+}
+
+.sp-download-status {
+  flex-basis: 100%;
+  margin: -0.4rem 0 0;
+  color: var(--ot-ink-muted, #64748b);
+  font-size: 0.78rem;
+}

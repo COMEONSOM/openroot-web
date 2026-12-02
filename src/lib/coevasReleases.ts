@@ -1,0 +1,83 @@
+const COEVAS_RELEASES_API =
+  "https://api.github.com/repos/COMEONSOM/openroot-web/releases?per_page=100";
+
+interface GitHubReleaseAsset {
+  name: string;
+  browser_download_url: string;
+  content_type: string;
+}
+
+interface GitHubRelease {
+  tag_name: string;
+  published_at: string | null;
+  created_at: string;
+  draft: boolean;
+  prerelease: boolean;
+  assets: GitHubReleaseAsset[];
+}
+
+export interface CoevasRelease {
+  version: string;
+  date: string;
+  downloadLink: string | null;
+}
+
+function versionParts(version: string): number[] {
+  return version.replace(/^v/i, "").split(".").map((part) => Number.parseInt(part, 10) || 0);
+}
+
+export function compareCoevasVersions(a: string, b: string): number {
+  const left = versionParts(a);
+  const right = versionParts(b);
+
+  for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+    const difference = (right[index] ?? 0) - (left[index] ?? 0);
+    if (difference !== 0) return difference;
+  }
+
+  return 0;
+}
+
+function isWindowsInstaller(asset: GitHubReleaseAsset): boolean {
+  try {
+    const url = new URL(asset.browser_download_url);
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "github.com" &&
+      /\.exe$/i.test(asset.name) &&
+      /\.exe$/i.test(url.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchCoevasReleases(signal?: AbortSignal): Promise<CoevasRelease[]> {
+  const response = await fetch(COEVAS_RELEASES_API, {
+    signal,
+    headers: { Accept: "application/vnd.github+json" },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Unable to load releases (HTTP ${response.status}).`);
+  }
+
+  const data: unknown = await response.json();
+  if (!Array.isArray(data)) {
+    throw new Error("Invalid release data received.");
+  }
+
+  return (data as GitHubRelease[])
+    .filter((release) => !release.draft && !release.prerelease && Boolean(release.tag_name))
+    .map((release) => {
+      const installer = release.assets?.find(isWindowsInstaller);
+      const publishedAt = release.published_at ?? release.created_at;
+
+      return {
+        version: release.tag_name.replace(/^v/i, ""),
+        date: publishedAt.slice(0, 10),
+        downloadLink: installer?.browser_download_url ?? null,
+      };
+    })
+    .sort((a, b) => compareCoevasVersions(a.version, b.version));
+}

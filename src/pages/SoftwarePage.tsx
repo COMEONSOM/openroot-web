@@ -7,6 +7,7 @@ import { Helmet } from "react-helmet-async";
 import { SoftwareContent } from "../types/software";
 import { auth } from "../lib/firebase";
 import { PARENT_BUSINESS_ID } from "../config/brandConfig";
+import { fetchCoevasReleases, type CoevasRelease } from "../lib/coevasReleases";
 import "../components/styles/softwarePage.css";
 
 // ── Admin session reader ───────────────────────────────────────
@@ -158,11 +159,35 @@ export default function SoftwarePage() {
   const tool      = softwareList.find((t) => t.slug === slug);
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [coevasReleases, setCoevasReleases] = useState<CoevasRelease[]>([]);
+  const [coevasReleaseError, setCoevasReleaseError] = useState<string | null>(null);
+  const [isLoadingCoevasReleases, setIsLoadingCoevasReleases] = useState(false);
 
   // Firebase user — undefined while resolving, null when not logged in
   const [user, setUser] = useState<User | null | undefined>(undefined);
 
   const showDesktopVideo = useMediaQuery("(min-width: 861px)");
+
+  useEffect(() => {
+    if (slug !== "coevas-terminal") return;
+
+    const controller = new AbortController();
+    setIsLoadingCoevasReleases(true);
+    setCoevasReleaseError(null);
+    setCoevasReleases([]);
+
+    fetchCoevasReleases(controller.signal)
+      .then(setCoevasReleases)
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setCoevasReleaseError("The latest Windows download is unavailable right now.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoadingCoevasReleases(false);
+      });
+
+    return () => controller.abort();
+  }, [slug]);
   const toggleFAQ = useCallback((i: number) => setActiveIndex((prev) => (prev === i ? null : i)), []);
 
   useEffect(() => {
@@ -196,9 +221,12 @@ export default function SoftwarePage() {
     text.split("\n\n").map((p, i) => <p key={i} className="sp-para">{p}</p>);
 
   const isNiorAi = tool.slug === "nior-ai";
+  const isCoevasTerminal = tool.slug === "coevas-terminal";
   const isGDriveSystem = tool.slug === "gdrive-web-extension";
   const isTravelExpenseManager = tool.slug === "travel-expense-manager";
-  const hasDirectDownload = isTravelExpenseManager || isGDriveSystem;
+  const hasDirectDownload = isTravelExpenseManager || isGDriveSystem || isCoevasTerminal;
+  const latestCoevasRelease = isCoevasTerminal ? coevasReleases[0] : null;
+  const canDownloadLatestCoevas = Boolean(latestCoevasRelease?.downloadLink);
   const isIndependentOpenrootProduct = isNiorAi || isGDriveSystem;
   const pageUrl  = isNiorAi ? tool.url : `https://openrootsystems.in/softwares/${tool.slug}`;
   const pageBrand = isNiorAi
@@ -434,6 +462,38 @@ export default function SoftwarePage() {
                 </span>
                 Direct Download
               </button>
+            )}
+            {isCoevasTerminal && (
+              <div className="sp-direct-download">
+                <button
+                  className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
+                  onClick={() => {
+                    if (latestCoevasRelease?.downloadLink) {
+                      openDirectDownload(latestCoevasRelease.downloadLink);
+                    }
+                  }}
+                  type="button"
+                  disabled={isLoadingCoevasReleases || !canDownloadLatestCoevas}
+                  aria-label="Download the latest Media Downloader for Windows"
+                  aria-describedby={!canDownloadLatestCoevas ? "coevas-download-status" : undefined}
+                >
+                  <span className="sp-launch-btn-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                  Download for Windows
+                </button>
+                {!canDownloadLatestCoevas && (
+                  <p id="coevas-download-status" className="sp-download-status" role="status">
+                    {isLoadingCoevasReleases
+                      ? "Checking the latest Windows release…"
+                      : coevasReleaseError ?? "No Windows installer is available for the latest release."}
+                  </p>
+                )}
+              </div>
             )}
             <div className="sp-launch-access">
               <button

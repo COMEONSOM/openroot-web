@@ -37,7 +37,7 @@ export const softwareList: Software[] = [
     shortName: "Oblique AI",
     slug: "oblique-ai",
     url: "https://openroot-time-ai-module.web.app/",
-    video: `${CLOUD}/oblique-ai-demo_higyoa.mp4`,
+    video: `${CLOUD}/nior-ai-demo_higyoa.mp4`,
     description: "Oblique AI is an independent financial assistant product by Openroot Systems for calculations, investment insights and decision support.",
     seoTitle: "Oblique AI by Openroot Systems – Financial AI Assistant",
     seoDescription: "Oblique AI by Openroot Systems supports financial calculations, investment insights and AI-guided decision-making.",

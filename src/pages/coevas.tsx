@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from '../components/styles/coevas.module.css';
+import { fetchCoevasReleases, type CoevasRelease } from '../lib/coevasReleases';
 
 interface Release {
   version: string;
@@ -173,10 +174,30 @@ const FeatureList: React.FC<{ features?: string[] }> = ({ features }) => {
 
 const CoevasTerminal: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabName>('releases');
+  const [liveReleases, setLiveReleases] = useState<CoevasRelease[] | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetchCoevasReleases(controller.signal)
+      .then(setLiveReleases)
+      .catch((error: unknown) => {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) {
+          console.error('Unable to load Coevas releases:', error);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
 
   const sortedReleases = useMemo(
-    () => [...releases].sort((a, b) => compareVersions(a.version, b.version)),
-    [],
+    () => (liveReleases ?? releases)
+      .map((release) => ({
+        ...release,
+        features: releases.find((knownRelease) => knownRelease.version === release.version)?.features,
+      }))
+      .sort((a, b) => compareVersions(a.version, b.version)),
+    [liveReleases],
   );
 
   const latest = sortedReleases[0];
@@ -228,7 +249,7 @@ const CoevasTerminal: React.FC = () => {
         <header className={styles.repoHeader}>
           <div className={styles.repoTitleRow}>
             <RepoIcon className={styles.repoIcon} />
-            <h1 className={styles.repoTitle}>openrootSystems-coevas-terminal</h1>
+            <h1 className={styles.repoTitle}>coevas-terminal</h1>
             <span className={styles.repoVisibilityBadge}>Public</span>
           </div>
 
