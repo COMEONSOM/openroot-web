@@ -24,7 +24,13 @@ export default function useInView(options: UseInViewOptions = {}): [React.RefObj
           observer.unobserve(entry.target);
         }
       },
-      { root, rootMargin, threshold }
+      {
+        root,
+        rootMargin,
+        threshold: thresholdKey.includes(",")
+          ? thresholdKey.split(",").map(Number)
+          : Number(thresholdKey),
+      }
     );
 
     observer.observe(ref.current);

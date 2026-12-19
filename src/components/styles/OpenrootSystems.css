@@ -26,7 +26,7 @@
   isolation: isolate;
 
   min-height: 100vh;
-  padding: clamp(5rem, 9vw, 7rem) var(--ot-page-inline) 5rem;
+  padding: clamp(1.75rem, 4vw, 3rem) var(--ot-page-inline) 5rem;
 
   background-color: var(--os-bg);
   color: var(--os-text);

@@ -1,6 +1,8 @@
 const COEVAS_RELEASES_API =
   "https://api.github.com/repos/COMEONSOM/openroot-web/releases?per_page=100";
 
+let cachedReleases: readonly CoevasRelease[] | null = null;
+
 interface GitHubReleaseAsset {
   name: string;
   browser_download_url: string;
@@ -53,6 +55,8 @@ function isWindowsInstaller(asset: GitHubReleaseAsset): boolean {
 }
 
 export async function fetchCoevasReleases(signal?: AbortSignal): Promise<CoevasRelease[]> {
+  if (cachedReleases) return [...cachedReleases];
+
   const response = await fetch(COEVAS_RELEASES_API, {
     signal,
     headers: { Accept: "application/vnd.github+json" },
@@ -67,7 +71,7 @@ export async function fetchCoevasReleases(signal?: AbortSignal): Promise<CoevasR
     throw new Error("Invalid release data received.");
   }
 
-  return (data as GitHubRelease[])
+  const releases = (data as GitHubRelease[])
     .filter((release) => !release.draft && !release.prerelease && Boolean(release.tag_name))
     .map((release) => {
       const installer = release.assets?.find(isWindowsInstaller);
@@ -80,4 +84,7 @@ export async function fetchCoevasReleases(signal?: AbortSignal): Promise<CoevasR
       };
     })
     .sort((a, b) => compareCoevasVersions(a.version, b.version));
+
+  cachedReleases = releases;
+  return [...releases];
 }
