@@ -4,7 +4,6 @@ import "../components/styles/OpenrootSystems.css";
 import {
   BUSINESS_LEGAL_NAME,
   PRODUCT_BRAND_ID,
-  PRODUCT_BRAND_NAME,
   PRODUCT_WEBSITE_URL,
   PARENT_BUSINESS_ID,
   UDYAM_REGISTRATION_NUMBER,
@@ -22,7 +21,7 @@ type Product = {
 
 const PRODUCTS: Product[] = [
   {
-    name: "Nior AI by Openroot Systems",
+    name: "Oblique AI by Openroot Systems",
     desc: "Independent financial AI product for calculations, investment insights and smart decision support.",
     url: "https://openroot-time-ai-module.web.app/",
     external: true,
@@ -92,8 +91,8 @@ const SERVICES = [
 const SCHEMA = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": `${SITE_URL}/about-openroot-systems#aboutpage`,
-  url: `${SITE_URL}/about-openroot-systems`,
+  "@id": `${SITE_URL}/openroot-systems#aboutpage`,
+  url: `${SITE_URL}/openroot-systems`,
   name: "Openroot Systems | About the Business",
   description:
     "Openroot Systems is an MSME-registered business operating Openroot Training, Openroot Services and independent products.",
@@ -107,7 +106,7 @@ const SCHEMA = {
         "@type": "ListItem",
         position: 2,
         name: "Openroot Systems – Official Information",
-        item: `${SITE_URL}/about-openroot-systems`,
+        item: `${SITE_URL}/openroot-systems`,
       },
     ],
   },
@@ -142,7 +141,7 @@ const registrationRows = [
 const EXPLORE_LINKS = [
   { to: "/", label: "Homepage" },
   { to: "/softwares", label: "All Products" },
-  { to: "/openroot-services", label: "Openroot Services" },
+  { to: "/software-solutions", label: "Openroot Services" },
   { to: "/founder", label: "Founder" },
 ];
 
@@ -185,22 +184,23 @@ export default function OpenrootSystems() {
   return (
     <>
       <Helmet>
-        <title>Openroot Systems</title>
+        <title>Openroot Systems | Brand Information</title>
         <meta
           name="description"
           content="Openroot Systems is an MSME-registered business in West Bengal, operating Openroot Training, Openroot Services and independent products."
         />
-        <link rel="canonical" href={`${SITE_URL}/about-openroot-systems`} />
+        <link rel="canonical" href={`${SITE_URL}/openroot-systems`} />
         <meta name="robots" content="index, follow" />
         <meta
           property="og:title"
-          content="Openroot Systems | Official Website"
+          content="Openroot Systems | Brand Information"
         />
+        <meta name="twitter:title" content="Openroot Systems | Brand Information" />
         <meta
           property="og:description"
           content="Openroot Systems is an MSME-registered business providing training, software services and digital products."
         />
-        <meta property="og:url" content={`${SITE_URL}/about-openroot-systems`} />
+        <meta property="og:url" content={`${SITE_URL}/openroot-systems`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Openroot Systems" />
         <meta property="og:locale" content="en_IN" />
@@ -219,7 +219,7 @@ export default function OpenrootSystems() {
               <p className="os-lead">
                 Openroot Systems is an MSME-registered business. Its divisions
                 include Openroot Training and Openroot Services, alongside
-                independent products including Nior AI and Openroot G Drive Automation System.
+                independent products including Oblique AI and Openroot G Drive Automation System.
               </p>
 
               <ul className="os-chips">
@@ -392,7 +392,7 @@ export default function OpenrootSystems() {
             </div>
 
             <p className="os-more">
-              <Link to="/openroot-services" className="os-link">
+              <Link to="/software-solutions" className="os-link">
                 View Openroot Services →
               </Link>
             </p>

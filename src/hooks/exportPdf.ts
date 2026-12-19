@@ -9,7 +9,6 @@ import type { jsPDF } from "jspdf";
 import type { CellHookData } from "jspdf-autotable";
 import {
   PARENT_BUSINESS_NAME,
-  PRODUCT_BRAND_NAME,
 } from "../config/brandConfig";
 
 /* ------------------------------------------------------------------ */
@@ -713,7 +712,7 @@ function drawFirstPageHeader(c: Ctx, receiptNo: string, dateStr: string): number
   drawLogo(c, MARGIN_X, top, 13);
   const textX = c.resources.logo ? MARGIN_X + 16.5 : MARGIN_X;
   // The 13 mm icon is centred against the complete two-line text block.
-  drawLine(c, PRODUCT_BRAND_NAME, textX, top + 1.25, 17, true, INK, "left");
+  drawLine(c, PARENT_BUSINESS_NAME, textX, top + 1.25, 17, true, INK, "left");
   drawLine(c, "Travel Expense Manager", textX, top + 9.25, 8.2, false, MUTED, "left");
   drawCaps(c, "EXPENSE RECEIPT", MARGIN_X + CONTENT_W, top + 2.2, 11, INK, 1.1, "right");
 
@@ -757,7 +756,7 @@ function drawInfoColumns(c: Ctx, y: number, members: string[], tripName: string)
   const bodyY = y + 7;
 
   const e1 = drawStack(c, colX(0), bodyY, colW, [
-    { text: PRODUCT_BRAND_NAME, bold: true, size: 8.8, color: INK, gapAfter: 0.8 },
+    { text: PARENT_BUSINESS_NAME, bold: true, size: 8.8, color: INK, gapAfter: 0.8 },
     { text: "Travel Expense Manager", size: 8.2 },
     { text: "Kolkata, India", size: 8.2 },
   ]);
@@ -799,7 +798,7 @@ function drawRunningHeaders(c: Ctx, tripName: string, receiptNo: string): void {
     if (p > 1) {
       drawLogo(c, MARGIN_X, 11, 7);
       const tx = c.resources.logo ? MARGIN_X + 9.5 : MARGIN_X;
-      drawLine(c, PRODUCT_BRAND_NAME, tx, 11.2, 10, true, INK, "left");
+      drawLine(c, PARENT_BUSINESS_NAME, tx, 11.2, 10, true, INK, "left");
       drawLine(c, "Travel Expense Manager", tx, 15.8, 6.8, false, MUTED, "left");
       drawCaps(c, "EXPENSE RECEIPT", MARGIN_X + CONTENT_W, 11.2, 7.2, INK, 0.8, "right");
       const sub = fitSingleLine(c, tripName ? `${tripName}  ·  ${receiptNo}` : receiptNo, 90, 7, false);

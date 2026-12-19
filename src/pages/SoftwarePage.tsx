@@ -59,8 +59,8 @@ const TOOL_KEYWORDS: Record<string, string> = {
     "MAKAUT grade calculator, MAKAUT percentage calculator, MAKAUT CGPA, West Bengal engineering grade, MAKAUT result calculator",
   "travel-expense-manager":
     "travel expense manager, trip expense tracker, travel budget tool, free expense tracker, Openroot Systems travel",
-  "nior-ai":
-    "Nior AI by Openroot Systems, financial AI assistant, investment insights, AI calculations",
+  "oblique-ai":
+    "Oblique AI by Openroot Systems, financial AI assistant, investment insights, AI calculations",
   "gdrive-web-extension":
     "Openroot G Drive Automation System, Openroot Systems Chrome extension, Google Drive file organization",
   "openroot-training":
@@ -220,17 +220,17 @@ export default function SoftwarePage() {
   const formatText = (text: string) =>
     text.split("\n\n").map((p, i) => <p key={i} className="sp-para">{p}</p>);
 
-  const isNiorAi = tool.slug === "nior-ai";
+  const isObliqueAi = tool.slug === "oblique-ai";
   const isCoevasTerminal = tool.slug === "coevas-terminal";
   const isGDriveSystem = tool.slug === "gdrive-web-extension";
   const isTravelExpenseManager = tool.slug === "travel-expense-manager";
   const hasDirectDownload = isTravelExpenseManager || isGDriveSystem || isCoevasTerminal;
   const latestCoevasRelease = isCoevasTerminal ? coevasReleases[0] : null;
   const canDownloadLatestCoevas = Boolean(latestCoevasRelease?.downloadLink);
-  const isIndependentOpenrootProduct = isNiorAi || isGDriveSystem;
-  const pageUrl  = isNiorAi ? tool.url : `https://openrootsystems.in/softwares/${tool.slug}`;
-  const pageBrand = isNiorAi
-    ? "Nior AI by Openroot Systems"
+  const isIndependentOpenrootProduct = isObliqueAi || isGDriveSystem;
+  const pageUrl  = isObliqueAi ? tool.url : `https://openrootsystems.in/softwares/${tool.slug}`;
+  const pageBrand = isObliqueAi
+    ? "Oblique AI by Openroot Systems"
     : isGDriveSystem
       ? "Openroot Systems"
       : "Openroot Systems";
@@ -244,11 +244,11 @@ export default function SoftwarePage() {
     ?? `${tool.description} Use ${tool.name} for free on ${pageBrand} – no download required.`;
 
   // ── JSON-LD ──────────────────────────────────────────────────
-  const faqs = isNiorAi ? [
+  const faqs = isObliqueAi ? [
     { q: `What is ${tool.name}?`, a: tool.description },
-    { q: "Who operates Nior AI?", a: "Nior AI is an independent product by Openroot Systems." },
-    { q: "How do I open Nior AI?", a: "Use Launch Tool to open the official Nior AI application." },
-    { q: "Who can use Nior AI?", a: "Nior AI is designed for people seeking financial calculations, insights and decision support." },
+    { q: "Who operates Oblique AI?", a: "Oblique AI is an independent product by Openroot Systems." },
+    { q: "How do I open Oblique AI?", a: "Use Launch Tool to open the official Oblique AI application." },
+    { q: "Who can use Oblique AI?", a: "Oblique AI is designed for people seeking financial calculations, insights and decision support." },
   ] : isGDriveSystem ? [
     { q: `What is ${tool.name}?`, a: tool.description },
     { q: "Who operates this extension?", a: "The Openroot G Drive Automation System is an independent Openroot Systems product." },
@@ -285,7 +285,7 @@ export default function SoftwarePage() {
     })),
   };
 
-  const breadcrumbSchema = isNiorAi ? null : {
+  const breadcrumbSchema = isObliqueAi ? null : {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
@@ -361,7 +361,7 @@ export default function SoftwarePage() {
 
   const exploreLinks = [
     { href: "/openroot-training",                 label: "Openroot Training" },
-    { href: "/softwares/nior-ai",                label: "Nior AI by Openroot Systems" },
+    { href: "/softwares/oblique-ai",             label: "Oblique AI by Openroot Systems" },
     { href: "/softwares/travel-expense-manager", label: "Travel Expense Manager" },
     { href: "/certificate-verification",        label: "Certificate Verification" },
     { href: "/softwares/newsletter",             label: "NewsLetter" },
@@ -383,7 +383,7 @@ export default function SoftwarePage() {
         <meta property="og:title"       content={`${tool.name} | ${pageBrand}`} />
         <meta property="og:description" content={pageDesc} />
         {!isIndependentOpenrootProduct && <meta property="og:image" content="https://openrootsystems.in/assets/company-icon.png" />}
-        <meta property="og:site_name" content={isNiorAi ? "Nior AI" : isGDriveSystem ? "Openroot Systems" : "Openroot Systems"} />
+        <meta property="og:site_name" content={isObliqueAi ? "Oblique AI" : "Openroot Systems"} />
         <meta property="og:locale"      content="en_IN" />
         <meta name="twitter:card"        content="summary_large_image" />
         <meta name="twitter:title"       content={`${tool.name} | ${pageBrand}`} />

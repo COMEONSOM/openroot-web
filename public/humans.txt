@@ -42,4 +42,4 @@ Founder & Developer:
   Openroot Systems UDYAM Registration Number: UDYAM-WB-14-0263034
   Based in West Bengal, India.
   The official website is https://openrootsystems.in
-  Independent Openroot Systems products include Nior AI by Openroot Systems and the Openroot G Drive Automation System.
+  Independent Openroot Systems products include Oblique AI by Openroot Systems and the Openroot G Drive Automation System.

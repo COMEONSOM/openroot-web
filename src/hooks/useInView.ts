@@ -4,11 +4,13 @@
 import { useState, useEffect, useRef } from "react";
 import type React from "react";
 
-interface UseInViewOptions extends IntersectionObserverInit { }
+type UseInViewOptions = IntersectionObserverInit;
 
 export default function useInView(options: UseInViewOptions = {}): [React.RefObject<HTMLElement | null>, boolean] {
   const ref = useRef<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const { root, rootMargin, threshold = 0.2 } = options;
+  const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : String(threshold);
 
   useEffect(() => {
     if (!ref.current) return;
@@ -22,13 +24,13 @@ export default function useInView(options: UseInViewOptions = {}): [React.RefObj
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.2, ...options }
+      { root, rootMargin, threshold }
     );
 
     observer.observe(ref.current);
 
     return () => observer.disconnect();
-  }, [ref, options]);
+  }, [root, rootMargin, thresholdKey]);
 
   return [ref, inView];
 }

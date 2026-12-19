@@ -431,11 +431,11 @@ const CoevasTerminal: React.FC = () => {
           <p className={styles.footerText}>
             © 2026 Openroot Systems. All rights reserved.
             &nbsp;·&nbsp;
-            <Link to="/License" className={styles.footerLink}>
+            <Link to="/license" className={styles.footerLink}>
               License
             </Link>
             &nbsp;·&nbsp;
-            <Link to="/CoevasTerms" className={styles.footerLink}>
+            <Link to="/coevas-terms" className={styles.footerLink}>
               Terms of Use
             </Link>
           </p>

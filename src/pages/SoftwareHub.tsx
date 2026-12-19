@@ -18,7 +18,7 @@ const itemListSchema = {
     "@type": "ListItem",
     "position": i + 1,
     "name": tool.name,
-    "url": tool.slug === "nior-ai"
+    "url": tool.slug === "oblique-ai"
       ? tool.url
       : `https://openrootsystems.in/softwares/${tool.slug}`,
     "description": tool.description,
@@ -49,20 +49,20 @@ const breadcrumbSchema = {
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 export default function SoftwareHub() {
-  const FEATURED_SLUGS = ["newsletter", "nior-ai", "travel-expense-manager"] as const;
+  const FEATURED_SLUGS = ["newsletter", "oblique-ai", "travel-expense-manager"] as const;
   const featuredTools  = softwareList.filter(t => FEATURED_SLUGS.includes(t.slug as any));
 
   return (
     <div className="sh-root">
       <Helmet>
-        <title>Openroot Systems Software Hub – Free to use innovative softwares, Job Updates & more</title>
+        <title>Openroot Systems | Softwares</title>
         <meta
           name="description"
-          content="Explore Openroot Systems products alongside independent Openroot Systems products including Nior AI and the Openroot G Drive Automation System."
+          content="Explore Openroot Systems products including Oblique AI and the Openroot G Drive Automation System."
         />
         <meta
           name="keywords"
-          content="Openroot Systems software, Nior AI by Openroot Systems, Openroot G Drive Automation System, MAKAUT grade calculator, travel expense manager, free productivity tools"
+          content="Openroot Systems software, Oblique AI by Openroot Systems, Openroot G Drive Automation System, MAKAUT grade calculator, travel expense manager, free productivity tools"
         />
         <link rel="canonical" href={PAGE_URL} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -72,13 +72,13 @@ export default function SoftwareHub() {
         <meta property="og:url"         content={PAGE_URL} />
         <meta property="og:site_name"   content="Openroot Systems" />
         <meta property="og:locale"      content="en_IN" />
-        <meta property="og:title"       content="Openroot Systems Software Hub – Free AI & Productivity Tools" />
-        <meta property="og:description" content="Browse Openroot Systems products alongside independent Openroot Systems products Nior AI and Openroot G Drive Automation System." />
+        <meta property="og:title"       content="Openroot Systems | Softwares" />
+        <meta property="og:description" content="Browse Openroot Systems products including Oblique AI and Openroot G Drive Automation System." />
         <meta property="og:image"       content="https://openrootsystems.in/assets/company-icon.png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card"        content="summary_large_image" />
-        <meta name="twitter:title"       content="Openroot Systems Software Hub – Free Tools" />
+        <meta name="twitter:title"       content="Openroot Systems | Softwares" />
         <meta name="twitter:description" content="Openroot Systems products and independent Openroot Systems products for productivity and learning." />
         <meta name="twitter:image"       content="https://openrootsystems.in/assets/company-icon.png" />
 
@@ -113,7 +113,7 @@ export default function SoftwareHub() {
         <h1 className="sh-title">Openroot Systems<br className="sh-title-break" /> Software Hub</h1>
         <p className="sh-subtitle">
           Openroot Systems products alongside independent Openroot Systems products,
-          including Nior AI and Openroot G Drive Automation System.
+          including Oblique AI and Openroot G Drive Automation System.
         </p>
       </header>
 
@@ -183,7 +183,7 @@ interface CardProps {
 
 function SoftwareCard({ tool, featured = false, index }: CardProps) {
   const [active, setActive] = useState(false);
-  const isOpenrootProduct = tool.slug === "nior-ai" || tool.slug === "gdrive-web-extension";
+  const isOpenrootProduct = tool.slug === "oblique-ai" || tool.slug === "gdrive-web-extension";
   const productAttribution = isOpenrootProduct ? "Openroot Systems" : "Openroot Systems";
 
   const handleEnter = useCallback(() => setActive(true), []);

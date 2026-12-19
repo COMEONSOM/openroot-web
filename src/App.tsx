@@ -23,7 +23,7 @@ import { migrateBrandStorage } from "./lib/storageMigration";
 import {
   CERTIFICATE_ISSUER_NAME,
   PARENT_BUSINESS_ID,
-  PRODUCT_BRAND_NAME,
+  PARENT_BUSINESS_NAME,
   PRODUCT_WEBSITE_URL,
 } from "./config/brandConfig";
 import { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
@@ -66,7 +66,7 @@ const GDrive = lazy(() => import("./pages/GDrive"));
 
 // ── SEO constants ──────────────────────────────────────────────
 const SITE_URL = PRODUCT_WEBSITE_URL;
-const SITE_NAME = PRODUCT_BRAND_NAME;
+const SITE_NAME = PARENT_BUSINESS_NAME;
 const ORG_ID = PARENT_BUSINESS_ID;
 
 // ── Admin session ──────────────────────────────────────────────
@@ -230,6 +230,10 @@ function AppContent() {
           {/* Legacy redirects */}
           <Route path="/user-login" element={<Navigate to="/userlogin" replace />} />
           <Route path="/admin-login" element={<Navigate to="/adminlogin" replace />} />
+          <Route path="/openrootsystems" element={<Navigate to="/openroot-systems" replace />} />
+          <Route path="/about-openroot-systems" element={<Navigate to="/openroot-systems" replace />} />
+          <Route path="/openroot-services" element={<Navigate to="/software-solutions" replace />} />
+          <Route path="/softwares/nior-ai" element={<Navigate to="/softwares/oblique-ai" replace />} />
           <Route path="/openroot-training/*" element={<LegacyPathRedirect from="/openroot-training" to="/openroot-training" />} />
           <Route path="/openroot-classes/*" element={<LegacyPathRedirect from="/openroot-classes" to="/openroot-training" />} />
           <Route path="/softwares/openroot-training" element={<Navigate to="/openroot-training" replace />} />
@@ -255,11 +259,12 @@ function AppContent() {
             element={
               <HeaderShell>
                 <Helmet>
-                  <title>{SITE_NAME} Certificate Verification — Issued by {CERTIFICATE_ISSUER_NAME}</title>
+                  <title>Openroot Systems | Certificate Verification</title>
                   <meta name="description" content={`Check certificate records on the Openroot Systems platform. Official course certificates are issued by ${CERTIFICATE_ISSUER_NAME}.`} />
                   <link rel="canonical" href={`${SITE_URL}/certificate-verification`} />
                   <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Openroot Systems Certificate Verification" />
+                  <meta property="og:title" content="Openroot Systems | Certificate Verification" />
+                  <meta name="twitter:title" content="Openroot Systems | Certificate Verification" />
                   <meta property="og:url" content={`${SITE_URL}/certificate-verification`} />
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
@@ -281,11 +286,11 @@ function AppContent() {
             element={
               <HeaderShell>
                 <Helmet>
-                  <title>All Products & Free Tools – {SITE_NAME} Software Hub</title>
-                  <meta name="description" content="Browse Openroot Systems products, including Nior AI and the Openroot G Drive Automation System." />
+                  <title>Openroot Systems | Softwares</title>
+                  <meta name="description" content="Browse Openroot Systems products, including Oblique AI and the Openroot G Drive Automation System." />
                   <link rel="canonical" href={`${SITE_URL}/softwares`} />
                   <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Openroot Systems Software Hub – All Products & Free Tools" />
+                  <meta property="og:title" content="Openroot Systems | Softwares" />
                   <meta property="og:url" content={`${SITE_URL}/softwares`} />
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
@@ -325,11 +330,11 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Custom Software Development Services – {SITE_NAME}</title>
+                  <title>Openroot Systems | Software Solutions</title>
                   <meta name="description" content="Openroot Services offers professional custom software development, business automation, government software, MSME solutions and web application development services in India." />
                   <link rel="canonical" href={`${SITE_URL}/software-solutions`} />
                   <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Custom Software Development Services – Openroot Services" />
+                  <meta property="og:title" content="Openroot Systems | Software Solutions" />
                   <meta property="og:url" content={`${SITE_URL}/software-solutions`} />
                   <script type="application/ld+json">{JSON.stringify({
                     "@context": "https://schema.org",
@@ -371,7 +376,7 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Somnath Banerjee – Founder of Openroot Systems</title>
+                  <title>Openroot Systems | Somnath Banerjee</title>
 
                   <meta
                     name="description"
@@ -380,6 +385,7 @@ function AppContent() {
 
                   <link rel="canonical" href={`${SITE_URL}/founder`} />
                   <meta name="robots" content="index, follow" />
+                  <meta property="og:title" content="Openroot Systems | Somnath Banerjee" />
                   <script type="application/ld+json">
                     {JSON.stringify({
                       "@context": "https://schema.org",
@@ -412,16 +418,18 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Terms & Conditions – {SITE_NAME}</title>
+                  <title>Openroot Systems | Terms & Conditions</title>
                   <meta name="description" content="Terms and conditions for using Openroot Systems products and services." />
                   <link rel="canonical" href={`${SITE_URL}/terms`} />
                   <meta name="robots" content="index, follow" />
+                  <meta property="og:title" content="Openroot Systems | Terms & Conditions" />
                 </Helmet>
                 <Terms />
               </>
             }
           />
-          <Route path="/CoevasTerms" element={<CoevasTerms />} />
+          <Route path="/CoevasTerms" element={<Navigate to="/coevas-terms" replace />} />
+          <Route path="/coevas-terms" element={<CoevasTerms />} />
           <Route
             path="/privacy-policy"
             element={
@@ -436,6 +444,7 @@ function AppContent() {
               </>
             }
           />
+          <Route path="/License" element={<Navigate to="/license" replace />} />
           <Route path="/license" element={<License />} />
           <Route
             path="/support"

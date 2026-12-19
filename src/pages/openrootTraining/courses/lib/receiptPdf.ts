@@ -14,7 +14,6 @@ import { BRAND_ASSETS } from "../../../../config/brandAssets";
 import {
   BUSINESS_LEGAL_NAME,
   CERTIFICATE_ISSUER_NAME,
-  PRODUCT_BRAND_NAME,
   UDYAM_REGISTRATION_NUMBER,
 } from "../../../../config/brandConfig";
 
@@ -459,7 +458,7 @@ export async function downloadReceipt(
   setText(12, C.ink);
   pdf.text(BUSINESS_LEGAL_NAME, fromX + 14, y + 33);
   setText(9.5, C.ink, "normal");
-  pdf.text(`${PRODUCT_BRAND_NAME} Classes`, fromX + 14, y + 47);
+  pdf.text("Openroot Training", fromX + 14, y + 47);
   pdf.text("Kolkata, West Bengal", fromX + 14, y + 59);
 
   // ============================================================
@@ -552,7 +551,7 @@ export async function downloadReceipt(
     footerLineY + 40
   );
   setText(9, C.ink);
-  pdf.text(`${PRODUCT_BRAND_NAME}  |  openrootsystems.in`, W - M, footerLineY + 26, { align: "right" });
+  pdf.text(`${PARENT_BUSINESS_NAME}  |  openrootsystems.in`, W - M, footerLineY + 26, { align: "right" });
 
   // colour stripe along the bottom edge
   const stripeColors = [C.blue, C.yellow, C.mint, C.coral];
