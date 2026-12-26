@@ -117,7 +117,7 @@
 }
 
 /* an odd last cell spans the row so the frame stays closed */
-.or-footer-links > *:last-child:nth-child(odd) {
+.or-footer-links>*:last-child:nth-child(odd) {
   grid-column: span 2;
 }
 
@@ -276,6 +276,12 @@
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .or-footer-license-text,
+  .or-footer-location {
+    align-self: center;
+    text-align: center;
+  }
 }
 
 @media (max-width: 400px) {
@@ -283,7 +289,7 @@
     grid-template-columns: 1fr;
   }
 
-  .or-footer-links > *:last-child:nth-child(odd) {
+  .or-footer-links>*:last-child:nth-child(odd) {
     grid-column: auto;
   }
 }
@@ -293,6 +299,7 @@
 ============================================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .or-footer-link,
   .or-footer-link-arrow {
     transition: none !important;

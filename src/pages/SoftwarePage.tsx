@@ -8,31 +8,8 @@ import { SoftwareContent } from "../types/software";
 import { auth } from "../lib/firebase";
 import { PARENT_BUSINESS_ID } from "../config/brandConfig";
 import { fetchCoevasReleases, type CoevasRelease } from "../lib/coevasReleases";
+import { readAdminSession } from "../lib/adminSession";
 import "../components/styles/softwarePage.css";
-
-// ── Admin session reader ───────────────────────────────────────
-// Mirrors the same helper in App.tsx — no shared module needed,
-// both read the same sessionStorage key.
-const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
-
-interface AdminSessionData {
-  email:    string;
-  role:     string;
-  verified: boolean;
-  username: string;
-}
-
-function readAdminSession(): AdminSessionData | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AdminSessionData;
-    return parsed?.verified ? parsed : null;
-  } catch {
-    return null;
-  }
-}
 
 // ── Internal route map ────────────────────────────────────────
 const INTERNAL_ROUTES: Record<string, string> = {

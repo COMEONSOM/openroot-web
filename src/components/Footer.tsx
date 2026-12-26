@@ -1,12 +1,9 @@
 import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
 import "./styles/Footer.css";
 import { Link } from "react-router-dom";
+import { ADMIN_SESSION_SYNC_EVENT, readAdminSession } from "../lib/adminSession";
 
 const FaqModal = lazy(() => import("../components/FaqModal"));
-
-// ─── Admin session keys ───────────────────────────────────────
-const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "openroot-systems-admin-session-sync";
 
 // ─── Student database URL ─────────────────────────────────────
 const STUDENT_DATABASE_URL =
@@ -14,13 +11,6 @@ const STUDENT_DATABASE_URL =
   "https://comeonsom.github.io/openroot-student-database/";
 
 // ─── Types ────────────────────────────────────────────────────
-
-type AdminSession = {
-  email?: string;
-  role?: string;
-  verified?: boolean;
-  username?: string;
-};
 
 type FooterLink = {
   label: string;
@@ -105,22 +95,6 @@ const REACHOUT_LINKS: FooterLink[] = [
   },
 ];
 
-// ─── Helpers ──────────────────────────────────────────────────
-
-function readIsAdminSession(): boolean {
-  if (typeof window === "undefined") return false;
-
-  try {
-    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (!raw) return false;
-
-    const parsed = JSON.parse(raw) as AdminSession;
-    return parsed?.role === "admin" && parsed?.verified === true;
-  } catch {
-    return false;
-  }
-}
-
 // ─── Link cells (same markup and hover in both columns) ──────
 
 function Cell({
@@ -169,7 +143,7 @@ export default function Footer() {
 
   // Admin session sync
   useEffect(() => {
-    const sync = () => setIsAdmin(readIsAdminSession());
+    const sync = () => setIsAdmin(Boolean(readAdminSession()));
 
     sync();
 

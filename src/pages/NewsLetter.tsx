@@ -259,7 +259,9 @@ function safeGet(key: string): string | null {
   try {
     if (HAS_LOCAL) return localStorage.getItem(key);
     if (HAS_SESSION) return sessionStorage.getItem(key);
-  } catch {}
+  } catch {
+    // Storage access can be blocked in restricted browser contexts.
+  }
   return null;
 }
 
@@ -267,7 +269,9 @@ function safeSet(key: string, value: string): void {
   try {
     if (HAS_LOCAL) { localStorage.setItem(key, value); return; }
     if (HAS_SESSION) sessionStorage.setItem(key, value);
-  } catch {}
+  } catch {
+    // Storage write can fail when quota is exceeded or blocked.
+  }
 }
 
 // ─── UID helpers ──────────────────────────────────────────────

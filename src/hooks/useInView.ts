@@ -6,8 +6,10 @@ import type React from "react";
 
 type UseInViewOptions = IntersectionObserverInit;
 
-export default function useInView(options: UseInViewOptions = {}): [React.RefObject<HTMLElement | null>, boolean] {
-  const ref = useRef<HTMLElement | null>(null);
+export default function useInView<T extends HTMLElement = HTMLElement>(
+  options: UseInViewOptions = {},
+): [React.RefObject<T | null>, boolean] {
+  const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
   const { root, rootMargin, threshold = 0.2 } = options;
   const thresholdKey = Array.isArray(threshold) ? threshold.join(",") : String(threshold);
@@ -20,7 +22,7 @@ export default function useInView(options: UseInViewOptions = {}): [React.RefObj
         if (entry.isIntersecting) {
           setInView(true);
 
-          // 🔥 Unobserve after first trigger for performance
+          // Unobserve after first trigger for performance
           observer.unobserve(entry.target);
         }
       },
@@ -30,7 +32,7 @@ export default function useInView(options: UseInViewOptions = {}): [React.RefObj
         threshold: thresholdKey.includes(",")
           ? thresholdKey.split(",").map(Number)
           : Number(thresholdKey),
-      }
+      },
     );
 
     observer.observe(ref.current);

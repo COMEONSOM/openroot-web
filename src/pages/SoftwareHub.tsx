@@ -48,9 +48,10 @@ const breadcrumbSchema = {
 };
 
 // ── Page ─────────────────────────────────────────────────────────────────────
+const FEATURED_SLUGS = new Set(["newsletter", "oblique-ai", "travel-expense-manager"]);
+
 export default function SoftwareHub() {
-  const FEATURED_SLUGS = ["newsletter", "oblique-ai", "travel-expense-manager"] as const;
-  const featuredTools  = softwareList.filter(t => FEATURED_SLUGS.includes(t.slug as any));
+  const featuredTools = softwareList.filter((t) => FEATURED_SLUGS.has(t.slug));
 
   return (
     <div className="sh-root">
@@ -119,7 +120,7 @@ export default function SoftwareHub() {
 
       {/* ── Featured ────────────────────────────────────────────────────────── */}
       <section className="sh-section" aria-labelledby="sh-popular-heading">
-        <SectionHeader id="sh-popular-heading" label="Highlighted" title="Popular Free Tools" />
+        <SectionHeader id="sh-popular-heading" title="Popular Free Tools" />
         <div className="sh-grid sh-grid--featured" role="list">
           {featuredTools.map((tool, i) => (
             <SoftwareCard key={tool.slug} tool={tool} featured index={i} />
@@ -129,7 +130,7 @@ export default function SoftwareHub() {
 
       {/* ── All Tools ───────────────────────────────────────────────────────── */}
       <section className="sh-section" aria-labelledby="sh-all-heading">
-        <SectionHeader id="sh-all-heading" label="Complete Catalog" title="All Free Software" />
+        <SectionHeader id="sh-all-heading" title="All Free Software" />
         <ol className="sh-grid" style={{ listStyle: "none", padding: 0, margin: 0 }} role="list">
           {softwareList.map((tool, i) => (
             <li
@@ -148,7 +149,7 @@ export default function SoftwareHub() {
 
       {/* ── Services CTA ────────────────────────────────────────────────────── */}
       <section className="sh-section sh-section--cta" aria-labelledby="sh-services-heading">
-        <SectionHeader id="sh-services-heading" label="Openroot Systems Services" title="Important Services" />
+        <SectionHeader id="sh-services-heading" title="Important Services" />
         <Link
           to="/certificate-verification"
           className="sh-cta-btn ot-focus-brand ot-active-scale"
@@ -165,8 +166,8 @@ export default function SoftwareHub() {
 }
 
 // ── Section Header ────────────────────────────────────────────────────────────
-interface SectionHeaderProps { id: string; label: string; title: string; }
-function SectionHeader({ id, label, title }: SectionHeaderProps) {
+interface SectionHeaderProps { id: string; title: string; }
+function SectionHeader({ id, title }: SectionHeaderProps) {
   return (
     <div className="sh-section-head">
       <h2 id={id} className="sh-section-title">{title}</h2>
@@ -183,8 +184,7 @@ interface CardProps {
 
 function SoftwareCard({ tool, featured = false, index }: CardProps) {
   const [active, setActive] = useState(false);
-  const isOpenrootProduct = tool.slug === "oblique-ai" || tool.slug === "gdrive-web-extension";
-  const productAttribution = isOpenrootProduct ? "Openroot Systems" : "Openroot Systems";
+  const productAttribution = "Openroot Systems";
 
   const handleEnter = useCallback(() => setActive(true), []);
   const handleLeave = useCallback(() => setActive(false), []);

@@ -10,6 +10,15 @@ import {
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import "./styles/AdminLogin.css";
 import gsap from "gsap";
+import {
+  ADMIN_LOCAL_STORAGE_KEY,
+  ADMIN_SESSION_KEY,
+  ADMIN_SESSION_SYNC_EVENT,
+  clearAdminSession,
+  emitAdminSessionSync,
+  readAdminSession,
+  type AdminSessionData as AdminData,
+} from "../lib/adminSession";
 
 const Lottie = lazy(() => import("lottie-react"));
 
@@ -19,13 +28,6 @@ const Lottie = lazy(() => import("lottie-react"));
 // Credentials are verified against env vars only; no Firebase auth
 // state is mutated.
 // ─────────────────────────────────────────────────────────────
-
-interface AdminData {
-  email: string;
-  role: string;
-  verified: boolean;
-  username: string;
-}
 
 interface AdminLoginProps {
   onClose?: () => void;
@@ -40,10 +42,6 @@ type Step =
   | "error"
   | "profile"
   | "confirmLogout";
-
-const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "openroot-systems-admin-session-sync";
-const ADMIN_LOCAL_STORAGE_KEY = "adminLoggedIn";
 
 // ── Allowed email list (comma-separated in VITE_ADMIN_ALLOWED_EMAILS)
 const ADMIN_ALLOWED_EMAILS = (() => {
@@ -62,57 +60,6 @@ const ADMIN_ALLOWED_EMAILS = (() => {
 const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD as
   | string
   | undefined;
-
-// ── Session helpers ──────────────────────────────────────────
-const isValidAdminSession = (value: unknown): value is AdminData => {
-  if (!value || typeof value !== "object") return false;
-
-  const candidate = value as Partial<AdminData>;
-
-  return (
-    typeof candidate.email === "string" &&
-    typeof candidate.role === "string" &&
-    typeof candidate.verified === "boolean" &&
-    typeof candidate.username === "string" &&
-    candidate.role === "admin" &&
-    candidate.verified === true
-  );
-};
-
-const readAdminSession = (): AdminData | null => {
-  if (typeof window === "undefined") return null;
-
-  try {
-    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (!raw) return null;
-
-    const parsed: unknown = JSON.parse(raw);
-    if (!isValidAdminSession(parsed)) {
-      return null;
-    }
-
-    return parsed;
-  } catch {
-    return null;
-  }
-};
-
-const clearAdminSession = () => {
-  if (typeof window === "undefined") return;
-
-  try {
-    sessionStorage.removeItem(ADMIN_SESSION_KEY);
-    localStorage.removeItem(ADMIN_LOCAL_STORAGE_KEY);
-  } catch {
-    // silent
-  }
-};
-
-const emitAdminSessionSync = () => {
-  if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event(ADMIN_SESSION_SYNC_EVENT));
-  }
-};
 
 const getAdminUsername = (email: string): string => {
   const base = email.split("@")[0]?.toLowerCase().trim() || "admin";

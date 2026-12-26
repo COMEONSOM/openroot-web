@@ -89,7 +89,7 @@ const translations: Record<Lang, Record<string, string>> = {
     summary_title: "📍 Summary & Balance",
     refresh_btn: "🔄 Refresh Summary",
     delete_btn: "🗑️ Delete History",
-    footer_line1: "© 2026 Openroot Systems. Openroot Systems is its product brand.",
+    footer_line1: "© 2026 Openroot Systems. All rights reserved.",
     footer_line2: "Smart Travel Expense Manager for everyone 🌍",
     distribute_auto: "Distribute Automatically",
     distribute_manual: "Distribute Manually",
@@ -122,7 +122,7 @@ const translations: Record<Lang, Record<string, string>> = {
     summary_title: "📍 खर्च का सारांश",
     refresh_btn: "🔄 सारांश रीफ्रेश करें",
     delete_btn: "🗑️ इतिहास हटाएँ",
-    footer_line1: "© 2026 Openroot Systems. Openroot Systems is its product brand.",
+    footer_line1: "© 2026 Openroot Systems. All rights reserved.",
     footer_line2: "यात्रियों के लिए स्मार्ट खर्च प्रबंधन 🌍",
     distribute_auto: "अपने आप बांटें",
     distribute_manual: "मैन्युअल रूप से बांटें",
@@ -155,7 +155,7 @@ const translations: Record<Lang, Record<string, string>> = {
     summary_title: "📍 সারসংক্ষেপ",
     refresh_btn: "🔄 রিফ্রেশ",
     delete_btn: "🗑️ ইতিহাস মুছুন",
-    footer_line1: "© 2026 Openroot Systems. Openroot Systems is its product brand.",
+    footer_line1: "© 2026 Openroot Systems. All rights reserved.",
     footer_line2: "ভ্রমণকারীদের জন্য স্মার্ট খরচ ম্যানেজার 🌍",
     distribute_auto: "স্বয়ংক্রিয়ভাবে ভাগ করুন",
     distribute_manual: "ম্যানুয়ালি ভাগ করুন",
@@ -328,7 +328,9 @@ function loadUsersSafe(key: string): Set<string> {
   } catch {
     try {
       localStorage.removeItem(key);
-    } catch {}
+    } catch {
+      // Ignore storage cleanup failures.
+    }
     return new Set();
   }
 }
@@ -351,7 +353,9 @@ function loadTripSafe(key: string): TripSettings {
   } catch {
     try {
       localStorage.removeItem(key);
-    } catch {}
+    } catch {
+      // Ignore storage cleanup failures.
+    }
     return { name: "", locked: false };
   }
 }
@@ -362,24 +366,29 @@ function loadExpensesSafe(key: string): Expense[] {
     const raw = JSON.parse(localStorage.getItem(key) || "[]");
     if (!Array.isArray(raw)) return [];
 
-    return raw.slice(0, 500).map((e: any) => ({
-      title: typeof e?.title === "string" ? e.title.slice(0, MAX_TITLE_LENGTH) : "",
-      location:
-        typeof e?.location === "string" ? e.location.slice(0, MAX_LOCATION_LENGTH) : "",
-      amount: Number.isFinite(Number(e?.amount)) ? Number(e.amount) : 0,
-      paymentType: e?.paymentType === "multiple" ? "multiple" : "single",
-      paid_by: sanitizeMoneyMap(e?.paid_by),
-      distribution: sanitizeMoneyMap(e?.distribution),
-      date: typeof e?.date === "string" ? e.date : new Date().toISOString(),
-      editCount: Number.isFinite(Number(e?.editCount))
-        ? Math.max(0, Number(e.editCount))
-        : 0,
-      lastEditedAt: typeof e?.lastEditedAt === "string" ? e.lastEditedAt : null,
-    }));
+    return raw.slice(0, 500).map((item) => {
+      const e = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
+      return {
+        title: typeof e.title === "string" ? e.title.slice(0, MAX_TITLE_LENGTH) : "",
+        location:
+          typeof e.location === "string" ? e.location.slice(0, MAX_LOCATION_LENGTH) : "",
+        amount: Number.isFinite(Number(e.amount)) ? Number(e.amount) : 0,
+        paymentType: e.paymentType === "multiple" ? "multiple" : "single",
+        paid_by: sanitizeMoneyMap(e.paid_by),
+        distribution: sanitizeMoneyMap(e.distribution),
+        date: typeof e.date === "string" ? e.date : new Date().toISOString(),
+        editCount: Number.isFinite(Number(e.editCount))
+          ? Math.max(0, Number(e.editCount))
+          : 0,
+        lastEditedAt: typeof e.lastEditedAt === "string" ? e.lastEditedAt : null,
+      };
+    });
   } catch {
     try {
       localStorage.removeItem(key);
-    } catch {}
+    } catch {
+      // Ignore storage cleanup failures.
+    }
     return [];
   }
 }
@@ -895,6 +904,27 @@ const TravelExpenseManager: React.FC = () => {
   const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const actionLockRef = useRef(false);
   const toastIdRef = useRef(0);
+  const howToUseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [howToUseSize, setHowToUseSize] = useState<{ width: number; height: number } | null>(null);
+
+  useEffect(() => {
+    const btn = howToUseBtnRef.current;
+    if (!btn) return;
+
+    const updateSize = () => {
+      const rect = btn.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setHowToUseSize({ width: rect.width, height: rect.height });
+      }
+    };
+
+    updateSize();
+
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateSize);
+    observer.observe(btn);
+    return () => observer.disconnect();
+  }, [lang]);
 
   const t = translations[lang];
 
@@ -1409,6 +1439,11 @@ const TravelExpenseManager: React.FC = () => {
           value={lang}
           onChange={(e) => setLang(e.target.value as Lang)}
           aria-label="Language selector"
+          style={
+            howToUseSize
+              ? { width: `${howToUseSize.width}px`, height: `${howToUseSize.height}px` }
+              : undefined
+          }
         >
           <option value="en">English</option>
           <option value="hi">हिन्दी</option>
@@ -1416,6 +1451,7 @@ const TravelExpenseManager: React.FC = () => {
         </select>
 
         <button
+          ref={howToUseBtnRef}
           className="tem-btn tem-btn-outline tem-btn-sm"
           onClick={() =>
             window.open("https://openrootsystems.in/how-to-use-expense-app", "_blank")

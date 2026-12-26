@@ -5,7 +5,7 @@
 // EDIT THIS FILE TO UPDATE CONTENT WITHOUT TOUCHING COMPONENT LOGIC
 // ─────────────────────────────────────────────────────────────────
 
-import type { OfferCard, Reason } from "../types/types";
+import type { OfferCard } from "../types/types";
 
 // ── WHO WE ARE — PROOF CARDS ─────────────────────────────────────
 // RENDERED AS A 2×2 GRID BELOW THE INTRO COPY

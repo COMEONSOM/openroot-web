@@ -14,6 +14,7 @@ import { BRAND_ASSETS } from "../../../../config/brandAssets";
 import {
   BUSINESS_LEGAL_NAME,
   CERTIFICATE_ISSUER_NAME,
+  PARENT_BUSINESS_NAME,
   UDYAM_REGISTRATION_NUMBER,
 } from "../../../../config/brandConfig";
 

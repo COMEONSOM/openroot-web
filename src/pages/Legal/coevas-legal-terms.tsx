@@ -153,11 +153,10 @@ export default function CoevasTerms() {
           </div>
 
           <button
-            className={`${styles.tocItem} ${
-              selectedSection === null
+            className={`${styles.tocItem} ${selectedSection === null
                 ? styles.tocItemActive
                 : ""
-            }`}
+              }`}
             onClick={handleHome}
           >
             Home
@@ -166,11 +165,10 @@ export default function CoevasTerms() {
           {sections.map((section) => (
             <button
               key={section.id}
-              className={`${styles.tocItem} ${
-                selectedSection === section.id
+              className={`${styles.tocItem} ${selectedSection === section.id
                   ? styles.tocItemActive
                   : ""
-              }`}
+                }`}
               onClick={() =>
                 handleSelectSection(
                   section.id
@@ -392,7 +390,7 @@ export default function CoevasTerms() {
               }}
             >
               {visibleSections.length ===
-              0 ? (
+                0 ? (
                 <div
                   className={
                     styles.noResults
@@ -521,9 +519,7 @@ export default function CoevasTerms() {
             </div>
 
             <div className={styles.footerSub}>
-              © 2026 Openroot Systems. Openroot Systems is its product brand. Governed by
-              the laws of the Republic of
-              India.
+              © 2026 Openroot Systems. All rights reserved. Governed by the laws of the Republic of India.
             </div>
           </footer>
         </main>

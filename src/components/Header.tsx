@@ -13,12 +13,13 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "../lib/firebase";
 
 import { Link, useNavigate } from "react-router-dom";
+import {
+  ADMIN_SESSION_SYNC_EVENT,
+  readAdminSession,
+  type AdminSessionData as AdminData,
+} from "../lib/adminSession";
 
 import "./styles/Header.css";
-
-// ── Constants ─────────────────────────────────────────────────
-const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
-const ADMIN_SESSION_SYNC_EVENT = "openroot-systems-admin-session-sync";
 
 // Fired by the login / admin modals once they are on screen, so the chooser can
 // hand over to them without the page behind flashing in between.
@@ -29,36 +30,10 @@ const AUTH_MODAL_READY_EVENT = "openroot-systems-auth-modal-ready";
 const LOGO_LIGHT_SRC = "/assets/company-wordmark-dark-nobg.png";
 const LOGO_DARK_SRC = "/assets/company-wordmark-white-nobg.png";
 
-// ── Types ──────────────────────────────────────────────────────
-interface AdminData {
-  email: string;
-  role: string;
-  verified: boolean;
-  username: string;
-}
-
 interface UserAvatarProps {
   user: User | null;
   admin?: AdminData | null;
 }
-
-// ── Helpers ────────────────────────────────────────────────────
-const readAdminSession = (): AdminData | null => {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    return {
-      email: parsed.email,
-      role: parsed.role,
-      verified: parsed.verified,
-      username: parsed.username,
-    };
-  } catch {
-    return null;
-  }
-};
 
 // Providers hand out a tiny avatar (Google defaults to 96px). Ask for a larger
 // one so it stays sharp on high-density screens.
@@ -212,8 +187,8 @@ const Header = () => {
       pendingRef.current = true;
       setPending(kind);
 
-      let timer: ReturnType<typeof setTimeout>;
-      const finish = () => {
+      const timer = setTimeout(() => finish(), 1500); // safety net
+      function finish() {
         window.removeEventListener(AUTH_MODAL_READY_EVENT, finish);
         clearTimeout(timer);
         requestAnimationFrame(() =>
@@ -223,10 +198,9 @@ const Header = () => {
             setShowLoginChoice(false);
           })
         );
-      };
+      }
 
       window.addEventListener(AUTH_MODAL_READY_EVENT, finish);
-      timer = setTimeout(finish, 1500); // safety net
       navigate(path);
     },
     [navigate]

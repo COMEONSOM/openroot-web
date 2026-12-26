@@ -483,7 +483,6 @@ function useTillSemester(): TillSemesterHook {
     });
     setTillSemData(null);
     setTillSemError("");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedSemester, studentType]);
 
   const handleSelectSem = useCallback((value: string) => {

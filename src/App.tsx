@@ -20,6 +20,7 @@ import { onAuthStateChanged, type User } from "firebase/auth";
 
 import { auth } from "./lib/firebase";
 import { migrateBrandStorage } from "./lib/storageMigration";
+import { readAdminSession } from "./lib/adminSession";
 import {
   CERTIFICATE_ISSUER_NAME,
   PARENT_BUSINESS_ID,
@@ -68,28 +69,6 @@ const GDrive = lazy(() => import("./pages/GDrive"));
 const SITE_URL = PRODUCT_WEBSITE_URL;
 const SITE_NAME = PARENT_BUSINESS_NAME;
 const ORG_ID = PARENT_BUSINESS_ID;
-
-// ── Admin session ──────────────────────────────────────────────
-const ADMIN_SESSION_KEY = "openrootSystemsAdmin";
-
-interface AdminData {
-  email: string;
-  role: string;
-  verified: boolean;
-  username: string;
-}
-
-function readAdminSession(): AdminData | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = sessionStorage.getItem(ADMIN_SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AdminData;
-    return parsed?.verified ? parsed : null;
-  } catch {
-    return null;
-  }
-}
 
 // ── Shared layout shells ──────────────────────────────────────
 const HomeShell: React.FC<{ children: React.ReactNode }> = memo(({ children }) => (
@@ -161,6 +140,10 @@ const UserLoginRoute = memo(() => {
   const navigate = useNavigate();
   return (
     <HeaderShell>
+      <Helmet>
+        <title>Sign In | {SITE_NAME}</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <Suspense fallback={<PageLoader />}>
         <UserLoginModal onClose={() => navigate("/")} />
       </Suspense>
@@ -173,6 +156,10 @@ const AdminLoginRoute = memo(() => {
   const navigate = useNavigate();
   return (
     <HeaderShell>
+      <Helmet>
+        <title>Admin Sign In | {SITE_NAME}</title>
+        <meta name="robots" content="noindex, nofollow" />
+      </Helmet>
       <Suspense fallback={<PageLoader />}>
         <AdminLoginModal onClose={() => navigate("/")} />
       </Suspense>
@@ -248,6 +235,21 @@ function AppContent() {
             path="/"
             element={
               <HomeShell>
+                <Helmet>
+                  <title>{SITE_NAME} | Software, Training & Technology Services</title>
+                  <meta
+                    name="description"
+                    content="Openroot Systems is an MSME-registered business offering custom software services, practical AI & finance training, and free digital productivity tools."
+                  />
+                  <link rel="canonical" href={`${SITE_URL}/`} />
+                  <meta name="robots" content="index, follow" />
+                  <meta property="og:title" content={`${SITE_NAME} | Software, Training & Technology Services`} />
+                  <meta
+                    property="og:description"
+                    content="Openroot Systems is an MSME-registered business offering custom software services, practical AI & finance training, and free digital productivity tools."
+                  />
+                  <meta property="og:url" content={`${SITE_URL}/`} />
+                </Helmet>
                 <About />
               </HomeShell>
             }
@@ -285,30 +287,6 @@ function AppContent() {
             path="/softwares"
             element={
               <HeaderShell>
-                <Helmet>
-                  <title>Openroot Systems | Softwares</title>
-                  <meta name="description" content="Browse Openroot Systems products, including Oblique AI and the Openroot G Drive Automation System." />
-                  <link rel="canonical" href={`${SITE_URL}/softwares`} />
-                  <meta name="robots" content="index, follow" />
-                  <meta property="og:title" content="Openroot Systems | Softwares" />
-                  <meta property="og:url" content={`${SITE_URL}/softwares`} />
-                  <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                      { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
-                      { "@type": "ListItem", "position": 2, "name": "Software Hub", "item": `${SITE_URL}/softwares` }
-                    ]
-                  })}</script>
-                  <script type="application/ld+json">{JSON.stringify({
-                    "@context": "https://schema.org",
-                    "@type": "CollectionPage",
-                    "name": "Openroot Systems – All Products & Free Tools",
-                    "url": `${SITE_URL}/softwares`,
-                    "description": "Complete catalog of software products and free tools by Openroot Systems.",
-                    "publisher": { "@id": ORG_ID }
-                  })}</script>
-                </Helmet>
                 <SoftwareHub />
               </HeaderShell>
             }
@@ -429,7 +407,23 @@ function AppContent() {
             }
           />
           <Route path="/CoevasTerms" element={<Navigate to="/coevas-terms" replace />} />
-          <Route path="/coevas-terms" element={<CoevasTerms />} />
+          <Route
+            path="/coevas-terms"
+            element={
+              <>
+                <Helmet>
+                  <title>Coevas Terminal Terms of Use | {SITE_NAME}</title>
+                  <meta
+                    name="description"
+                    content="Terms of Use for Coevas Terminal desktop software by Openroot Systems, including acceptable use, intellectual property, and governing law."
+                  />
+                  <link rel="canonical" href={`${SITE_URL}/coevas-terms`} />
+                  <meta name="robots" content="index, follow" />
+                </Helmet>
+                <CoevasTerms />
+              </>
+            }
+          />
           <Route
             path="/privacy-policy"
             element={
@@ -445,7 +439,23 @@ function AppContent() {
             }
           />
           <Route path="/License" element={<Navigate to="/license" replace />} />
-          <Route path="/license" element={<License />} />
+          <Route
+            path="/license"
+            element={
+              <>
+                <Helmet>
+                  <title>Coevas Terminal Software License | {SITE_NAME}</title>
+                  <meta
+                    name="description"
+                    content="End-User Software License Agreement for Coevas Terminal by Openroot Systems covering permitted use, restrictions, and liability."
+                  />
+                  <link rel="canonical" href={`${SITE_URL}/license`} />
+                  <meta name="robots" content="index, follow" />
+                </Helmet>
+                <License />
+              </>
+            }
+          />
           <Route
             path="/support"
             element={

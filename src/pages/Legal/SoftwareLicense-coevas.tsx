@@ -152,11 +152,10 @@ export default function License() {
           </div>
 
           <button
-            className={`${styles.tocItem} ${
-              selectedSection === null
+            className={`${styles.tocItem} ${selectedSection === null
                 ? styles.tocItemActive
                 : ""
-            }`}
+              }`}
             onClick={handleHome}
           >
             Home
@@ -165,11 +164,10 @@ export default function License() {
           {sections.map((section) => (
             <button
               key={section.id}
-              className={`${styles.tocItem} ${
-                selectedSection === section.id
+              className={`${styles.tocItem} ${selectedSection === section.id
                   ? styles.tocItemActive
                   : ""
-              }`}
+                }`}
               onClick={() =>
                 handleSelectSection(
                   section.id
@@ -378,7 +376,7 @@ export default function License() {
               }}
             >
               {visibleSections.length ===
-              0 ? (
+                0 ? (
                 <div
                   className={
                     styles.noResults
@@ -479,17 +477,17 @@ export default function License() {
 
                         {section.id ===
                           "9" && (
-                          <p>
-                            Website:{" "}
-                            <a
-                              href="https://openrootsystems.in"
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              openrootsystems.in
-                            </a>
-                          </p>
-                        )}
+                            <p>
+                              Website:{" "}
+                              <a
+                                href="https://openrootsystems.in"
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                openrootsystems.in
+                              </a>
+                            </p>
+                          )}
                       </div>
                     </section>
                   )
@@ -521,7 +519,7 @@ export default function License() {
             </div>
 
             <div className={styles.footerSub}>
-              © 2026 Openroot Systems. Openroot Systems is its product brand.
+              © 2026 Openroot Systems. All rights reserved.
             </div>
           </footer>
         </main>

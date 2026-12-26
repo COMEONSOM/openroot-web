@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import styles from '../components/styles/coevas.module.css';
-import { fetchCoevasReleases, type CoevasRelease } from '../lib/coevasReleases';
+import { compareCoevasVersions, fetchCoevasReleases, type CoevasRelease } from '../lib/coevasReleases';
 
 interface Release {
   version: string;
@@ -89,24 +89,9 @@ const releases: Release[] = [
   },
 ];
 
-function parseVersion(v: string): number[] {
-  return v.split('.').map((n) => parseInt(n, 10) || 0);
-}
-
-function compareVersions(a: string, b: string): number {
-  const pa = parseVersion(a);
-  const pb = parseVersion(b);
-  const len = Math.max(pa.length, pb.length);
-
-  for (let i = 0; i < len; i++) {
-    const na = pa[i] ?? 0;
-    const nb = pb[i] ?? 0;
-    if (na > nb) return -1;
-    if (na < nb) return 1;
-  }
-
-  return 0;
-}
+const featuresByVersion = new Map<string, string[]>(
+  releases.map((release) => [release.version, release.features ?? []]),
+);
 
 const DownloadIcon: React.FC = () => (
   <svg
@@ -194,9 +179,9 @@ const CoevasTerminal: React.FC = () => {
     () => (liveReleases ?? releases)
       .map((release) => ({
         ...release,
-        features: releases.find((knownRelease) => knownRelease.version === release.version)?.features,
+        features: featuresByVersion.get(release.version),
       }))
-      .sort((a, b) => compareVersions(a.version, b.version)),
+      .sort((a, b) => compareCoevasVersions(a.version, b.version)),
     [liveReleases],
   );
 

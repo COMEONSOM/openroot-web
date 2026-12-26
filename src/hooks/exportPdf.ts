@@ -535,7 +535,7 @@ function formatExpenseDate(raw: string): string {
   return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
 
-const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu;
+const EMOJI_RE = /(?:[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]|\uFE0F|\u200D)/gu;
 
 function stripSymbols(s: string): string {
   return s.replace(EMOJI_RE, "").replace(/\s+/g, " ").trim();
