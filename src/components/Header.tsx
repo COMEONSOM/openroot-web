@@ -9,8 +9,7 @@
 
 import { useState, useEffect, useCallback, useRef, memo } from "react";
 
-import { onAuthStateChanged, User } from "firebase/auth";
-import { auth } from "../lib/firebase";
+import type { User } from "firebase/auth";
 
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -60,13 +59,31 @@ const getHighResPhoto = (user: User): string => {
 // ── Auth listener ──────────────────────────────────────────────
 const useSafeAuthListener = (setUser: (u: User | null) => void) => {
   useEffect(() => {
+    let hasSession = false;
+    try {
+      hasSession = localStorage.getItem("isLoggedIn") === "true";
+    } catch {
+      hasSession = false;
+    }
+    if (!hasSession) return;
+
     let mounted = true;
-    const unsub = onAuthStateChanged(auth, (firebaseUser) => {
-      if (mounted) setUser(firebaseUser ?? null);
-    });
+    let unsub: (() => void) | undefined;
+
+    void Promise.all([import("firebase/auth"), import("../lib/firebase")])
+      .then(([{ onAuthStateChanged }, { auth }]) => {
+        if (!mounted) return;
+        unsub = onAuthStateChanged(auth, (firebaseUser) => {
+          if (mounted) setUser(firebaseUser ?? null);
+        });
+      })
+      .catch(() => {
+        if (mounted) setUser(null);
+      });
+
     return () => {
       mounted = false;
-      unsub();
+      unsub?.();
     };
   }, [setUser]);
 };

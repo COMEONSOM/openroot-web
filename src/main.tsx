@@ -20,7 +20,10 @@ ReactDOM.createRoot(rootElement).render(
 );
 
 if (typeof window !== "undefined") {
+  let loaded = false;
   const loadAnalytics = () => {
+    if (loaded) return;
+    loaded = true;
     void import("./lib/firebaseAnalytics")
       .then(({ initAnalytics }) => initAnalytics())
       .catch(() => {
@@ -28,9 +31,20 @@ if (typeof window !== "undefined") {
       });
   };
 
-  if ("requestIdleCallback" in window) {
-    window.requestIdleCallback(loadAnalytics);
+  const scheduleAfterLoad = () => {
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(loadAnalytics, { timeout: 4000 });
+    } else {
+      setTimeout(loadAnalytics, 2500);
+    }
+  };
+
+  if (document.readyState === "complete") {
+    scheduleAfterLoad();
   } else {
-    setTimeout(loadAnalytics, 1);
+    window.addEventListener("load", scheduleAfterLoad, { once: true });
   }
+
+  window.addEventListener("pointerdown", loadAnalytics, { once: true, passive: true });
+  window.addEventListener("keydown", loadAnalytics, { once: true, passive: true });
 }

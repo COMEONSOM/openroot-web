@@ -8,8 +8,9 @@ import { softwareList } from "../data/softwareList";
 
 import {
   useState,
-  useLayoutEffect,
+  useEffect,
   useCallback,
+  useRef,
   memo,
 } from "react";
 
@@ -363,26 +364,24 @@ export default function Navbar() {
     navigate(SOFTWARE_AS_A_SERVICE_PATH);
   }, [navigate]);
 
+  const moveRafRef = useRef<number>(0);
+
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLButtonElement>) => {
       const target = e.currentTarget;
-
-      const rect = target.getBoundingClientRect();
-
-      target.style.setProperty(
-        "--x",
-        `${e.clientX - rect.left}px`
-      );
-
-      target.style.setProperty(
-        "--y",
-        `${e.clientY - rect.top}px`
-      );
+      const clientX = e.clientX;
+      const clientY = e.clientY;
+      cancelAnimationFrame(moveRafRef.current);
+      moveRafRef.current = requestAnimationFrame(() => {
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty("--x", `${clientX - rect.left}px`);
+        target.style.setProperty("--y", `${clientY - rect.top}px`);
+      });
     },
     []
   );
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const handleResize = () => {
       setViewportWidth(window.innerWidth);
     };
@@ -394,6 +393,7 @@ export default function Navbar() {
     );
 
     return () => {
+      cancelAnimationFrame(moveRafRef.current);
       window.removeEventListener(
         "resize",
         handleResize

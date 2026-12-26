@@ -71,11 +71,14 @@ export function useCarousel(count: number): UseCarouselReturn {
   // RESIZE OBSERVER — RECALCULATES ON CONTAINER RESIZE OR ORIENTATION CHANGE
   // DISCONNECTS ON UNMOUNT TO PREVENT MEMORY LEAKS
   useEffect(() => {
-    updateCardWidth();
+    const rafId = requestAnimationFrame(updateCardWidth);
     const ro = new ResizeObserver(updateCardWidth);
     const el = viewportRef.current;
     if (el) ro.observe(el); // GUARD: ONLY OBSERVE IF REF IS MOUNTED
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      ro.disconnect();
+    };
   }, [updateCardWidth]);
 
   // GO — CLAMPS INDEX TO [0, count-1] BEFORE SETTING STATE

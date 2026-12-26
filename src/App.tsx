@@ -16,9 +16,8 @@ import {
   useLocation,
   useNavigate,
 } from "react-router-dom";
-import { onAuthStateChanged, type User } from "firebase/auth";
+import type { User } from "firebase/auth";
 
-import { auth } from "./lib/firebase";
 import { migrateBrandStorage } from "./lib/storageMigration";
 import { readAdminSession } from "./lib/adminSession";
 import {
@@ -116,15 +115,29 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = memo(({ children })
   const [user, setUser] = useState<User | null | undefined>(undefined);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
-      if (nextUser) {
-        sessionStorage.setItem("openrootSystemsUserUID", nextUser.uid);
-      } else {
-        sessionStorage.removeItem("openrootSystemsUserUID");
-      }
-      setUser(nextUser);
-    });
-    return unsubscribe;
+    let active = true;
+    let unsubscribe: (() => void) | undefined;
+
+    void Promise.all([import("firebase/auth"), import("./lib/firebase")])
+      .then(([{ onAuthStateChanged }, { auth }]) => {
+        if (!active) return;
+        unsubscribe = onAuthStateChanged(auth, (nextUser) => {
+          if (nextUser) {
+            sessionStorage.setItem("openrootSystemsUserUID", nextUser.uid);
+          } else {
+            sessionStorage.removeItem("openrootSystemsUserUID");
+          }
+          setUser(nextUser);
+        });
+      })
+      .catch(() => {
+        if (active) setUser(null);
+      });
+
+    return () => {
+      active = false;
+      unsubscribe?.();
+    };
   }, []);
 
   const isAdmin = Boolean(readAdminSession());

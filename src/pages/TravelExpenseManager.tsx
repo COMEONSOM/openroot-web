@@ -918,12 +918,17 @@ const TravelExpenseManager: React.FC = () => {
       }
     };
 
-    updateSize();
+    const rafId = requestAnimationFrame(updateSize);
 
-    if (typeof ResizeObserver === "undefined") return;
+    if (typeof ResizeObserver === "undefined") {
+      return () => cancelAnimationFrame(rafId);
+    }
     const observer = new ResizeObserver(updateSize);
     observer.observe(btn);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, [lang]);
 
   const t = translations[lang];
