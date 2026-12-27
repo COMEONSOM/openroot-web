@@ -93,7 +93,7 @@ The platform brings together free productivity utilities, student academic tools
 
 ## Architecture Overview
 
-The web frontend is a React 19 SPA hosted on Firebase Hosting, paired with an Express backend (`server/index.js`) for server-side Razorpay order creation and HMAC-SHA256 payment signature verification.
+The web frontend is a React 19 SPA hosted on Firebase Hosting (with `404.html` and automatic `sitemap.xml` generation), paired with an Express backend (`server/index.js`) for server-side Razorpay order creation and HMAC-SHA256 payment signature verification. Firebase Auth and Analytics are dynamically lazy-loaded off the initial landing-page critical path, and `vite.config.ts` splits `react-vendor` and `firebase` into dedicated cacheable chunks.
 
 ```mermaid
 flowchart LR
@@ -134,8 +134,8 @@ flowchart LR
 
 ```text
 openroot-web/
-├── public/                 # Static assets, branding logos, Lottie JSONs, SEO manifests
-├── scripts/                # Image compression (sharp) and maintenance mode toggles
+├── public/                 # Static assets, branding logos, Lottie JSONs, 404.html, robots.txt, sitemap.xml
+├── scripts/                # Sitemap generator, AVIF image compression (sharp), and maintenance toggles
 ├── server/                 # Express backend for Razorpay order creation & verification
 │   ├── index.js
 │   ├── package.json
@@ -146,7 +146,7 @@ openroot-web/
 │   ├── context/            # ThemeContext (light/dark/system), ScrollToTop, BackToTop
 │   ├── data/               # Software catalogue metadata (softwareList.ts, softwareContent.ts)
 │   ├── hooks/              # Vector PDF exporter (exportPdf.ts) and useInView hook
-│   ├── lib/                # Firebase init, analytics, Coevas release fetcher, storage migration
+│   ├── lib/                # Admin session helper, Firebase init, deferred analytics, Coevas releases, migration
 │   ├── motion/             # Framer Motion variants and carousel hook
 │   ├── pages/              # Product pages, legal pages, and Openroot Training course flow
 │   └── types/              # TypeScript interfaces
@@ -223,10 +223,13 @@ npm start
 ### 4. Build, Lint & Test
 
 ```bash
-npm run build      # Production build to dist/ (also outputs stats.html)
-npm run preview    # Preview production build locally
-npm run lint       # Run ESLint across the project
-npm test           # Run Vitest unit tests
+npm run sitemap            # Regenerate public/sitemap.xml with current lastmod dates
+npm run build              # Regenerate sitemap.xml + production build to dist/ (outputs stats.html)
+npm run preview            # Preview production build locally
+npm run lint               # Run ESLint across the project
+npm test                   # Run Vitest unit tests
+npm run deploy:live        # Disable maintenance mode, build, and deploy to Firebase Hosting
+npm run deploy:maintenance # Enable maintenance mode, build, and deploy to Firebase Hosting
 ```
 
 ---

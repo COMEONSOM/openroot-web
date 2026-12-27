@@ -52,7 +52,7 @@ export default function CoursePaymentSuccessPage() {
 
   return (
     <>
-      <Helmet><title>{course.name} – Payment Successful | Openroot Training</title><meta name="description" content={`Payment receipt for ${course.name} at Openroot Training.`} /></Helmet>
+      <Helmet><title>{`${course.name} – Payment Successful | Openroot Training`}</title><meta name="description" content={`Payment receipt for ${course.name} at Openroot Training.`} /></Helmet>
       <CourseFlowShell step="payment" backTo={buildCoursePath(course)}>
         <section className="qr-section">
           <h1>Payment Successful!</h1>

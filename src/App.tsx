@@ -154,7 +154,7 @@ const UserLoginRoute = memo(() => {
   return (
     <HeaderShell>
       <Helmet>
-        <title>Sign In | {SITE_NAME}</title>
+        <title>{`Sign In | ${SITE_NAME}`}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Suspense fallback={<PageLoader />}>
@@ -170,7 +170,7 @@ const AdminLoginRoute = memo(() => {
   return (
     <HeaderShell>
       <Helmet>
-        <title>Admin Sign In | {SITE_NAME}</title>
+        <title>{`Admin Sign In | ${SITE_NAME}`}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Suspense fallback={<PageLoader />}>
@@ -185,7 +185,7 @@ AdminLoginRoute.displayName = "AdminLoginRoute";
 const NotFound = memo(() => (
   <main style={{ padding: "100px", textAlign: "center" }}>
     <Helmet>
-      <title>404 – Page Not Found | {SITE_NAME}</title>
+      <title>{`404 – Page Not Found | ${SITE_NAME}`}</title>
       <meta name="robots" content="noindex" />
     </Helmet>
     <h1>404</h1>
@@ -249,7 +249,7 @@ function AppContent() {
             element={
               <HomeShell>
                 <Helmet>
-                  <title>{SITE_NAME} | Software, Training & Technology Services</title>
+                  <title>{`${SITE_NAME} | Software, Training & Technology Services`}</title>
                   <meta
                     name="description"
                     content="Openroot Systems is an MSME-registered business offering custom software services, practical AI & finance training, and free digital productivity tools."
@@ -425,7 +425,7 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Coevas Terminal Terms of Use | {SITE_NAME}</title>
+                  <title>{`Coevas Terminal Terms of Use | ${SITE_NAME}`}</title>
                   <meta
                     name="description"
                     content="Terms of Use for Coevas Terminal desktop software by Openroot Systems, including acceptable use, intellectual property, and governing law."
@@ -442,7 +442,7 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Privacy Policy – {SITE_NAME}</title>
+                  <title>{`Privacy Policy – ${SITE_NAME}`}</title>
                   <meta name="description" content="Privacy policy for Openroot Systems. Learn how we collect, use, and protect your information." />
                   <link rel="canonical" href={`${SITE_URL}/privacy-policy`} />
                   <meta name="robots" content="index, follow" />
@@ -457,7 +457,7 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Coevas Terminal Software License | {SITE_NAME}</title>
+                  <title>{`Coevas Terminal Software License | ${SITE_NAME}`}</title>
                   <meta
                     name="description"
                     content="End-User Software License Agreement for Coevas Terminal by Openroot Systems covering permitted use, restrictions, and liability."
@@ -492,7 +492,7 @@ function AppContent() {
             element={
               <RequireAuth>
                 <Helmet>
-                  <title>Government Job Updates & Resources Portal – {SITE_NAME}</title>
+                  <title>{`Government Job Updates & Resources Portal – ${SITE_NAME}`}</title>
                   <meta name="description" content="Access curated government job updates, PSU recruitment, state and central government jobs, competitive exam resources and student tools – by Openroot Systems." />
                   <link rel="canonical" href={`${SITE_URL}/newsletter`} />
                   <meta name="robots" content="noindex" />
@@ -506,7 +506,7 @@ function AppContent() {
             element={
               <RequireAuth>
                 <Helmet>
-                  <title>Coevas Terminal – Download Videos from YouTube, Instagram & More | {SITE_NAME}</title>
+                  <title>{`Coevas Terminal – Download Videos from YouTube, Instagram & More | ${SITE_NAME}`}</title>
                   <meta name="description" content="Download videos and audio from YouTube, Instagram, Facebook and Threads with Coevas Terminal by Openroot Systems." />
                   <link rel="canonical" href={`${SITE_URL}/coevas-terminal`} />
                   <meta name="robots" content="noindex" />
@@ -520,7 +520,7 @@ function AppContent() {
             element={
               <RequireAuth>
                 <Helmet>
-                  <title>MAKAUT GPA to Percentage Calculator – Free Tool | {SITE_NAME}</title>
+                  <title>{`MAKAUT GPA to Percentage Calculator – Free Tool | ${SITE_NAME}`}</title>
                   <meta name="description" content="Free SGPA, CGPA, DGPA and YGPA to percentage calculator for MAKAUT (Maulana Abul Kalam Azad University of Technology) students in West Bengal." />
                   <link rel="canonical" href={`${SITE_URL}/makaut-grade-pro`} />
                   <meta name="robots" content="noindex" />
@@ -534,7 +534,7 @@ function AppContent() {
             element={
               <RequireAuth>
                 <Helmet>
-                  <title>Travel Expense Manager – Split Group Trip Costs Easily | {SITE_NAME}</title>
+                  <title>{`Travel Expense Manager – Split Group Trip Costs Easily | ${SITE_NAME}`}</title>
                   <meta name="description" content="Free group travel expense splitter by Openroot Systems. Track spending, calculate who owes whom and simplify trip budgeting." />
                   <link rel="canonical" href={`${SITE_URL}/travel-expense-manager`} />
                   <meta name="robots" content="noindex" />

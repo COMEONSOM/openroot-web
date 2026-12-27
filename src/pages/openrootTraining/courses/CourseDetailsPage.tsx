@@ -15,7 +15,7 @@ export default function CourseDetailsPage() {
   if (!course) return <main className="oc-course-flow"><div className="oc-course-flow__inner"><h1>Course not found</h1><Link to="/openroot-training">Back to Openroot Training</Link></div></main>;
   return (
     <>
-      <Helmet><title>{course.name} – Details | Openroot Training</title><meta name="description" content={`Explore the ${course.name} course at Openroot Training.`} /></Helmet>
+      <Helmet><title>{`${course.name} – Details | Openroot Training`}</title><meta name="description" content={`Explore the ${course.name} course at Openroot Training.`} /></Helmet>
       <CourseFlowShell step="overview" backTo="/openroot-training">
         <section className="course-details">
           <h1>{course.name}</h1>

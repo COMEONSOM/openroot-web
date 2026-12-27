@@ -45,7 +45,7 @@ export default function CourseEnrollPage() {
 
   return (
     <>
-      <Helmet><title>{course.name} – Enroll | Openroot Training</title><meta name="description" content={`Enter your details to enroll in ${course.name}.`} /></Helmet>
+      <Helmet><title>{`${course.name} – Enroll | Openroot Training`}</title><meta name="description" content={`Enter your details to enroll in ${course.name}.`} /></Helmet>
       <CourseFlowShell step="details" backTo={buildCoursePath(course)}>
         <section className="enroll-panel">
           <header className="enroll-heading"><div><h1>Student details</h1><p>We'll prefill your Razorpay checkout with these details and use them for course communication.</p></div><div className="enroll-course-summary"><strong>{course.name}</strong><span>{course.priceLabel}</span></div></header>
