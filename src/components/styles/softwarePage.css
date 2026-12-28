@@ -145,9 +145,24 @@
 
 .sp-hero-actions {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.sp-hero-action-buttons {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  width: 100%;
+}
+
+.sp-hero-action-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 1.4em;
 }
 
 /* ── LAUNCH BUTTON ───────────────────────────────────── */
@@ -156,9 +171,12 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   padding: 0 1.6rem 0 0.85rem;
-  height: 46px;
+  min-height: 46px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border-radius: 999px;
   background: var(--ot-text);
   color: var(--ot-bg);
@@ -1064,7 +1082,7 @@
 /* ── LAUNCH BUTTON (Royal Blue, both themes) ──────────── */
 
 .sp-launch-btn {
-  height: 50px;
+  min-height: 50px;
   padding: 0 1.75rem 0 0.75rem;
 
   border: 1px solid var(--ot-button-blue);
@@ -1072,6 +1090,12 @@
 
   background: var(--ot-button-blue);
   color: #ffffff;
+}
+
+@media (max-width: 540px) {
+  .sp-hero-action-buttons .sp-launch-btn {
+    width: 100%;
+  }
 }
 
 .sp-launch-btn-icon {
@@ -1283,23 +1307,6 @@
   to   { opacity: 1; }
 }
 
-/* Direct-install actions precede their account-gated launch actions. */
-.sp-launch-access {
-  display: contents;
-}
-
-.sp-hero-actions--with-direct-download {
-  align-items: center;
-  gap: 1rem;
-}
-
-.sp-hero-actions--with-direct-download .sp-launch-access {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
 .sp-download-btn {
   /* Reuse the Travel Expense Manager mint accent. */
   background-color: var(--tem-mint, #35d3a1);
@@ -1312,13 +1319,9 @@
   color: var(--tem-white, #ffffff);
 }
 
-.sp-direct-download {
-  display: contents;
-}
-
 .sp-download-status {
-  flex-basis: 100%;
-  margin: -0.4rem 0 0;
+  margin: 0;
   color: var(--ot-ink-muted, #64748b);
   font-size: 0.78rem;
+  line-height: 1.4;
 }

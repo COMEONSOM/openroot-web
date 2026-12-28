@@ -13,7 +13,7 @@
 //   3. add the banner images + slug to data/bannerData.ts
 // ============================================================
 
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -28,11 +28,6 @@ const PAGES: Record<string, LazyExoticComponent<ComponentType>> = {
 
 export default function BannerPageRouter() {
   const { slug = "" } = useParams<{ slug: string }>();
-
-  // Always open a banner page from the top
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [slug]);
 
   // Object.hasOwn: "constructor", "toString" etc. are not valid slugs
   if (!Object.hasOwn(PAGES, slug)) {

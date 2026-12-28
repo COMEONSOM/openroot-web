@@ -406,42 +406,42 @@ export default function SoftwarePage() {
           <div
             className={`sp-hero-actions${hasDirectDownload ? " sp-hero-actions--with-direct-download" : ""}`}
           >
-            {isTravelExpenseManager && (
-              <button
-                className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
-                onClick={() => openDirectDownload(TRAVEL_EXPENSE_MANAGER_ANDROID_APK_URL)}
-                type="button"
-                aria-label="Download Travel Expense Manager for Android"
-              >
-                <span className="sp-launch-btn-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 3v12" />
-                    <path d="m7 10 5 5 5-5" />
-                    <path d="M5 21h14" />
-                  </svg>
-                </span>
-                Download for Android
-              </button>
-            )}
-            {isGDriveSystem && (
-              <button
-                className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
-                onClick={() => openDirectDownload(GDRIVE_EXTENSION_URL, true)}
-                type="button"
-                aria-label="Open the Openroot G Drive Automation System in the Chrome Web Store"
-              >
-                <span className="sp-launch-btn-icon" aria-hidden="true">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 3v12" />
-                    <path d="m7 10 5 5 5-5" />
-                    <path d="M5 21h14" />
-                  </svg>
-                </span>
-                Direct Download
-              </button>
-            )}
-            {isCoevasTerminal && (
-              <div className="sp-direct-download">
+            <div className="sp-hero-action-buttons">
+              {isTravelExpenseManager && (
+                <button
+                  className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
+                  onClick={() => openDirectDownload(TRAVEL_EXPENSE_MANAGER_ANDROID_APK_URL)}
+                  type="button"
+                  aria-label="Download Travel Expense Manager for Android"
+                >
+                  <span className="sp-launch-btn-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                  Download for Android
+                </button>
+              )}
+              {isGDriveSystem && (
+                <button
+                  className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
+                  onClick={() => openDirectDownload(GDRIVE_EXTENSION_URL, true)}
+                  type="button"
+                  aria-label="Open the Openroot G Drive Automation System in the Chrome Web Store"
+                >
+                  <span className="sp-launch-btn-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 21h14" />
+                    </svg>
+                  </span>
+                  Direct Download
+                </button>
+              )}
+              {isCoevasTerminal && (
                 <button
                   className="sp-launch-btn sp-download-btn ot-active-scale ot-focus-brand"
                   onClick={() => {
@@ -463,16 +463,7 @@ export default function SoftwarePage() {
                   </span>
                   Download for Windows
                 </button>
-                {!canDownloadLatestCoevas && (
-                  <p id="coevas-download-status" className="sp-download-status" role="status">
-                    {isLoadingCoevasReleases
-                      ? "Checking the latest Windows release…"
-                      : coevasReleaseError ?? "No Windows installer is available for the latest release."}
-                  </p>
-                )}
-              </div>
-            )}
-            <div className="sp-launch-access">
+              )}
               <button
                 className="sp-launch-btn ot-active-scale ot-focus-brand"
                 onClick={launch}
@@ -485,11 +476,22 @@ export default function SoftwarePage() {
                 </span>
                 {INTERNAL_ROUTES[tool.slug] ? "Launch Software" : "Launch External App ↗"}
               </button>
+            </div>
+            <div className="sp-hero-action-notes">
               <p className="sp-launch-note">
                 {INTERNAL_ROUTES[tool.slug]
                   ? "Login required · Secure access"
                   : "Opens independently deployed app · Login required"}
               </p>
+              {isCoevasTerminal && (
+                <p id="coevas-download-status" className="sp-download-status" role="status">
+                  {isLoadingCoevasReleases
+                    ? "Checking the latest Windows release…"
+                    : canDownloadLatestCoevas
+                      ? `Latest build: v${latestCoevasRelease?.version}`
+                      : coevasReleaseError ?? "No Windows installer is available for the latest release."}
+                </p>
+              )}
             </div>
           </div>
         </div>

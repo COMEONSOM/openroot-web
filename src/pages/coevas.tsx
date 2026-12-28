@@ -201,7 +201,7 @@ const CoevasTerminal: React.FC = () => {
               title="Openroot Systems"
             >
               <img
-                src="logo.png"
+                src="/logo.png"
                 alt="Openroot Systems"
                 className={styles.ghNavLogoImg}
                 width={32}

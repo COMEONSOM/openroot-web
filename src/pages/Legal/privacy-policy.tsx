@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 import styles from "./PrivacyPolicy.module.css";
 
@@ -569,66 +569,45 @@ export default function PrivacyPolicy() {
               SECTION CONTENT
           ====================================================== */}
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={
-                selectedSection || "home"
-              }
-              initial={{
-                opacity: 0,
-                y: 8,
-              }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              exit={{
-                opacity: 0,
-                y: -8,
-              }}
-              transition={{
-                duration: 0.2,
-              }}
-            >
-              {visibleSections.length ===
-              0 ? (
-                <div
+          <div>
+            {visibleSections.length ===
+            0 ? (
+              <div
+                className={
+                  styles.noResults
+                }
+              >
+                No sections match your
+                search.
+
+                <button
+                  type="button"
                   className={
-                    styles.noResults
+                    styles.clearLink
+                  }
+                  onClick={() =>
+                    setQuery("")
                   }
                 >
-                  No sections match your
-                  search.
+                  Clear
+                </button>
+              </div>
+            ) : (
+              visibleSections.map((sec) => (
+                <SectionCard
+                  key={sec.id}
+                  sec={sec}
 
-                  <button
-                    type="button"
-                    className={
-                      styles.clearLink
-                    }
-                    onClick={() =>
-                      setQuery("")
-                    }
-                  >
-                    Clear
-                  </button>
-                </div>
-              ) : (
-                visibleSections.map((sec) => (
-                  <SectionCard
-                    key={sec.id}
-                    sec={sec}
-
-                    // ORIGINAL INDEX
-                    // Always preserves real numbering
-                    index={SECTIONS.findIndex(
-                      (item) =>
-                        item.id === sec.id
-                    )}
-                  />
-                ))
-              )}
-            </motion.div>
-          </AnimatePresence>
+                  // ORIGINAL INDEX
+                  // Always preserves real numbering
+                  index={SECTIONS.findIndex(
+                    (item) =>
+                      item.id === sec.id
+                  )}
+                />
+              ))
+            )}
+          </div>
 
           {/* =====================================================
               FOOTER

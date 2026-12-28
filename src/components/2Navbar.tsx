@@ -15,7 +15,7 @@ import {
   memo,
 } from "react";
 
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import React from "react";
 
 // ─────────────────────────────────────────────────────────────
@@ -412,14 +412,64 @@ SoftwareButton.displayName = "SoftwareButton";
 // SECTION 6: MAIN NAVBAR COMPONENT
 // ─────────────────────────────────────────────────────────────
 
+const QA_STATE_STORAGE_KEY = "openroot_qa_state_v1";
+
+function readQuickAccessState(key: string): { category: QuickAccessCategory; query: string } {
+  if (typeof window === "undefined") return { category: "All", query: "" };
+  try {
+    const raw = sessionStorage.getItem(QA_STATE_STORAGE_KEY);
+    if (!raw) return { category: "All", query: "" };
+    const map = JSON.parse(raw) as Record<string, { category?: QuickAccessCategory; query?: string }>;
+    const saved = map[key];
+    const validCat = QUICK_ACCESS_CATEGORIES.includes(saved?.category as QuickAccessCategory)
+      ? (saved.category as QuickAccessCategory)
+      : "All";
+    return {
+      category: validCat,
+      query: typeof saved?.query === "string" ? saved.query : "",
+    };
+  } catch {
+    return { category: "All", query: "" };
+  }
+}
+
+function writeQuickAccessState(key: string, category: QuickAccessCategory, query: string): void {
+  if (typeof window === "undefined" || !key) return;
+  try {
+    const raw = sessionStorage.getItem(QA_STATE_STORAGE_KEY);
+    const map = raw ? (JSON.parse(raw) as Record<string, { category: QuickAccessCategory; query: string }>) : {};
+    map[key] = { category, query };
+    const keys = Object.keys(map);
+    if (keys.length > 30) {
+      delete map[keys[0]];
+    }
+    sessionStorage.setItem(QA_STATE_STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // Ignore storage write errors.
+  }
+}
+
 export default function Navbar() {
+  const location = useLocation();
   const [viewportWidth, setViewportWidth] =
     useState<number>(getInitialWidth);
   const [activeCategory, setActiveCategory] =
-    useState<QuickAccessCategory>("All");
-  const [searchQuery, setSearchQuery] = useState("");
+    useState<QuickAccessCategory>(() => readQuickAccessState(location.key).category);
+  const [searchQuery, setSearchQuery] = useState(
+    () => readQuickAccessState(location.key).query
+  );
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = readQuickAccessState(location.key);
+    setActiveCategory(saved.category);
+    setSearchQuery(saved.query);
+  }, [location.key]);
+
+  useEffect(() => {
+    writeQuickAccessState(location.key, activeCategory, searchQuery);
+  }, [location.key, activeCategory, searchQuery]);
 
   const isCompactMode =
     viewportWidth > 0 && viewportWidth < 1400;

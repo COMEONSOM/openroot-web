@@ -2,7 +2,7 @@
 // SHARED COURSE FLOW PAGE FRAME
 // ============================================================
 
-import React, { useEffect } from "react";
+import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "../../OCStyle/OCCourseFlow.css";
 
@@ -15,7 +15,6 @@ interface Props {
 export default function CourseFlowShell({ step, backTo, children }: Props) {
   const location = useLocation();
   const navigate = useNavigate();
-  useEffect(() => { window.scrollTo({ top: 0 }); }, [location.pathname]);
   const handleBack = (event: React.MouseEvent<HTMLAnchorElement>): void => {
     const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
     if (location.key !== "default" && !modified) {

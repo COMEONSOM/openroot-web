@@ -20,6 +20,7 @@ import type { User } from "firebase/auth";
 
 import { migrateBrandStorage } from "./lib/storageMigration";
 import { readAdminSession } from "./lib/adminSession";
+import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import {
   CERTIFICATE_ISSUER_NAME,
   PARENT_BUSINESS_ID,
@@ -113,6 +114,7 @@ PageLoader.displayName = "PageLoader";
 // ── Auth guard ────────────────────────────────────────────────
 const RequireAuth: React.FC<{ children: React.ReactNode }> = memo(({ children }) => {
   const [user, setUser] = useState<User | null | undefined>(undefined);
+  const location = useLocation();
 
   useEffect(() => {
     let active = true;
@@ -143,14 +145,49 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = memo(({ children })
   const isAdmin = Boolean(readAdminSession());
 
   if (user === undefined && !isAdmin) return <PageLoader />;
-  if (!user && !isAdmin) return <Navigate to="/userlogin" replace />;
+  if (!user && !isAdmin) {
+    return <Navigate to="/userlogin" state={{ from: location }} replace />;
+  }
   return <>{children}</>;
 });
 RequireAuth.displayName = "RequireAuth";
 
+function getSafeReturnPath(state: unknown): string | null {
+  if (!state || typeof state !== "object" || !("from" in state)) return null;
+  const from = (state as { from?: { pathname?: string; search?: string; hash?: string } }).from;
+  if (!from?.pathname) return null;
+  if (from.pathname === "/userlogin" || from.pathname === "/adminlogin") return null;
+  return `${from.pathname}${from.search ?? ""}${from.hash ?? ""}`;
+}
+
 // ── Login routes ───────────────────────────────────────────────
 const UserLoginRoute = memo(() => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = getSafeReturnPath(location.state);
+
+  const handleClose = () => {
+    if (returnTo) {
+      navigate(returnTo, { replace: true });
+      return;
+    }
+    if (location.key !== "default") {
+      navigate(-1);
+      return;
+    }
+    navigate("/", { replace: true });
+  };
+
+  const handleLogin = () => {
+    if (returnTo) {
+      navigate(returnTo, { replace: true });
+    }
+  };
+
+  const handleLogout = () => {
+    navigate("/", { replace: true });
+  };
+
   return (
     <HeaderShell>
       <Helmet>
@@ -158,7 +195,11 @@ const UserLoginRoute = memo(() => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Suspense fallback={<PageLoader />}>
-        <UserLoginModal onClose={() => navigate("/")} />
+        <UserLoginModal
+          onClose={handleClose}
+          onLogin={handleLogin}
+          onLogout={handleLogout}
+        />
       </Suspense>
     </HeaderShell>
   );
@@ -167,6 +208,31 @@ UserLoginRoute.displayName = "UserLoginRoute";
 
 const AdminLoginRoute = memo(() => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = getSafeReturnPath(location.state);
+
+  const handleClose = () => {
+    if (returnTo) {
+      navigate(returnTo, { replace: true });
+      return;
+    }
+    if (location.key !== "default") {
+      navigate(-1);
+      return;
+    }
+    navigate("/", { replace: true });
+  };
+
+  const handleLogin = () => {
+    if (returnTo) {
+      navigate(returnTo, { replace: true });
+    }
+  };
+
+  const handleLogout = () => {
+    navigate("/", { replace: true });
+  };
+
   return (
     <HeaderShell>
       <Helmet>
@@ -174,7 +240,11 @@ const AdminLoginRoute = memo(() => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Suspense fallback={<PageLoader />}>
-        <AdminLoginModal onClose={() => navigate("/")} />
+        <AdminLoginModal
+          onClose={handleClose}
+          onLogin={handleLogin}
+          onLogout={handleLogout}
+        />
       </Suspense>
     </HeaderShell>
   );
@@ -225,8 +295,9 @@ function AppContent() {
         <ThemeToggle position="bottom-right" offset={24} />
       )}
 
-      <Suspense fallback={<PageLoader />}>
-        <Routes>
+      <RouteErrorBoundary>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
           {/* Legacy redirects */}
           <Route path="/user-login" element={<Navigate to="/userlogin" replace />} />
           <Route path="/admin-login" element={<Navigate to="/adminlogin" replace />} />
@@ -234,7 +305,6 @@ function AppContent() {
           <Route path="/about-openroot-systems" element={<Navigate to="/openroot-systems" replace />} />
           <Route path="/openroot-services" element={<Navigate to="/software-solutions" replace />} />
           <Route path="/softwares/nior-ai" element={<Navigate to="/softwares/oblique-ai" replace />} />
-          <Route path="/openroot-training/*" element={<LegacyPathRedirect from="/openroot-training" to="/openroot-training" />} />
           <Route path="/openroot-classes/*" element={<LegacyPathRedirect from="/openroot-classes" to="/openroot-training" />} />
           <Route path="/softwares/openroot-training" element={<Navigate to="/openroot-training" replace />} />
           <Route path="/softwares/openroot-classes" element={<Navigate to="/openroot-training" replace />} />
@@ -419,7 +489,7 @@ function AppContent() {
               </>
             }
           />
-          <Route path="/CoevasTerms" element={<Navigate to="/coevas-terms" replace />} />
+          <Route path="/CoevasTerms" caseSensitive element={<Navigate to="/coevas-terms" replace />} />
           <Route
             path="/coevas-terms"
             element={
@@ -451,7 +521,7 @@ function AppContent() {
               </>
             }
           />
-          <Route path="/License" element={<Navigate to="/license" replace />} />
+          <Route path="/License" caseSensitive element={<Navigate to="/license" replace />} />
           <Route
             path="/license"
             element={
@@ -592,6 +662,7 @@ function AppContent() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </RouteErrorBoundary>
     </>
   );
 }

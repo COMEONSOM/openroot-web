@@ -419,6 +419,17 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
                     <p className="openrootSystems-faq__empty-sub">
                       Try another keyword.
                     </p>
+                    <button
+                      type="button"
+                      className="openrootSystems-faq__empty-reset"
+                      onClick={() => {
+                        setQuery("");
+                        setActiveItemId(null);
+                        searchRef.current?.focus();
+                      }}
+                    >
+                      Clear search
+                    </button>
                   </div>
                 ) : (
                   <div className="openrootSystems-faq__view">
@@ -471,6 +482,19 @@ export default function FaqModal({ isOpen, onClose }: FaqModalProps) {
                   </div>
                 </div>
               )}
+
+              <div className="openrootSystems-faq__mobile-help">
+                <p>Can't find your answer?</p>
+                <a
+                  className="openrootSystems-faq__help-link"
+                  href="mailto:connect.openroot@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={onClose}
+                >
+                  Contact us
+                </a>
+              </div>
             </div>
           </div>
         </motion.div>

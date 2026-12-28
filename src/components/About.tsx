@@ -465,9 +465,6 @@ export default function About(): React.JSX.Element {
               <Link
                 className="openrootSystems-about__button openrootSystems-about__button--line"
                 to="/software-solutions"
-                onClick={() =>
-                  window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
-                }
               >
                 Explore solutions
               </Link>
