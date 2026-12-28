@@ -10,6 +10,7 @@ import {
   useState,
   useEffect,
   useCallback,
+  useMemo,
   useRef,
   memo,
 } from "react";
@@ -181,25 +182,25 @@ const Icons = {
   ),
 
   softwareAsAService: (
-  <svg
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.8}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <rect x="3" y="3" width="7" height="7" rx="2" />
-    <rect x="14" y="3" width="7" height="7" rx="2" />
-    <rect x="3" y="14" width="7" height="7" rx="2" />
-    <path d="M17.5 14v7" />
-    <path d="M14 17.5h7" />
-  </svg>
-),
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect x="3" y="3" width="7" height="7" rx="2" />
+      <rect x="14" y="3" width="7" height="7" rx="2" />
+      <rect x="3" y="14" width="7" height="7" rx="2" />
+      <path d="M17.5 14v7" />
+      <path d="M14 17.5h7" />
+    </svg>
+  ),
 
 };
 
@@ -279,8 +280,83 @@ function getInitialWidth(): number {
 }
 
 // ─────────────────────────────────────────────────────────────
-// SECTION 5: SOFTWARE BUTTON
+// SECTION 5: QUICK ACCESS DISCOVERY METADATA & CARD
 // ─────────────────────────────────────────────────────────────
+
+type QuickAccessCategory =
+  | "All"
+  | "Jobs & Career"
+  | "Learning"
+  | "Software & AI"
+  | "Utilities"
+  | "Business";
+
+const QUICK_ACCESS_CATEGORIES: readonly QuickAccessCategory[] = [
+  "All",
+  "Jobs & Career",
+  "Learning",
+  "Software & AI",
+  "Utilities",
+  "Business",
+];
+
+interface QuickAccessMeta {
+  title: string;
+  subtitle: string;
+  category: Exclude<QuickAccessCategory, "All">;
+  destinationTag: string;
+}
+
+const QUICK_ACCESS_META: Record<string, QuickAccessMeta> = {
+  newsletter: {
+    title: "Jobs & Career Resources",
+    subtitle: "Govt, PSU & state job portals, exams & Openroot NewsLetter",
+    category: "Jobs & Career",
+    destinationTag: "Portal · Login",
+  },
+  "openroot-training": {
+    title: "Openroot Training",
+    subtitle: "Prompt engineering, AI workflows & investing courses",
+    category: "Learning",
+    destinationTag: "Courses · Login",
+  },
+  "software-as-a-service": {
+    title: "Openroot Services",
+    subtitle: "Custom websites, web apps & automation for MSMEs",
+    category: "Business",
+    destinationTag: "Services",
+  },
+  "oblique-ai": {
+    title: "Oblique AI",
+    subtitle: "Financial AI engines for pricing, stocks, wealth & loans",
+    category: "Software & AI",
+    destinationTag: "External App ↗",
+  },
+  "travel-expense-manager": {
+    title: "Travel Expense Manager",
+    subtitle: "Split group trip costs, settle balances & export PDFs",
+    category: "Utilities",
+    destinationTag: "Web + APK · Login",
+  },
+  "coevas-terminal": {
+    title: "Media Downloader",
+    subtitle: "Coevas Terminal desktop app for YouTube & social media",
+    category: "Software & AI",
+    destinationTag: "Windows App",
+  },
+  "makaut-grade-pro": {
+    title: "MAKAUT Grade Pro",
+    subtitle: "Official SGPA, YGPA, DGPA & CGPA to percentage tool",
+    category: "Learning",
+    destinationTag: "Student Tool · Login",
+  },
+  "gdrive-web-extension": {
+    title: "G Drive Automation",
+    subtitle: "Bulk file renaming & cleanup Chrome extension",
+    category: "Utilities",
+    destinationTag: "Chrome Extension ↗",
+  },
+};
 
 const SoftwareButton = memo(function SoftwareButton({
   slug,
@@ -298,15 +374,16 @@ const SoftwareButton = memo(function SoftwareButton({
   ) => void;
 }) {
   if (!ALLOWED_SLUGS.has(slug)) return null;
+  const meta = QUICK_ACCESS_META[slug];
 
   return (
     <button
-      className={`software-btn ot-focus-brand ot-active-scale ${
-        badgeText ? "software-btn--has-badge" : ""
-      }`}
+      className={`software-btn ot-focus-brand ot-active-scale ${badgeText ? "software-btn--has-badge" : ""
+        }`}
       onClick={onClick}
       onMouseMove={onMouseMove}
       type="button"
+      aria-label={`${meta?.title ?? name} — ${meta?.subtitle ?? ""}`}
     >
       {badgeText ? (
         <span className="software-badge">
@@ -318,7 +395,13 @@ const SoftwareButton = memo(function SoftwareButton({
         {iconMap[slug]}
       </div>
 
-      <span className="software-name">{name}</span>
+      <span className="software-name">{meta?.title ?? name}</span>
+      {meta?.subtitle && (
+        <span className="software-desc">{meta.subtitle}</span>
+      )}
+      {meta?.destinationTag && (
+        <span className="software-dest">{meta.destinationTag}</span>
+      )}
     </button>
   );
 });
@@ -332,18 +415,52 @@ SoftwareButton.displayName = "SoftwareButton";
 export default function Navbar() {
   const [viewportWidth, setViewportWidth] =
     useState<number>(getInitialWidth);
+  const [activeCategory, setActiveCategory] =
+    useState<QuickAccessCategory>("All");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const navigate = useNavigate();
 
   const isCompactMode =
     viewportWidth > 0 && viewportWidth < 1400;
 
-  // Openroot Services is a special navigation entry, not a softwareList record.
-  // Filtering it here also prevents duplicates if it was accidentally added
-  // to softwareList while maintaining the requested visual position below.
-  const visibleSoftwares = softwareList.filter(
-    (app) => app.slug !== SOFTWARE_AS_A_SERVICE_SLUG
-  );
+  const allQuickAccessItems = useMemo(() => {
+    const baseItems: Array<{ slug: string; name: string; badgeText?: string; description: string }> = [];
+    for (const app of softwareList) {
+      if (app.slug === SOFTWARE_AS_A_SERVICE_SLUG) continue;
+      baseItems.push({
+        slug: app.slug,
+        name: app.name,
+        badgeText: app.badgeText,
+        description: app.description,
+      });
+      if (app.slug === "openroot-training") {
+        baseItems.push({
+          slug: SOFTWARE_AS_A_SERVICE_SLUG,
+          name: "Openroot Services",
+          description: "Custom software, websites, desktop apps, and business automation.",
+        });
+      }
+    }
+    return baseItems;
+  }, []);
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return allQuickAccessItems.filter((item) => {
+      const meta = QUICK_ACCESS_META[item.slug];
+      if (activeCategory !== "All" && meta?.category !== activeCategory) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        (meta?.title.toLowerCase().includes(q) ?? false) ||
+        (meta?.subtitle.toLowerCase().includes(q) ?? false) ||
+        item.description.toLowerCase().includes(q)
+      );
+    });
+  }, [allQuickAccessItems, activeCategory, searchQuery]);
 
   const goTo = useCallback(
     (slug: string) => {
@@ -413,11 +530,10 @@ export default function Navbar() {
 
       <nav
         id="released-softwares-section"
-        className={`navbar ${
-          isCompactMode
+        className={`navbar ${isCompactMode
             ? "navbar--compact"
             : ""
-        }`}
+          }`}
         aria-label="Released Softwares"
       >
         <div
@@ -437,39 +553,78 @@ export default function Navbar() {
 
         <div className="navbar-content">
           <div className="software-header">
-            <h2 className="navbar-title">
-              Quick Access
-            </h2>
+            <div className="software-header-copy">
+              <h2 className="navbar-title">
+                Quick Access
+              </h2>
+              <p className="navbar-subtitle">
+                Jump straight to job portals, courses, free utilities, external AI apps, and business services.
+              </p>
+            </div>
+
+            <div className="navbar-search-wrap">
+              <input
+                type="search"
+                className="navbar-search"
+                placeholder="Search tools, jobs, courses..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search Openroot resources and tools"
+              />
+            </div>
           </div>
 
-          <div
-            className={`released-softwares ${
-              isCompactMode
-                ? "released-softwares--compact"
-                : ""
-            }`}
-          >
-            {visibleSoftwares.map((app) => (
-              <React.Fragment key={app.slug}>
-                <SoftwareButton
-                  slug={app.slug}
-                  name={app.name}
-                  badgeText={app.badgeText}
-                  onClick={() => goTo(app.slug)}
-                  onMouseMove={handleMouseMove}
-                />
-
-                {app.slug === "openroot-training" && (
-                  <SoftwareButton
-                    slug={SOFTWARE_AS_A_SERVICE_SLUG}
-                    name="Openroot Services"
-                    onClick={goToSoftwareAsAService}
-                    onMouseMove={handleMouseMove}
-                  />
-                )}
-              </React.Fragment>
+          <div className="navbar-filters" role="group" aria-label="Filter resources by category">
+            {QUICK_ACCESS_CATEGORIES.map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={`navbar-filter-btn${activeCategory === category ? " is-active" : ""}`}
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+              </button>
             ))}
           </div>
+
+          {filteredItems.length === 0 ? (
+            <div className="navbar-empty">
+              <p>No resources match &ldquo;{searchQuery}&rdquo; in {activeCategory}.</p>
+              <button
+                type="button"
+                className="navbar-filter-btn is-active"
+                onClick={() => {
+                  setActiveCategory("All");
+                  setSearchQuery("");
+                }}
+              >
+                Show all resources
+              </button>
+            </div>
+          ) : (
+            <div
+              className={`released-softwares ${isCompactMode
+                  ? "released-softwares--compact"
+                  : ""
+                }`}
+            >
+              {filteredItems.map((item) => (
+                <SoftwareButton
+                  key={item.slug}
+                  slug={item.slug}
+                  name={item.name}
+                  badgeText={item.badgeText}
+                  onClick={() =>
+                    item.slug === SOFTWARE_AS_A_SERVICE_SLUG
+                      ? goToSoftwareAsAService()
+                      : goTo(item.slug)
+                  }
+                  onMouseMove={handleMouseMove}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </nav>
     </>

@@ -54,6 +54,53 @@ const MOTIVE_POINTS: Array<{ n: string; text: string; accent: Accent }> = [
   { n: "04", text: "Digital systems for small businesses", accent: "violet" },
 ];
 
+const USER_PATHWAYS: Array<{
+  n: string;
+  accent: Accent;
+  title: string;
+  sublabel: string;
+  desc: string;
+  cta: string;
+  to: string;
+}> = [
+  {
+    n: "01",
+    accent: "coral",
+    title: "Find Jobs & Career Resources",
+    sublabel: "Openroot NewsLetter",
+    desc: "Browse Central, State & PSU recruitment portals, exam links, and student academic sites.",
+    cta: "Explore job resources →",
+    to: "/softwares/newsletter",
+  },
+  {
+    n: "02",
+    accent: "yellow",
+    title: "Learn & Build Skills",
+    sublabel: "Openroot Training",
+    desc: "Join practical, ad-free courses in Prompt Engineering and Financial Investing.",
+    cta: "Browse courses →",
+    to: "/softwares/openroot-training",
+  },
+  {
+    n: "03",
+    accent: "mint",
+    title: "Explore Software & AI Tools",
+    sublabel: "Software Hub",
+    desc: "Use Travel Expense Manager, MAKAUT Grade Pro, Media Downloader, and Oblique AI.",
+    cta: "Open Software Hub →",
+    to: "/softwares",
+  },
+  {
+    n: "04",
+    accent: "blue",
+    title: "Get Business Software Solutions",
+    sublabel: "Openroot Services",
+    desc: "Custom websites, web apps, desktop tools, and workflow automation for MSMEs.",
+    cta: "View business services →",
+    to: "/software-solutions",
+  },
+];
+
 // ─── Small pieces ─────────────────────────────────────────────────────────────
 
 function SectionHead({
@@ -145,6 +192,47 @@ export default function About(): React.JSX.Element {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* USER PATHWAYS */}
+      <section
+        id="user-pathways"
+        className="openrootSystems-about__section"
+        aria-labelledby="pathways-title"
+      >
+        <div className="openrootSystems-about__container">
+          <SectionHead
+            id="pathways-title"
+            title="What brings you to Openroot today?"
+            text="Choose your goal below to jump straight to the right portal, tool, course, or service."
+          />
+
+          <div className="openrootSystems-about__pathways">
+            {USER_PATHWAYS.map((pathway) => (
+              <Link
+                key={pathway.n}
+                to={pathway.to}
+                className="openrootSystems-about__pathway"
+              >
+                <div className="openrootSystems-about__pathway-top">
+                  <span
+                    className={`openrootSystems-about__marker openrootSystems-about__marker--${pathway.accent}`}
+                  >
+                    {pathway.n}
+                  </span>
+                  <span className="openrootSystems-about__pathway-sub">
+                    {pathway.sublabel}
+                  </span>
+                </div>
+                <h3 className="openrootSystems-about__h4">{pathway.title}</h3>
+                <p className="openrootSystems-about__body">{pathway.desc}</p>
+                <span className="openrootSystems-about__pathway-cta">
+                  {pathway.cta}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

@@ -483,9 +483,13 @@ export default function SoftwarePage() {
                     <polygon points="5 3 19 12 5 21 5 3" />
                   </svg>
                 </span>
-                Launch Software
+                {INTERNAL_ROUTES[tool.slug] ? "Launch Software" : "Launch External App ↗"}
               </button>
-              <p className="sp-launch-note">Login required · Secure access</p>
+              <p className="sp-launch-note">
+                {INTERNAL_ROUTES[tool.slug]
+                  ? "Login required · Secure access"
+                  : "Opens independently deployed app · Login required"}
+              </p>
             </div>
           </div>
         </div>
