@@ -189,7 +189,7 @@ const Header = () => {
     }
     if (user) {
       sessionStorage.setItem("openrootSystemsOpenProfileDetails", "1");
-      navigate("/userlogin");
+      navigate("/login");
       return;
     }
     setShowLoginChoice(true);
@@ -306,7 +306,7 @@ const Header = () => {
                 <button
                   type="button"
                   className="openrootSystems-choice__option"
-                  onClick={() => goAuth("user", "/userlogin")}
+                  onClick={() => goAuth("user", "/login")}
                   disabled={pending !== null}
                   aria-busy={pending === "user"}
                 >

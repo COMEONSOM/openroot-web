@@ -22,14 +22,14 @@
   --oa-ink: #101319;
   --oa-white: #ffffff;
   --oa-display: "Bricolage Grotesque", var(--ot-font, system-ui), sans-serif;
-  position: fixed;
-  inset: 0;
-  z-index: 3000;
+  position: relative;
+  min-height: 100dvh;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-start;
   padding: clamp(0.75rem, 3vw, 1.5rem);
-  overflow-y: auto;
+  padding-bottom: max(clamp(0.75rem, 3vw, 1.5rem), env(safe-area-inset-bottom));
+  overflow-x: hidden;
   /* fully opaque: the page behind must never show through */
   background-color: var(--oa-bg);
   color: var(--oa-text);
@@ -532,11 +532,31 @@ html[data-theme="light"] .openrootSystems-auth__logo-img--dark {
 }
 @media (max-width: 480px) {
   .openrootSystems-auth {
-    align-items: flex-end;
-    padding: 0;
+    justify-content: flex-start;
+    padding: 0.75rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
   .openrootSystems-auth__shell {
     width: 100%;
+    margin: 0 auto;
+  }
+  .openrootSystems-auth__main {
+    padding: 1.25rem 1rem;
+  }
+  .openrootSystems-auth__h2 {
+    font-size: clamp(1.35rem, 6vw, 1.65rem);
+  }
+  .openrootSystems-auth__text {
+    overflow-wrap: anywhere;
+  }
+  .openrootSystems-auth__flow {
+    padding: 0.9rem 1rem 1rem;
+  }
+  .openrootSystems-auth__flow-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .openrootSystems-auth__flow-item {
+    padding: 0.7rem 0.5rem;
   }
   .openrootSystems-auth__identity {
     flex-direction: column;

@@ -361,11 +361,9 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
     </button>
   );
   return (
-    <div className="openrootSystems-auth" role="presentation">
+    <main id="main-content" className="openrootSystems-auth">
       <div
         className="openrootSystems-auth__shell"
-        role="dialog"
-        aria-modal="true"
         aria-labelledby="login-modal-title"
         ref={shellRef}
       >
@@ -594,6 +592,6 @@ export default memo(function UserLoginModal({ onClose, onLogin, onLogout }: Logi
           </aside>
         </div>
       </div>
-    </div>
+    </main>
   );
 });

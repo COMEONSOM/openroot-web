@@ -302,9 +302,8 @@
 }
 
 .legal-doc__footer {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--ld-line);
+  margin-top: 2.25rem;
+  padding-top: 0.5rem;
   font-size: 0.85rem;
   color: var(--ld-muted);
   display: flex;

@@ -1,9 +1,7 @@
-import { Suspense, lazy, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import "./styles/Footer.css";
 import { Link } from "react-router-dom";
 import { ADMIN_SESSION_SYNC_EVENT, readAdminSession } from "../lib/adminSession";
-
-const FaqModal = lazy(() => import("../components/FaqModal"));
 
 // ─── Student database URL ─────────────────────────────────────
 const STUDENT_DATABASE_URL =
@@ -138,7 +136,6 @@ function FooterLinkCell({ link }: { link: FooterLink }) {
 // ─── Component ────────────────────────────────────────────────
 
 export default function Footer() {
-  const [openFaq, setOpenFaq] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
 
   // Admin session sync
@@ -180,15 +177,12 @@ export default function Footer() {
                 </a>
               )}
 
-              <button
-                type="button"
+              <Link
+                to="/frequently-asked-questions"
                 className="or-footer-link"
-                onClick={() => {
-                  setOpenFaq(true);
-                }}
               >
                 <Cell arrow="→">FAQs</Cell>
-              </button>
+              </Link>
 
               <Link
                 to="/certificate-verification"
@@ -238,13 +232,6 @@ export default function Footer() {
           <span className="or-footer-location">Kolkata, West Bengal, India</span>
         </div>
       </div>
-
-      {/* FAQ MODAL */}
-      <Suspense fallback={null}>
-        {openFaq && (
-          <FaqModal isOpen={openFaq} onClose={() => setOpenFaq(false)} />
-        )}
-      </Suspense>
     </footer>
   );
 }

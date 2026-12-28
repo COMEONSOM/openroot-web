@@ -51,6 +51,7 @@ const PrivacyPolicy = lazy(() => import("./pages/Legal/privacy-policy"));
 const Terms = lazy(() => import("./pages/Legal/terms"));
 const License = lazy(() => import("./pages/Legal/SoftwareLicense-coevas"));
 const OpenrootGDriveSupport = lazy(() => import("./pages/Legal/openroot-GDrive-support"));
+const FaqPage = lazy(() => import("./pages/FaqPage"));
 const NewsLetter = lazy(() => import("./pages/NewsLetter"));
 const CoeasTerminal = lazy(() => import("./pages/coevas"));
 const CoevasTerms = lazy(() => import("./pages/Legal/coevas-legal-terms"));
@@ -146,7 +147,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = memo(({ children })
 
   if (user === undefined && !isAdmin) return <PageLoader />;
   if (!user && !isAdmin) {
-    return <Navigate to="/userlogin" state={{ from: location }} replace />;
+    return <Navigate to="/login" state={{ from: location }} replace />;
   }
   return <>{children}</>;
 });
@@ -156,7 +157,13 @@ function getSafeReturnPath(state: unknown): string | null {
   if (!state || typeof state !== "object" || !("from" in state)) return null;
   const from = (state as { from?: { pathname?: string; search?: string; hash?: string } }).from;
   if (!from?.pathname) return null;
-  if (from.pathname === "/userlogin" || from.pathname === "/adminlogin") return null;
+  if (
+    from.pathname === "/login" ||
+    from.pathname === "/userlogin" ||
+    from.pathname === "/adminlogin"
+  ) {
+    return null;
+  }
   return `${from.pathname}${from.search ?? ""}${from.hash ?? ""}`;
 }
 
@@ -189,9 +196,14 @@ const UserLoginRoute = memo(() => {
   };
 
   return (
-    <HeaderShell>
+    <>
       <Helmet>
         <title>{`Sign In | ${SITE_NAME}`}</title>
+        <meta
+          name="description"
+          content="Sign in to your Openroot Systems account to access tools, Openroot Training courses, and career resources."
+        />
+        <link rel="canonical" href={`${SITE_URL}/login`} />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <Suspense fallback={<PageLoader />}>
@@ -201,7 +213,7 @@ const UserLoginRoute = memo(() => {
           onLogout={handleLogout}
         />
       </Suspense>
-    </HeaderShell>
+    </>
   );
 });
 UserLoginRoute.displayName = "UserLoginRoute";
@@ -284,6 +296,7 @@ function AppContent() {
   migrateBrandStorage();
   const location = useLocation();
   const isLoginRoute =
+    location.pathname === "/login" ||
     location.pathname === "/userlogin" ||
     location.pathname === "/adminlogin";
 
@@ -299,7 +312,8 @@ function AppContent() {
         <Suspense fallback={<PageLoader />}>
           <Routes>
           {/* Legacy redirects */}
-          <Route path="/user-login" element={<Navigate to="/userlogin" replace />} />
+          <Route path="/user-login" element={<Navigate to="/login" replace />} />
+          <Route path="/userlogin" element={<Navigate to="/login" replace />} />
           <Route path="/admin-login" element={<Navigate to="/adminlogin" replace />} />
           <Route path="/openrootsystems" element={<Navigate to="/openroot-systems" replace />} />
           <Route path="/about-openroot-systems" element={<Navigate to="/openroot-systems" replace />} />
@@ -310,7 +324,7 @@ function AppContent() {
           <Route path="/softwares/openroot-classes" element={<Navigate to="/openroot-training" replace />} />
 
           {/* Auth */}
-          <Route path="/userlogin" element={<UserLoginRoute />} />
+          <Route path="/login" element={<UserLoginRoute />} />
           <Route path="/adminlogin" element={<AdminLoginRoute />} />
 
           {/* ── HOME ─────────────────────────────────────────── */}
@@ -549,6 +563,65 @@ function AppContent() {
                   <link rel="canonical" href={`${SITE_URL}/support`} />
                 </Helmet>
                 <OpenrootGDriveSupport />
+              </>
+            }
+          />
+
+          {/* ── FAQ (STANDALONE) ──────────────────────────────── */}
+          <Route path="/faq" element={<Navigate to="/frequently-asked-questions" replace />} />
+          <Route path="/faqs" element={<Navigate to="/frequently-asked-questions" replace />} />
+          <Route
+            path="/frequently-asked-questions"
+            element={
+              <>
+                <Helmet>
+                  <title>{`Frequently Asked Questions | ${SITE_NAME}`}</title>
+                  <meta
+                    name="description"
+                    content="Find answers about Openroot Systems software, AI tools, Openroot Training courses, career resources, accounts, legal policies, and custom software solutions."
+                  />
+                  <link rel="canonical" href={`${SITE_URL}/frequently-asked-questions`} />
+                  <meta name="robots" content="index, follow" />
+                  <meta property="og:type" content="website" />
+                  <meta property="og:title" content={`Frequently Asked Questions | ${SITE_NAME}`} />
+                  <meta
+                    property="og:description"
+                    content="Find answers about Openroot Systems software, AI tools, Openroot Training courses, career resources, accounts, legal policies, and custom software solutions."
+                  />
+                  <meta property="og:url" content={`${SITE_URL}/frequently-asked-questions`} />
+                  <meta name="twitter:title" content={`Frequently Asked Questions | ${SITE_NAME}`} />
+                  <meta
+                    name="twitter:description"
+                    content="Find answers about Openroot Systems software, AI tools, Openroot Training courses, career resources, accounts, legal policies, and custom software solutions."
+                  />
+                  <script type="application/ld+json">
+                    {JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "WebPage",
+                      name: `Frequently Asked Questions | ${SITE_NAME}`,
+                      url: `${SITE_URL}/frequently-asked-questions`,
+                      description:
+                        "Answers about Openroot Systems software, Openroot Training courses, career resources, policies, and custom software solutions.",
+                      isPartOf: { "@id": ORG_ID },
+                    })}
+                  </script>
+                  <script type="application/ld+json">
+                    {JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "BreadcrumbList",
+                      itemListElement: [
+                        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                        {
+                          "@type": "ListItem",
+                          position: 2,
+                          name: "Frequently Asked Questions",
+                          item: `${SITE_URL}/frequently-asked-questions`,
+                        },
+                      ],
+                    })}
+                  </script>
+                </Helmet>
+                <FaqPage />
               </>
             }
           />

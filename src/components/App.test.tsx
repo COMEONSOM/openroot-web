@@ -48,4 +48,37 @@ describe("App", () => {
     ).toBeInTheDocument();
     expect(window.location.pathname).toBe("/license");
   });
+
+  it("renders standalone /login page without dialog overlay and canonicalizes /userlogin", async () => {
+    window.history.pushState({}, "", "/userlogin");
+    render(
+      <HelmetProvider>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </HelmetProvider>
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "Welcome to the world of smart people." })
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/login");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveClass("openrootSystems-auth");
+  });
+
+  it("renders standalone /frequently-asked-questions page directly", async () => {
+    window.history.pushState({}, "", "/frequently-asked-questions");
+    render(
+      <HelmetProvider>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </HelmetProvider>
+    );
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Frequently Asked Questions" })
+    ).toBeInTheDocument();
+  });
 });

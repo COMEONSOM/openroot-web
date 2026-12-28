@@ -136,7 +136,7 @@ const Header = () => {
     }
     if (user) {
       sessionStorage.setItem("openrootSystemsOpenProfileDetails", "1");
-      navigate("/userlogin");
+      navigate("/login");
       return;
     }
     setShowLoginChoice(true);
@@ -144,7 +144,7 @@ const Header = () => {
 
   const goUserLogin = useCallback(() => {
     closeModal();
-    navigate("/userlogin");
+    navigate("/login");
   }, [navigate, closeModal]);
 
   const goAdminLogin = useCallback(() => {

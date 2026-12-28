@@ -90,6 +90,13 @@
   </url>
 
   <url>
+    <loc>https://openrootsystems.in/frequently-asked-questions</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://openrootsystems.in/founder</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>yearly</changefreq>
