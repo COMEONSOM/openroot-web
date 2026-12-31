@@ -88,3 +88,69 @@ export async function fetchCoevasReleases(signal?: AbortSignal): Promise<CoevasR
   cachedReleases = releases;
   return [...releases];
 }
+
+const COEVAS_LATEST_RELEASE_API =
+  "https://api.github.com/repos/COMEONSOM/openroot-web/releases/latest";
+const LATEST_CACHE_TTL_MS = 5 * 60 * 1000;
+
+export interface LatestCoevasRelease {
+  tagName: string;
+  publishedAt: string;
+  formattedDate: string;
+  htmlUrl: string;
+}
+
+let cachedLatestRelease: { value: LatestCoevasRelease; expiresAt: number } | null = null;
+
+function formatReleaseDate(isoDate: string): string {
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return isoDate;
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  }).format(parsed);
+}
+
+export async function fetchLatestCoevasRelease(
+  signal?: AbortSignal
+): Promise<LatestCoevasRelease> {
+  if (cachedLatestRelease && Date.now() < cachedLatestRelease.expiresAt) {
+    return cachedLatestRelease.value;
+  }
+
+  const response = await fetch(COEVAS_LATEST_RELEASE_API, {
+    signal,
+    headers: { Accept: "application/vnd.github+json" },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Unable to load latest release (HTTP ${response.status}).`);
+  }
+
+  const data = (await response.json()) as {
+    tag_name?: string;
+    published_at?: string | null;
+    created_at?: string;
+    html_url?: string;
+  };
+
+  if (!data?.tag_name) {
+    throw new Error("Latest release tag is unavailable.");
+  }
+
+  const publishedAt = data.published_at ?? data.created_at ?? "";
+  const latest: LatestCoevasRelease = {
+    tagName: data.tag_name,
+    publishedAt,
+    formattedDate: publishedAt ? formatReleaseDate(publishedAt) : "Date unavailable",
+    htmlUrl: data.html_url || "https://github.com/COMEONSOM/openroot-web/releases",
+  };
+
+  cachedLatestRelease = {
+    value: latest,
+    expiresAt: Date.now() + LATEST_CACHE_TTL_MS,
+  };
+
+  return latest;
+}

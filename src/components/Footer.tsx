@@ -42,21 +42,10 @@ const TRUST_BADGES = [
 
 const SITEMAP_LINKS: FooterLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
+  { label: "Customer Support", href: "/support" },
   { label: "Founder Details", href: "/founder" },
   { label: "Business & Brand Information", href: "/openroot-systems" },
   { label: "Released Softwares", href: "/softwares" },
-  {
-    label: "Watch Content",
-    href: "https://www.youtube.com/@openrootSystemssystems",
-    rel: "noopener noreferrer",
-    target: "_blank",
-  },
-  {
-    label: "Music Production",
-    href: "https://www.youtube.com/@somu.youtube",
-    rel: "noopener noreferrer",
-    target: "_blank",
-  },
 ];
 
 const REACHOUT_LINKS: FooterLink[] = [
@@ -88,6 +77,18 @@ const REACHOUT_LINKS: FooterLink[] = [
   {
     label: "Facebook",
     href: "https://www.facebook.com/OpenrootSystems",
+    rel: "noopener noreferrer",
+    target: "_blank",
+  },
+  {
+    label: "Music Production",
+    href: "https://www.youtube.com/@somu.youtube",
+    rel: "noopener noreferrer",
+    target: "_blank",
+  },
+  {
+    label: "Watch Content",
+    href: "https://www.youtube.com/@openrootSystemssystems",
     rel: "noopener noreferrer",
     target: "_blank",
   },

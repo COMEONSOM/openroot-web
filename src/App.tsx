@@ -50,7 +50,7 @@ const CertificateVerification = lazy(() => import("./components/CertificateVerif
 const PrivacyPolicy = lazy(() => import("./pages/Legal/privacy-policy"));
 const Terms = lazy(() => import("./pages/Legal/terms"));
 const License = lazy(() => import("./pages/Legal/SoftwareLicense-coevas"));
-const OpenrootGDriveSupport = lazy(() => import("./pages/Legal/openroot-GDrive-support"));
+const OpenrootGDriveSupport = lazy(() => import("./pages/SupportPage"));
 const FaqPage = lazy(() => import("./pages/FaqPage"));
 const NewsLetter = lazy(() => import("./pages/NewsLetter"));
 const CoeasTerminal = lazy(() => import("./pages/coevas"));
@@ -558,9 +558,46 @@ function AppContent() {
             element={
               <>
                 <Helmet>
-                  <title>Support – Openroot G Drive Automation System</title>
-                  <meta name="description" content="Get support for the Openroot G Drive Automation System Chrome extension. Installation guides, FAQs and troubleshooting." />
+                  <title>{`Customer Support | ${SITE_NAME}`}</title>
+                  <meta
+                    name="description"
+                    content="Official Customer Support for Openroot Systems and Coevas Terminal. Get installation help, troubleshooting guides, FAQs, and verified support contact channels."
+                  />
                   <link rel="canonical" href={`${SITE_URL}/support`} />
+                  <meta name="robots" content="index, follow" />
+                  <meta property="og:type" content="website" />
+                  <meta property="og:title" content={`Customer Support | ${SITE_NAME}`} />
+                  <meta
+                    property="og:description"
+                    content="Official Customer Support for Openroot Systems and Coevas Terminal. Get installation help, troubleshooting guides, FAQs, and verified support contact channels."
+                  />
+                  <meta property="og:url" content={`${SITE_URL}/support`} />
+                  <meta name="twitter:title" content={`Customer Support | ${SITE_NAME}`} />
+                  <meta
+                    name="twitter:description"
+                    content="Official Customer Support for Openroot Systems and Coevas Terminal. Get installation help, troubleshooting guides, FAQs, and verified support contact channels."
+                  />
+                  <script type="application/ld+json">
+                    {JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "WebPage",
+                      name: `Customer Support | ${SITE_NAME}`,
+                      url: `${SITE_URL}/support`,
+                      description:
+                        "Official Customer Support portal for Openroot Systems applications, including Coevas Terminal and web tools.",
+                      isPartOf: { "@id": ORG_ID },
+                    })}
+                  </script>
+                  <script type="application/ld+json">
+                    {JSON.stringify({
+                      "@context": "https://schema.org",
+                      "@type": "BreadcrumbList",
+                      itemListElement: [
+                        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+                        { "@type": "ListItem", position: 2, name: "Customer Support", item: `${SITE_URL}/support` },
+                      ],
+                    })}
+                  </script>
                 </Helmet>
                 <OpenrootGDriveSupport />
               </>

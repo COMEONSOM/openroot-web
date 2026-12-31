@@ -22,7 +22,7 @@ const ROUTES = [
   { path: "/certificate-verification", changefreq: "monthly", priority: "0.7" },
   { path: "/frequently-asked-questions", changefreq: "monthly", priority: "0.8" },
   { path: "/founder", changefreq: "yearly", priority: "0.7" },
-  { path: "/support", changefreq: "yearly", priority: "0.5" },
+  { path: "/support", changefreq: "monthly", priority: "0.8" },
   { path: "/terms", changefreq: "yearly", priority: "0.4" },
   { path: "/privacy-policy", changefreq: "yearly", priority: "0.4" },
   { path: "/coevas-terms", changefreq: "yearly", priority: "0.4" },
