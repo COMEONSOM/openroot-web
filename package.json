@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "sitemap": "node scripts/generate-sitemap.js",
-    "build": "node scripts/generate-sitemap.js && vite build",
+    "build": "node scripts/generate-sitemap.js && vite build && node scripts/prerender.js",
     "compress": "node scripts/compress-images.js",
     "lint": "eslint .",
     "maintenance:on": "node scripts/maintenance-on.js",

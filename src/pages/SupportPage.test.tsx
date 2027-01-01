@@ -140,7 +140,7 @@ describe("SupportPage & Footer Customer Support link", () => {
     expect(musicLink).toHaveAttribute("rel", "noopener noreferrer");
 
     const watchLink = within(reachoutNav).getByRole("link", { name: /Watch Content/i });
-    expect(watchLink).toHaveAttribute("href", "https://www.youtube.com/@openrootSystemssystems");
+    expect(watchLink).toHaveAttribute("href", "https://www.youtube.com/@openrootsystems");
     expect(watchLink).toHaveAttribute("target", "_blank");
     expect(watchLink).toHaveAttribute("rel", "noopener noreferrer");
   });

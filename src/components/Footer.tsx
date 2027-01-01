@@ -88,7 +88,7 @@ const REACHOUT_LINKS: FooterLink[] = [
   },
   {
     label: "Watch Content",
-    href: "https://www.youtube.com/@openrootSystemssystems",
+    href: "https://www.youtube.com/@openrootsystems",
     rel: "noopener noreferrer",
     target: "_blank",
   },

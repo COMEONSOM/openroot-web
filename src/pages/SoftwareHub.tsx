@@ -27,15 +27,14 @@ const itemListSchema = {
 
 const orgSchema = {
   "@context": "https://schema.org",
-  "@type": "Brand",
-  "@id": "https://openrootsystems.in/#brand",
+  "@type": "Organization",
+  "@id": "https://openrootsystems.in/#organization",
   "name": "Openroot Systems",
-  "url": "https://openrootsystems.in",
+  "url": "https://openrootsystems.in/",
   "logo": "https://openrootsystems.in/assets/company-icon.png",
-  "sameAs": [],
-  "owner": { "@id": "https://openrootsystems.in/#organization" },
+  "brand": { "@id": "https://openrootsystems.in/softwares/oblique-ai#brand" },
   "description":
-    "Openroot Systems is the independent product brand behind its software and productivity tools.",
+    "Openroot Systems is an MSME-registered business offering custom software services, practical AI & finance training, and digital productivity tools.",
 };
 
 const breadcrumbSchema = {
