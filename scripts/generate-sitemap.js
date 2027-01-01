@@ -11,7 +11,6 @@ const ROUTES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/openroot-systems", changefreq: "monthly", priority: "0.9" },
   { path: "/softwares", changefreq: "weekly", priority: "0.9" },
-  { path: "/softwares/openroot-training", changefreq: "monthly", priority: "0.85" },
   { path: "/softwares/oblique-ai", changefreq: "monthly", priority: "0.85" },
   { path: "/softwares/makaut-grade-pro", changefreq: "monthly", priority: "0.85" },
   { path: "/softwares/travel-expense-manager", changefreq: "monthly", priority: "0.85" },

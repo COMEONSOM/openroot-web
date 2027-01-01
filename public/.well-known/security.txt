@@ -1,7 +1,6 @@
-# Flamepost Security Disclosure Policy
-# Flamepost is a product brand owned and operated by Openroot Systems.
+# Openroot Systems Security Disclosure Policy
 
 Contact: mailto:connect.openroot@gmail.com
 Expires: 2027-06-01T00:00:00.000Z
 Preferred-Languages: en, bn
-Canonical: https://flamepost.in/.well-known/security.txt
+Canonical: https://openrootsystems.in/.well-known/security.txt

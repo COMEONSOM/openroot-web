@@ -1,34 +1,30 @@
 # Openroot Systems
 
-> Openroot Systems is a digital product by Openroot Systems, an MSME-registered business in West Bengal, India.
-
-Openroot Systems provides custom software services, learning programs, and digital productivity products. Its public site describes software development for businesses, practical technology and AI education, and tools for students and professionals. Openroot Systems is the registered parent business;
+> Openroot Systems is an MSME-registered business (UDYAM-WB-14-0263034) based in Kolkata, West Bengal, India, providing custom software services, practical AI & finance training, and digital productivity tools.
 
 ## About Openroot Systems
 
-Openroot Systems builds custom applications, portals, and workflow automation for businesses and public organizations. Its learning programs cover practical technology, AI skills, and financial literacy. The site also offers public software tools, including a MAKAUT grade calculator, a travel expense manager, certificate verification, and Coevas Terminal.
+Openroot Systems builds custom web applications, business automation, and software tools for individuals, students, and organizations. Its independent products include Oblique AI (a financial AI assistant) and Coevas Terminal (a Windows desktop media utility).
 
-Openroot Systems is a product brand, not a separately registered business entity. Public information about the parent business and its relationship to Openroot Systems is available on the business profile page.
+## Public Pages
 
-## Important Pages
-
-- [Home](https://openrootsystems.in/): Overview of Openroot Systems and its public offerings.
-- [Openroot Systems](https://openrootsystems.in/openroot-systems): Registered parent business and business information.
-- [Software hub](https://openrootsystems.in/softwares): Public software listings.
-- [Software solutions](https://openrootsystems.in/software-solutions): Custom software services for organizations.
-- [MAKAUT Grade Pro](https://openrootsystems.in/makaut-grade-pro): Grade and percentage calculator for MAKAUT students.
-- [Travel Expense Manager](https://openrootsystems.in/travel-expense-manager): Group trip expense tracking tool.
-- [Coevas Terminal](https://openrootsystems.in/coevas-terminal): Public media utility page.
-- [Openroot Training](https://openrootsystems.in/openroot-training): Public learning platform and course information.
-- [Certificate verification](https://openrootsystems.in/certificate-verification): Public certificate lookup page.
-- [Founder profile](https://openrootsystems.in/founder): Public profile of the founder.
-- [Privacy policy](https://openrootsystems.in/privacy-policy): Privacy information for the website.
-- [Terms](https://openrootsystems.in/terms): Website terms and conditions.
-
-## Brand and Business Identity
-
-Openroot Systems is a product of Openroot Systems. Openroot Systems is the parent business, and Openroot Systems is the product brand presented at this domain. Use the linked business profile and legal pages for current official details.
+- [Home](https://openrootsystems.in/): Overview of Openroot Systems and its offerings.
+- [Openroot Systems](https://openrootsystems.in/openroot-systems): Business & brand profile and UDYAM registration details.
+- [Software Hub](https://openrootsystems.in/softwares): Public directory of released software and utilities.
+- [Oblique AI](https://openrootsystems.in/softwares/oblique-ai): Financial AI assistant overview.
+- [Coevas Terminal](https://openrootsystems.in/softwares/coevas-terminal): Windows desktop media downloader details and releases.
+- [MAKAUT Grade Pro](https://openrootsystems.in/softwares/makaut-grade-pro): GPA to percentage calculator overview.
+- [Travel Expense Manager](https://openrootsystems.in/softwares/travel-expense-manager): Group trip expense splitter overview.
+- [Software Solutions](https://openrootsystems.in/software-solutions): Custom software development and automation services.
+- [Customer Support](https://openrootsystems.in/support): Official support portal for Coevas Terminal and Openroot Systems products.
+- [Frequently Asked Questions](https://openrootsystems.in/frequently-asked-questions): Searchable FAQ directory.
+- [Certificate Verification](https://openrootsystems.in/certificate-verification): Public course certificate verification.
+- [Founder Profile](https://openrootsystems.in/founder): Profile of Somnath Banerjee, founder of Openroot Systems.
+- [Privacy Policy](https://openrootsystems.in/privacy-policy): Website privacy policy.
+- [Terms & Conditions](https://openrootsystems.in/terms): Website terms and conditions.
+- [Coevas Software License](https://openrootsystems.in/license): End-user software license for Coevas Terminal.
+- [Coevas Terms of Use](https://openrootsystems.in/coevas-terms): Terms of use for Coevas Terminal.
 
 ## Discovery
 
-Openroot Systems does not currently publish an MCP server, A2A agent, callable AI API, or other agentic resource in the Agentic Resource Discovery catalog. The site's discovery manifest is available at [ARD manifest](https://openrootsystems.in/.well-known/ard.json).
+Openroot Systems does not currently publish an MCP server, A2A agent, or callable AI API in the Agentic Resource Discovery catalog. The site's discovery manifest is available at [ARD manifest](https://openrootsystems.in/.well-known/ard.json).
