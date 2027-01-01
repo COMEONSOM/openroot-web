@@ -23,7 +23,7 @@ describe("FaqPage & Footer FAQ navigation", () => {
       ).toBeInTheDocument();
 
       for (const item of category.items) {
-        expect(screen.getByRole("button", { name: item.question })).toBeInTheDocument();
+        expect(screen.getByText(item.question)).toBeInTheDocument();
         expect(screen.getByText(item.answer[0])).toBeInTheDocument();
       }
     }

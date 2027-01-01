@@ -13,7 +13,7 @@ const templatePath = path.join(distDir, "index.html");
 
 const PRERENDER_ROUTES = [
   "/",
-  "/openroot-systems",
+  "/brand-information",
   "/softwares",
   "/softwares/oblique-ai",
   "/softwares/coevas-terminal",

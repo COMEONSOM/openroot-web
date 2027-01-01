@@ -44,7 +44,7 @@ const SITEMAP_LINKS: FooterLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Customer Support", href: "/support" },
   { label: "Founder Details", href: "/founder" },
-  { label: "Business & Brand Information", href: "/openroot-systems" },
+  { label: "Brand Information", href: "/brand-information" },
   { label: "Released Softwares", href: "/softwares" },
 ];
 

@@ -90,7 +90,7 @@ export function renderRoute(url: string): PrerenderResult {
                 </HomeShell>
               }
             />
-            <Route path="/openroot-systems" element={<OpenrootSystems />} />
+            <Route path="/brand-information" element={<OpenrootSystems />} />
             <Route
               path="/softwares"
               element={
@@ -388,7 +388,7 @@ function getRouteFallbackMeta(url: string): {
   let description =
     "Openroot Systems is an MSME-registered business offering custom software services, practical AI & finance training, and free digital productivity tools.";
 
-  if (url === "/openroot-systems") {
+  if (url === "/brand-information") {
     title = "Openroot Systems | Brand Information";
     description =
       "Openroot Systems is an MSME-registered business in West Bengal, operating Openroot Training, Openroot Services and independent products.";

@@ -9,7 +9,7 @@ Openroot Systems builds custom web applications, business automation, and softwa
 ## Public Pages
 
 - [Home](https://openrootsystems.in/): Overview of Openroot Systems and its offerings.
-- [Openroot Systems](https://openrootsystems.in/openroot-systems): Business & brand profile and UDYAM registration details.
+- [Brand Information](https://openrootsystems.in/brand-information): Business & brand profile and UDYAM registration details.
 - [Software Hub](https://openrootsystems.in/softwares): Public directory of released software and utilities.
 - [Oblique AI](https://openrootsystems.in/softwares/oblique-ai): Financial AI assistant overview.
 - [Coevas Terminal](https://openrootsystems.in/softwares/coevas-terminal): Windows desktop media downloader details and releases.

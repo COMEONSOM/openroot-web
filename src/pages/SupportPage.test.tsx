@@ -128,6 +128,10 @@ describe("SupportPage & Footer Customer Support link", () => {
       "href",
       "/support"
     );
+    expect(within(sitemapNav).getByRole("link", { name: /Brand Information/i })).toHaveAttribute(
+      "href",
+      "/brand-information"
+    );
     expect(within(sitemapNav).queryByRole("link", { name: /Music Production/i })).not.toBeInTheDocument();
     expect(within(sitemapNav).queryByRole("link", { name: /Watch Content/i })).not.toBeInTheDocument();
 

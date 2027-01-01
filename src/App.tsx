@@ -315,8 +315,9 @@ function AppContent() {
           <Route path="/user-login" element={<Navigate to="/login" replace />} />
           <Route path="/userlogin" element={<Navigate to="/login" replace />} />
           <Route path="/admin-login" element={<Navigate to="/adminlogin" replace />} />
-          <Route path="/openrootsystems" element={<Navigate to="/openroot-systems" replace />} />
-          <Route path="/about-openroot-systems" element={<Navigate to="/openroot-systems" replace />} />
+          <Route path="/openrootsystems" element={<Navigate to="/brand-information" replace />} />
+          <Route path="/about-openroot-systems" element={<Navigate to="/brand-information" replace />} />
+          <Route path="/openroot-systems" element={<Navigate to="/brand-information" replace />} />
           <Route path="/openroot-services" element={<Navigate to="/software-solutions" replace />} />
           <Route path="/softwares/nior-ai" element={<Navigate to="/softwares/oblique-ai" replace />} />
           <Route path="/openroot-classes/*" element={<LegacyPathRedirect from="/openroot-classes" to="/openroot-training" />} />
@@ -664,7 +665,7 @@ function AppContent() {
           />
 
           {/* ── ENTITY PAGE ──────────────────────────────────── */}
-          <Route path="/openroot-systems" element={<OpenrootSystems />} />
+          <Route path="/brand-information" element={<OpenrootSystems />} />
 
           {/* ── PROTECTED TOOLS ──────────────────────────────── */}
           <Route

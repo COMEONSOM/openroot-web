@@ -91,8 +91,8 @@ const SERVICES = [
 const SCHEMA = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": `${SITE_URL}/openroot-systems#aboutpage`,
-  url: `${SITE_URL}/openroot-systems`,
+  "@id": `${SITE_URL}/brand-information#aboutpage`,
+  url: `${SITE_URL}/brand-information`,
   name: "Openroot Systems | About the Business",
   description:
     "Openroot Systems is an MSME-registered business operating Openroot Training, Openroot Services and independent products.",
@@ -106,7 +106,7 @@ const SCHEMA = {
         "@type": "ListItem",
         position: 2,
         name: "Openroot Systems – Official Information",
-        item: `${SITE_URL}/openroot-systems`,
+        item: `${SITE_URL}/brand-information`,
       },
     ],
   },
@@ -189,7 +189,7 @@ export default function OpenrootSystems() {
           name="description"
           content="Openroot Systems is an MSME-registered business in West Bengal, operating Openroot Training, Openroot Services and independent products."
         />
-        <link rel="canonical" href={`${SITE_URL}/openroot-systems`} />
+        <link rel="canonical" href={`${SITE_URL}/brand-information`} />
         <meta name="robots" content="index, follow" />
         <meta
           property="og:title"
@@ -200,7 +200,7 @@ export default function OpenrootSystems() {
           property="og:description"
           content="Openroot Systems is an MSME-registered business providing training, software services and digital products."
         />
-        <meta property="og:url" content={`${SITE_URL}/openroot-systems`} />
+        <meta property="og:url" content={`${SITE_URL}/brand-information`} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Openroot Systems" />
         <meta property="og:locale" content="en_IN" />

@@ -33,7 +33,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
           `${PARENT_BUSINESS_NAME} is an MSME-registered business (UDYAM-WB-14-0263034) based in Kolkata, West Bengal, India. It develops digital productivity software, AI tools, practical training programs, career resources, and custom software solutions.`,
         ],
         links: [
-          { label: "Business & Brand Information", to: "/openroot-systems" },
+          { label: "Brand Information", to: "/brand-information" },
           { label: "Founder Details", to: "/founder" },
         ],
       },

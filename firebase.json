@@ -105,6 +105,11 @@
     ],
 
     "redirects": [
+      {
+        "source": "/openroot-systems",
+        "destination": "/brand-information",
+        "type": 301
+      },
 
       {
         "source": "/**",

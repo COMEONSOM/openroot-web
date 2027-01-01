@@ -81,4 +81,20 @@ describe("App", () => {
       await screen.findByRole("heading", { level: 1, name: "Frequently Asked Questions" })
     ).toBeInTheDocument();
   });
+
+  it("redirects /openroot-systems to /brand-information and preserves existing H1", async () => {
+    window.history.pushState({}, "", "/openroot-systems");
+    render(
+      <HelmetProvider>
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
+      </HelmetProvider>
+    );
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Openroot Systems" })
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/brand-information");
+  });
 });

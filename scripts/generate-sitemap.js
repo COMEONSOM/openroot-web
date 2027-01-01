@@ -9,7 +9,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 const ROUTES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
-  { path: "/openroot-systems", changefreq: "monthly", priority: "0.9" },
+  { path: "/brand-information", changefreq: "monthly", priority: "0.9" },
   { path: "/softwares", changefreq: "weekly", priority: "0.9" },
   { path: "/softwares/oblique-ai", changefreq: "monthly", priority: "0.85" },
   { path: "/softwares/makaut-grade-pro", changefreq: "monthly", priority: "0.85" },
