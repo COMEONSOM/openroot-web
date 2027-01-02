@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import OpenrootIcon from "../../components/icons/OpenrootIcon";
 
 import styles from "./PrivacyPolicy.module.css";
 
@@ -7,8 +8,8 @@ import styles from "./PrivacyPolicy.module.css";
 
 interface Section {
   id: string;
-  icon: string;
- title: string;
+  icon: React.ReactNode;
+  title: string;
   content: React.ReactNode;
 }
 
@@ -51,7 +52,7 @@ const COMPLIANCE_TAGS = [
 const SECTIONS: Section[] = [
   {
     id: "overview",
-    icon: "ℹ",
+    icon: <OpenrootIcon name="info" size={16} />,
     title: "Overview & Scope",
 
     content: (
@@ -87,7 +88,7 @@ const SECTIONS: Section[] = [
 
   {
     id: "data-collected",
-    icon: "⚿",
+    icon: <OpenrootIcon name="key" size={16} />,
     title: "Data We Collect",
 
     content: (
@@ -160,7 +161,7 @@ const SECTIONS: Section[] = [
 
   {
     id: "permissions",
-    icon: "🔒",
+    icon: <OpenrootIcon name="lock" size={16} />,
     title: "Extension Permissions",
 
     content: (
@@ -192,7 +193,7 @@ const SECTIONS: Section[] = [
 
   {
     id: "security",
-    icon: "🛡",
+    icon: <OpenrootIcon name="shield" size={16} />,
     title: "Security",
 
     content: (
@@ -224,7 +225,7 @@ const SECTIONS: Section[] = [
 
   {
     id: "contact",
-    icon: "✉",
+    icon: <OpenrootIcon name="mail" size={16} />,
     title: "Contact Us",
 
     content: (

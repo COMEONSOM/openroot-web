@@ -11,6 +11,7 @@ import React, {
   useMemo,
 } from "react";
 import "../components/styles/TravelExpenseManager.css";
+import OpenrootIcon from "../components/icons/OpenrootIcon";
 // Import the PDF utility (adjust the path if you placed it in a utils folder)
 import { downloadExpensePdf } from "../hooks/exportPdf";
 
@@ -70,11 +71,11 @@ const translations: Record<Lang, Record<string, string>> = {
     main_title: "#Travel-Expense-Manager",
     trip_name: "Trip Name",
     trip_name_placeholder: "Enter trip name (e.g., Darjeeling Trip 2026)",
-    save_trip: "💾 Save Trip",
-    trip_saved: "✓ Trip Saved",
+    save_trip: "Save Trip",
+    trip_saved: "Trip Saved",
     trip_saved_note: "Trip name is locked for this expense record.",
-    trip_not_saved: "⚠ Enter and save the trip name before adding expenses.",
-    add_expense_title: "➕ Add Expense",
+    trip_not_saved: "Enter and save the trip name before adding expenses.",
+    add_expense_title: "Add Expense",
     input_title: "Expense name (e.g., Lunch, Hotel, Taxi)",
     input_location: "Expense details (e.g., Location, Description)",
     input_amount: "Total Amount spent in ₹ (e.g., 1200.50)",
@@ -84,30 +85,30 @@ const translations: Record<Lang, Record<string, string>> = {
     paid_single: "Paid by Single User",
     paid_multiple: "Paid by Multiple Users",
     who_paid: "Who Paid?",
-    split_expense: "🧩 Split Expense",
-    save_btn: "💾 Save Expense",
-    summary_title: "📍 Summary & Balance",
-    refresh_btn: "🔄 Refresh Summary",
-    delete_btn: "🗑️ Delete History",
+    split_expense: "Split Expense",
+    save_btn: "Save Expense",
+    summary_title: "Summary & Balance",
+    refresh_btn: "Refresh Summary",
+    delete_btn: "Delete History",
     footer_line1: "© 2026 Openroot Systems. All rights reserved.",
-    footer_line2: "Smart Travel Expense Manager for everyone 🌍",
+    footer_line2: "Smart Travel Expense Manager for everyone",
     distribute_auto: "Distribute Automatically",
     distribute_manual: "Distribute Manually",
     distribution_title: "Distribution",
     enter_amount: "Enter amount",
-    how_to_use: "❓ How to Use",
-    export_pdf: "📑 Export PDF",
+    how_to_use: "How to Use",
+    export_pdf: "Export PDF",
     amount_paid_by: "Amount paid by {name} (leave 0 if none)",
   },
   hi: {
     main_title: "#यात्रा खर्च प्रबंधन",
     trip_name: "यात्रा का नाम",
     trip_name_placeholder: "यात्रा का नाम लिखें",
-    save_trip: "💾 यात्रा सुरक्षित करें",
-    trip_saved: "✓ यात्रा सुरक्षित",
+    save_trip: "यात्रा सुरक्षित करें",
+    trip_saved: "यात्रा सुरक्षित",
     trip_saved_note: "यात्रा का नाम लॉक कर दिया गया है।",
-    trip_not_saved: "⚠ खर्च जोड़ने से पहले यात्रा का नाम लिखकर सुरक्षित करें।",
-    add_expense_title: "➕ खर्च जोड़ें",
+    trip_not_saved: "खर्च जोड़ने से पहले यात्रा का नाम लिखकर सुरक्षित करें।",
+    add_expense_title: "खर्च जोड़ें",
     input_title: "खर्च का नाम (उदा., Lunch, Hotel, Taxi)",
     input_location: "खर्च का विवरण (उदा., स्थान, विवरण)",
     input_amount: "खर्च राशि ₹ (उदा., 1200.50)",
@@ -117,30 +118,30 @@ const translations: Record<Lang, Record<string, string>> = {
     paid_single: "एक सदस्य ने भुगतान किया",
     paid_multiple: "कई सदस्यों ने भुगतान किया",
     who_paid: "किसने भुगतान किया?",
-    split_expense: "🧩 खर्च विभाजन",
-    save_btn: "💾 खर्च सुरक्षित करें",
-    summary_title: "📍 खर्च का सारांश",
-    refresh_btn: "🔄 सारांश रीफ्रेश करें",
-    delete_btn: "🗑️ इतिहास हटाएँ",
+    split_expense: "खर्च विभाजन",
+    save_btn: "खर्च सुरक्षित करें",
+    summary_title: "खर्च का सारांश",
+    refresh_btn: "सारांश रीफ्रेश करें",
+    delete_btn: "इतिहास हटाएँ",
     footer_line1: "© 2026 Openroot Systems. All rights reserved.",
-    footer_line2: "यात्रियों के लिए स्मार्ट खर्च प्रबंधन 🌍",
+    footer_line2: "यात्रियों के लिए स्मार्ट खर्च प्रबंधन",
     distribute_auto: "अपने आप बांटें",
     distribute_manual: "मैन्युअल रूप से बांटें",
     distribution_title: "वितरण",
     enter_amount: "राशि दर्ज करें",
-    how_to_use: "❓ कैसे उपयोग करें",
-    export_pdf: "📑 PDF डाउनलोड करें",
+    how_to_use: "कैसे उपयोग करें",
+    export_pdf: "PDF डाउनलोड करें",
     amount_paid_by: "{name} द्वारा भुगतान की गयी राशि (यदि नहीं, तो 0 छोड़ें)",
   },
   bn: {
     main_title: "#ভ্রমণের খরচ পরিচালনা",
     trip_name: "ট্রিপের নাম",
     trip_name_placeholder: "ট্রিপের নাম লিখুন (উদাহরণ: দার্জিলিং ট্রিপ ২০২৬)",
-    save_trip: "💾 ট্রিপ সেভ করুন",
-    trip_saved: "✓ ট্রিপ সেভ হয়েছে",
+    save_trip: "ট্রিপ সেভ করুন",
+    trip_saved: "ট্রিপ সেভ হয়েছে",
     trip_saved_note: "এই ট্রিপের নাম লক করা হয়েছে।",
-    trip_not_saved: "⚠ খরচ যোগ করার আগে ট্রিপের নাম লিখে সেভ করুন।",
-    add_expense_title: "➕ খরচ যোগ করুন",
+    trip_not_saved: "খরচ যোগ করার আগে ট্রিপের নাম লিখে সেভ করুন।",
+    add_expense_title: "খরচ যোগ করুন",
     input_title: "খরচের নাম (উদাহরণ: Lunch, Hotel, Taxi)",
     input_location: "খরচ বিবরণ (উদাহরণ: স্থান, বর্ণনা)",
     input_amount: "খরচ (₹) (উদাহরণ: 1200.50)",
@@ -150,19 +151,19 @@ const translations: Record<Lang, Record<string, string>> = {
     paid_single: "একজন দিয়েছেন",
     paid_multiple: "অনেকে মিলে দিয়েছেন",
     who_paid: "কে দিয়েছে?",
-    split_expense: "🧩 খরচ ভাগ করুন",
-    save_btn: "💾 সেভ করুন",
-    summary_title: "📍 সারসংক্ষেপ",
-    refresh_btn: "🔄 রিফ্রেশ",
-    delete_btn: "🗑️ ইতিহাস মুছুন",
+    split_expense: "খরচ ভাগ করুন",
+    save_btn: "সেভ করুন",
+    summary_title: "সারসংক্ষেপ",
+    refresh_btn: "রিফ্রেশ",
+    delete_btn: "ইতিহাস মুছুন",
     footer_line1: "© 2026 Openroot Systems. All rights reserved.",
-    footer_line2: "ভ্রমণকারীদের জন্য স্মার্ট খরচ ম্যানেজার 🌍",
+    footer_line2: "ভ্রমণকারীদের জন্য স্মার্ট খরচ ম্যানেজার",
     distribute_auto: "স্বয়ংক্রিয়ভাবে ভাগ করুন",
     distribute_manual: "ম্যানুয়ালি ভাগ করুন",
     distribution_title: "বণ্টন",
     enter_amount: "পরিমাণ লিখুন",
-    how_to_use: "❓ কীভাবে ব্যবহার করবেন",
-    export_pdf: "📑 PDF ডাউনলোড করুন",
+    how_to_use: "কীভাবে ব্যবহার করবেন",
+    export_pdf: "PDF ডাউনলোড করুন",
     amount_paid_by: "{name} কত দিয়েছে (ন্যূনতম 0)",
   },
 };
@@ -250,7 +251,7 @@ function generateSettlements(netContributions: NetContribution[]): string[] {
 
     if (amount <= 0.009) break;
 
-    statements.push(`${debtor.person} ➡️ ₹${amount.toFixed(2)} ➡️ ${creditor.person}`);
+    statements.push(`${debtor.person} → ₹${amount.toFixed(2)} → ${creditor.person}`);
 
     debtor.net_balance += amount;
     creditor.net_balance -= amount;
@@ -259,7 +260,7 @@ function generateSettlements(netContributions: NetContribution[]): string[] {
     if (Math.abs(creditor.net_balance) < 0.01) j++;
   }
 
-  return statements.length ? statements : ["All settled up ✅"];
+  return statements.length ? statements : ["All settled up"];
 }
 
 function calculateSummary(
@@ -504,7 +505,7 @@ const SummaryView: React.FC<SummaryViewProps> = ({ summary, onOpenEdit }) => {
   if (!summary || summary.expenses.length === 0) {
     return (
       <div className="tem-empty">
-        <div className="tem-empty-icon">🧾</div>
+        <div className="tem-empty-icon"><OpenrootIcon name="document" size={28} /></div>
         <div className="tem-empty-title">No expenses yet</div>
         <div className="tem-empty-sub">Add your first expense using the form above.</div>
       </div>
@@ -523,7 +524,7 @@ const SummaryView: React.FC<SummaryViewProps> = ({ summary, onOpenEdit }) => {
       <div className="tem-section-head">
         <h3>Expense History</h3>
         <button className="tem-btn tem-btn-outline tem-btn-sm" onClick={onOpenEdit}>
-          ✏️ Edit Expenses
+          Edit Expenses
         </button>
       </div>
 
@@ -545,7 +546,7 @@ const SummaryView: React.FC<SummaryViewProps> = ({ summary, onOpenEdit }) => {
                   <strong>{exp.title}</strong>
                   {exp.editCount > 0 && (
                     <div className="tem-edit-badge">
-                      📝 Edited {exp.editCount} time{exp.editCount > 1 ? "s" : ""}
+                      <OpenrootIcon name="edit" size={13} /> Edited {exp.editCount} time{exp.editCount > 1 ? "s" : ""}
                     </div>
                   )}
                 </td>
@@ -615,7 +616,7 @@ const SummaryView: React.FC<SummaryViewProps> = ({ summary, onOpenEdit }) => {
           </thead>
           <tbody>
             {settlements_statements.map((s, i) => {
-              const parts = s.split("➡️").map((p) => p.trim());
+              const parts = s.split("→").map((p) => p.trim());
               if (parts.length === 3) {
                 return (
                   <tr key={i} className="tem-settlement-row">
@@ -658,7 +659,7 @@ const EditModal: React.FC<EditModalProps> = ({ expenses, onSave, onClose }) => {
   return (
     <div className="tem-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="tem-modal">
-        <h3>✏️ Edit Expenses</h3>
+        <h3>Edit Expenses</h3>
 
         <div>
           {expenses.map((exp, i) => (
@@ -758,7 +759,7 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
   const unselectAll = () => setSelected(new Set());
 
   const handlePreview = () => {
-    if (!selected.size) return onToast("⚠ Select at least one expense.", "error");
+    if (!selected.size) return onToast("Select at least one expense.", "error");
     setView("preview");
   };
 
@@ -768,7 +769,7 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
   };
 
   const handleFullDelete = () => {
-    if (!confirm("⚠ This will permanently delete ALL data. Continue?")) return;
+    if (!confirm("This will permanently delete ALL data. Continue?")) return;
     onDeleteAll();
     onClose();
   };
@@ -779,7 +780,7 @@ const DeleteModal: React.FC<DeleteModalProps> = ({
     return (
       <div className="tem-overlay" onClick={(e) => e.target === e.currentTarget && onClose()}>
         <div className="tem-modal">
-          <h3>⚠ Confirm Deletion</h3>
+          <h3 style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}><OpenrootIcon name="warning" size={18} /> Confirm Deletion</h3>
           <p className="tem-modal-note">{items.length} expense(s) will be deleted.</p>
 
           <ul className="tem-preview-list">
@@ -998,12 +999,12 @@ const TravelExpenseManager: React.FC = () => {
     ).trim();
 
     if (!safeTripName) {
-      showToast("⚠ Enter a trip name before saving.", "error");
+      showToast("Enter a trip name before saving.", "error");
       return;
     }
 
     setTrip({ name: safeTripName, locked: true });
-    showToast(`✅ Trip saved: ${safeTripName}`, "success");
+    showToast(`Trip saved: ${safeTripName}`, "success");
   };
 
   const addUser = () => {
@@ -1014,26 +1015,26 @@ const TravelExpenseManager: React.FC = () => {
     }, ACTION_LOCK_MS);
 
     const name = sanitizeMemberName(newMemberName).trim();
-    if (!name) return showToast("⚠ Enter a member name.", "error");
+    if (!name) return showToast("Enter a member name.", "error");
     if (!isValidMemberName(name)) {
       setNewMemberName(name);
-      return showToast("⚠ Member name must contain letters and no numbers.", "error");
+      return showToast("Member name must contain letters and no numbers.", "error");
     }
     if (name.length > MAX_MEMBER_LENGTH) {
       return showToast(
-        `⚠ Member name cannot exceed ${MAX_MEMBER_LENGTH} characters.`,
+        `Member name cannot exceed ${MAX_MEMBER_LENGTH} characters.`,
         "error"
       );
     }
     const exists = [...users].some((u) => u.toLowerCase() === name.toLowerCase());
-    if (exists) return showToast("⚠ Member already exists.", "error");
-    if (users.size >= MAX_MEMBERS) return showToast("⚠ Member limit reached.", "error");
+    if (exists) return showToast("Member already exists.", "error");
+    if (users.size >= MAX_MEMBERS) return showToast("Member limit reached.", "error");
 
     setUsers((prev) => new Set([...prev, name]));
     setDistMode(null);
     setDistAmounts({});
     setNewMemberName("");
-    showToast(`✅ Added member: ${name}`, "success");
+    showToast(`Added member: ${name}`, "success");
   };
 
   const handlePaymentTypeChange = (val: "" | "single" | "multiple") => {
@@ -1045,15 +1046,15 @@ const TravelExpenseManager: React.FC = () => {
   const canOpenAutoDistribution = (): boolean => {
     const amount = Number(amountVal);
     if (!isFiniteMoney(amount) || amount <= 0) {
-      showToast("⚠ Enter a valid total amount first.", "error");
+      showToast("Enter a valid total amount first.", "error");
       return false;
     }
     if (users.size === 0) {
-      showToast("⚠ Add at least one member first.", "error");
+      showToast("Add at least one member first.", "error");
       return false;
     }
     if (!paymentType) {
-      showToast("⚠ Select payment type first.", "error");
+      showToast("Select payment type first.", "error");
       return false;
     }
 
@@ -1065,11 +1066,11 @@ const TravelExpenseManager: React.FC = () => {
         const parsed = Number(value);
         if (!Number.isFinite(parsed)) continue;
         if (parsed < 0) {
-          showToast("⚠ Paid amounts cannot be negative.", "error");
+          showToast("Paid amounts cannot be negative.", "error");
           return false;
         }
         if (parsed > MAX_AMOUNT) {
-          showToast("⚠ Paid amount is too large.", "error");
+          showToast("Paid amount is too large.", "error");
           return false;
         }
         totalPaid += parsed;
@@ -1077,7 +1078,7 @@ const TravelExpenseManager: React.FC = () => {
       }
 
       if (!hasValue || Math.abs(totalPaid - amount) > 0.01) {
-        showToast("⚠ Fill valid payer amounts before auto distribution.", "error");
+        showToast("Fill valid payer amounts before auto distribution.", "error");
         return false;
       }
     }
@@ -1109,7 +1110,7 @@ const TravelExpenseManager: React.FC = () => {
       setDistAmounts(map);
     } else {
       if (users.size === 0) {
-        showToast("⚠ Add members first.", "error");
+        showToast("Add members first.", "error");
         return;
       }
       const map: Record<string, string> = {};
@@ -1174,21 +1175,21 @@ const TravelExpenseManager: React.FC = () => {
     const location = sanitizeTextInput(locationVal.trim() || "NA", MAX_LOCATION_LENGTH);
     const amount = Number(sanitizeMoneyInput(amountVal.trim()));
 
-    if (!title) return showToast("⚠ Fill the expense name.", "error");
+    if (!title) return showToast("Fill the expense name.", "error");
     if (!isFiniteMoney(amount) || amount <= 0)
-      return showToast("⚠ Enter a valid amount.", "error");
-    if (!paymentType) return showToast("⚠ Select payment details.", "error");
-    if (users.size === 0) return showToast("⚠ Add members before saving.", "error");
+      return showToast("Enter a valid amount.", "error");
+    if (!paymentType) return showToast("Select payment details.", "error");
+    if (users.size === 0) return showToast("Add members before saving.", "error");
     if (expenses.length >= MAX_EXPENSES)
-      return showToast("⚠ Expense limit reached.", "error");
-    if (!distMode) return showToast("⚠ Choose distribution mode.", "error");
+      return showToast("Expense limit reached.", "error");
+    if (!distMode) return showToast("Choose distribution mode.", "error");
 
     let paid_by: Record<string, number> = {};
 
     if (paymentType === "single") {
-      if (!singlePayer) return showToast("⚠ Please select who paid.", "error");
+      if (!singlePayer) return showToast("Please select who paid.", "error");
       if (!users.has(singlePayer))
-        return showToast("⚠ Invalid payer selected.", "error");
+        return showToast("Invalid payer selected.", "error");
       paid_by = { [singlePayer]: amount };
     } else {
       let totalPaid = 0;
@@ -1198,8 +1199,8 @@ const TravelExpenseManager: React.FC = () => {
         if (!users.has(user)) continue;
         const val = Number(sanitizeMoneyInput(raw));
         if (!Number.isFinite(val)) continue;
-        if (val < 0) return showToast("⚠ Paid amounts cannot be negative.", "error");
-        if (val > MAX_AMOUNT) return showToast("⚠ Paid amount is too large.", "error");
+        if (val < 0) return showToast("Paid amounts cannot be negative.", "error");
+        if (val > MAX_AMOUNT) return showToast("Paid amount is too large.", "error");
         if (val > 0) {
           paid_by[user] = val;
           totalPaid += val;
@@ -1208,10 +1209,10 @@ const TravelExpenseManager: React.FC = () => {
       }
 
       if (!validPayers)
-        return showToast("⚠ Enter amounts for at least one payer.", "error");
+        return showToast("Enter amounts for at least one payer.", "error");
       if (Math.abs(totalPaid - amount) > 0.01) {
         return showToast(
-          `⚠ Sum of payer amounts (${totalPaid.toFixed(
+          `Sum of payer amounts (${totalPaid.toFixed(
             2
           )}) ≠ Total amount (${amount.toFixed(2)})`,
           "error"
@@ -1229,21 +1230,21 @@ const TravelExpenseManager: React.FC = () => {
       if (!Number.isFinite(owed)) valid = false;
       if (owed < 0) negFound = true;
       if (owed > MAX_AMOUNT) {
-        return showToast("⚠ Distribution amount is too large.", "error");
+        return showToast("Distribution amount is too large.", "error");
       }
       distribution[user] = owed || 0;
     }
 
-    if (negFound) return showToast("⚠ Owed amounts cannot be negative.", "error");
+    if (negFound) return showToast("Owed amounts cannot be negative.", "error");
 
     const totalOwed = Object.values(distribution).reduce((s, v) => s + v, 0);
     if (Math.abs(totalOwed - amount) > 0.01) {
       return showToast(
-        `⚠ Total owed (${totalOwed.toFixed(2)}) ≠ Total amount (${amount.toFixed(2)})`,
+        `Total owed (${totalOwed.toFixed(2)}) ≠ Total amount (${amount.toFixed(2)})`,
         "error"
       );
     }
-    if (!valid) return showToast("⚠ Enter valid owed amounts.", "error");
+    if (!valid) return showToast("Enter valid owed amounts.", "error");
 
     const expense: Expense = {
       title,
@@ -1258,7 +1259,7 @@ const TravelExpenseManager: React.FC = () => {
     };
 
     setExpenses((prev) => [...prev, expense].slice(0, MAX_EXPENSES));
-    showToast("✅ Expense added!", "success");
+    showToast("Expense added!", "success");
 
     setTitleVal("");
     setLocationVal("");
@@ -1275,7 +1276,7 @@ const TravelExpenseManager: React.FC = () => {
     const safeLocation = sanitizeTextInput(location.trim(), MAX_LOCATION_LENGTH);
 
     if (!safeTitle || !safeLocation) {
-      return showToast("⚠ Title and details cannot be empty.", "error");
+      return showToast("Title and details cannot be empty.", "error");
     }
 
     setExpenses((prev) => {
@@ -1291,7 +1292,7 @@ const TravelExpenseManager: React.FC = () => {
       return updated;
     });
 
-    showToast("✅ Updated!", "success");
+    showToast("Updated!", "success");
   };
 
   const handleSoftDelete = (ids: number[]) => {
@@ -1307,7 +1308,7 @@ const TravelExpenseManager: React.FC = () => {
     const cleanIds = [...new Set(ids)].filter(
       (i) => Number.isInteger(i) && i >= 0 && i < expenses.length
     );
-    if (!cleanIds.length) return showToast("⚠ No valid expenses selected.", "error");
+    if (!cleanIds.length) return showToast("No valid expenses selected.", "error");
 
     const buffer = cleanIds.map((i) => expenses[i]).filter(Boolean);
     setSoftDeleteBuffer(buffer);
@@ -1390,12 +1391,12 @@ const TravelExpenseManager: React.FC = () => {
     setDistMode(null);
     setDistAmounts({});
     setPaymentType("");
-    showToast("🗑️ All data permanently deleted.", "success");
+    showToast("All data permanently deleted.", "success");
   };
 
   const exportPDF = async () => {
     if (!summaryData || summaryData.expenses.length === 0) {
-      showToast("⚠ No summary data to export.", "error");
+      showToast("No summary data to export.", "error");
       return;
     }
 
@@ -1410,10 +1411,10 @@ const TravelExpenseManager: React.FC = () => {
       setIsExporting(true);
       // We pass the summary data to the external helper file
       await downloadExpensePdf(summaryData);
-      showToast("📄 PDF exported successfully!", "success");
+      showToast("PDF exported successfully!", "success");
     } catch (error) {
       console.error("PDF export failed:", error);
-      showToast("❌ Failed to export PDF.", "error");
+      showToast("Failed to export PDF.", "error");
     } finally {
       setIsExporting(false);
     }
@@ -1686,7 +1687,7 @@ const TravelExpenseManager: React.FC = () => {
                 ))}
                 {!isSaveValid && (
                   <p className="tem-distribution-error">
-                    ⚠ Distribution total must match the expense amount.
+                    Distribution total must match the expense amount.
                   </p>
                 )}
               </div>
@@ -1711,7 +1712,7 @@ const TravelExpenseManager: React.FC = () => {
                 onClick={() => setShowEditModal(true)}
                 disabled={!summaryData}
               >
-                ✏️ Edit Expenses
+                Edit Expenses
               </button>
 
               <button
@@ -1719,7 +1720,7 @@ const TravelExpenseManager: React.FC = () => {
                 onClick={() => setShowDeleteModal(true)}
                 disabled={!summaryData}
               >
-                {t.delete_btn}
+                <OpenrootIcon name="trash" size={15} /> {t.delete_btn}
               </button>
 
               <button
@@ -1727,7 +1728,7 @@ const TravelExpenseManager: React.FC = () => {
                 onClick={exportPDF}
                 disabled={!summaryData || isExporting}
               >
-                {isExporting ? "Exporting..." : t.export_pdf}
+                <OpenrootIcon name="document" size={15} /> {isExporting ? "Exporting..." : t.export_pdf}
               </button>
             </div>
           </div>

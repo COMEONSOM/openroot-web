@@ -4,6 +4,7 @@
 // ============================================================
 
 import { useState, useRef } from "react";
+import OpenrootIcon from "../../components/icons/OpenrootIcon";
 import "./OCStyle/OCFreeContent.css";
 
 import e1Thumbnail from "../../assets-oc/e1.avif";
@@ -85,7 +86,10 @@ const FreeContent = (): React.JSX.Element => {
       <section id="free-content" className="free-content-container">
         {!expanded ? (
           <>
-            <h2>💎 Limited Contents</h2>
+            <h2 style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem" }}>
+              <OpenrootIcon name="diamond" size={20} accent />
+              Limited Contents
+            </h2>
 
             <div className="scroll-wrapper">
               <div className="video-scroll-container" ref={scrollRef}>

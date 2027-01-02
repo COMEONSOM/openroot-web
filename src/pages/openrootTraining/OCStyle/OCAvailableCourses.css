@@ -109,11 +109,12 @@ html {
 
 #available-courses .course-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(0.85rem, 2vw, 1.25rem);
 
   width: 100%;
-  margin: 0;
+  max-width: 780px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }

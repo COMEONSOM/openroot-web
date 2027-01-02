@@ -5,6 +5,7 @@
 import { useCallback, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import OpenrootIcon from "../../../components/icons/OpenrootIcon";
 import CourseFlowShell from "./components/CourseFlowShell";
 import ReceiptCard from "./components/ReceiptCard";
 import { buildCoursePath, getCourseByRouteParam } from "./data/courseData";
@@ -62,8 +63,14 @@ export default function CoursePaymentSuccessPage() {
           {pdfError && <p className="receipt-error" role="alert">{pdfError}</p>}
           <div className="receipt-actions">
             <button type="button" onClick={backToCourses}>← Back to Courses</button>
-            <button type="button" onClick={() => void handleDownloadReceipt()}>⬇️ Download Receipt (PDF)</button>
-            <button type="button" onClick={shareWhatsapp}>📲 Share Payment Proof on WhatsApp</button>
+            <button type="button" onClick={() => void handleDownloadReceipt()}>
+              <OpenrootIcon name="download" size={16} />
+              Download Receipt (PDF)
+            </button>
+            <button type="button" onClick={shareWhatsapp}>
+              <OpenrootIcon name="share" size={16} />
+              Share Payment Proof on WhatsApp
+            </button>
           </div>
         </section>
       </CourseFlowShell>

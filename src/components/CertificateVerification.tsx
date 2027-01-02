@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import OpenrootIcon from "./icons/OpenrootIcon";
 import "./styles/CertificateVerification.css";
 import { CERTIFICATE_ISSUER_NAME } from "../config/brandConfig";
 
@@ -125,7 +126,10 @@ export default function CertificateVerification() {
           {result && result !== "notfound" && (
             <div className="cert-result-card">
               <p><b>Issuing business:</b> {CERTIFICATE_ISSUER_NAME}</p>
-              <div className="cert-badge">✓ VERIFIED</div>
+              <div className="cert-badge" style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+                <OpenrootIcon name="verified" size={15} accent />
+                VERIFIED
+              </div>
 
               <div className="cert-result-grid">
                 <p><b>Student Name:</b> {result["Student Name"]}</p>

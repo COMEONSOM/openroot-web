@@ -182,12 +182,12 @@
   transform: translateY(-50%) scale(0.92);
 }
 
-/* ── DOTS (square, on a small framed strip so they stay visible) ── */
+/* ── DOTS (minimal indicators directly over banner, no container box) ── */
 
 .home-banner .dots-container {
   position: absolute;
   left: 50%;
-  bottom: clamp(0.75rem, 2vw, 1.25rem);
+  bottom: clamp(0.55rem, 1.4vw, 0.95rem);
   z-index: 5;
 
   display: flex;
@@ -195,11 +195,12 @@
   justify-content: center;
   gap: 0.5rem;
 
-  padding: 0.5rem 0.75rem;
+  padding: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
 
-  border: 1px solid var(--hb-line);
-
-  background-color: var(--hb-bg);
   transform: translateX(-50%);
 }
 
@@ -255,7 +256,6 @@
   }
 
   .home-banner .dots-container {
-    padding: 0.4rem 0.6rem;
     gap: 0.4rem;
   }
 
