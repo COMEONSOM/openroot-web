@@ -136,6 +136,19 @@ export function renderRoute(url: string): PrerenderResult {
                         ],
                       })}
                     </script>
+                    <script type="application/ld+json">
+                      {JSON.stringify({
+                        "@context": "https://schema.org",
+                        "@type": "Service",
+                        serviceType: "Custom Software Development",
+                        name: "Openroot Services by Openroot Systems",
+                        url: `${SITE_URL}/software-solutions`,
+                        provider: { "@id": ORG_ID },
+                        areaServed: { "@type": "Country", "name": "India" },
+                        description:
+                          "Custom software development, business automation, government software, MSME solutions and React web app development.",
+                      })}
+                    </script>
                   </Helmet>
                   <SoftwareSolutions />
                 </>

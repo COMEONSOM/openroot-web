@@ -37,7 +37,17 @@ function stripTag(html, regex) {
 }
 
 function applyHelmetToTemplate(template, routePath, result) {
-  let output = template.replace(
+  let output = template;
+
+  if (routePath !== "/") {
+    // Strip homepage-only BreadcrumbList from index.html template BEFORE injecting route HTML
+    output = output.replace(
+      /<script type="application\/ld\+json">\s*\{\s*"@context":\s*"https:\/\/schema\.org",\s*"@type":\s*"BreadcrumbList",[\s\S]*?<\/script>\s*/gi,
+      ""
+    );
+  }
+
+  output = output.replace(
     '<div id="root"></div>',
     `<div id="root">${result.html}</div>`
   );
